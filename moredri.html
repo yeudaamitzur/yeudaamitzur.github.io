@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mor Edri case study · Yehuda Amitzur</title>
+  <meta name="description" content="Mor Edri is an online store for professional lash products. A UX/UI case study by Yehuda Amitzur: measurement, cart and checkout, written communication, visuals and performance." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yehuda Amitzur" />
+  <meta property="og:url" content="https://yehudaamitzur.com/moredri" />
+  <meta property="og:title" content="Mor Edri case study · Yehuda Amitzur" />
+  <meta property="og:description" content="Mor Edri is an online store for professional lash products. A UX/UI case study by Yehuda Amitzur: measurement, cart and checkout, written communication, visuals and performance." />
+  <meta property="og:image" content="https://yehudaamitzur.com/tile-moredri.jpg?v=196" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="750" />
+  <meta property="og:image:alt" content="The new moredri.com on a phone: the homepage, the glue category and the cart drawer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mor Edri case study · Yehuda Amitzur" />
+  <meta name="twitter:description" content="Mor Edri is an online store for professional lash products. A UX/UI case study by Yehuda Amitzur." />
+  <meta name="twitter:image" content="https://yehudaamitzur.com/tile-moredri.jpg?v=196" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23cbbad2' stroke='%23773f9c' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://yehudaamitzur.com/moredri" />
+  <link rel="preload" as="image" href="td-hero-mock.png?v=195" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=196" />
+
+  <style>
+    /* =========================================================
+       Mor Edri - case study (page-scoped, reuses shared tokens)
+       Built 14.12.2026 from Yehuda's Figma frame 812:106 (Hebrew), translated as close to his
+       wording as English allows. Same 1180px grid, hero moves and rail as TrailDesk / Talmind.
+       Everything DRAWN here carries the store's own colours (salmon #FEAC97, wine #713131);
+       the purple left is the site's own voice: the header, the rail and the next-project link.
+       ========================================================= */
+    .me { --me-salmon: #FEAC97; --me-wine: #713131; --me-note: #9B4646;
+          --me-panel: #e8e6df; --me-mut: rgba(40,37,30,0.58);
+          --me-shot: 0 1px 3px rgba(40,37,30,.08), 0 14px 34px -14px rgba(40,37,30,.30); }
+    .me-wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: var(--pad); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .me-section { padding-block: clamp(2.75rem, 5.5vw, 4.75rem); scroll-margin-top: var(--hdr-h); }
+    .me-h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.06; letter-spacing: -0.02em; max-width: 24ch; }
+    .me-body { color: rgba(40,37,30,0.88); font-family: var(--f-display); font-weight: 400;
+      font-size: clamp(1.06rem, 1.5vw, 1.32rem); line-height: 1.55; letter-spacing: -0.004em;
+      margin-top: 1.1rem; max-width: 64rem; }
+    .me-lead2 { font-family: var(--f-display); font-weight: 600; color: var(--ink);
+      font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.5; }
+    .me-shot { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 16px); box-shadow: var(--me-shot); background: #fff; }
+    .me-label { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: .95rem; text-align: center; margin-bottom: 1.1rem; }
+    .me-cap { font-family: var(--f-display); font-weight: 600; color: var(--me-mut); font-size: .9rem; line-height: 1.35; }
+    .me-panel { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: var(--me-panel);
+      border-radius: clamp(18px, 2.2vw, 28px); padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem); }
+
+    /* ---------- Hero ---------- */
+    .me-hero { position: relative; z-index: 1; overflow: visible; text-align: center;
+      padding-top: calc(var(--hdr-h) + clamp(2.25rem, 6vw, 5rem)); padding-bottom: clamp(1rem, 3vw, 2rem); }
+    .me-hero__bg { position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100vw; height: clamp(560px, 54vw, 800px); z-index: 0; overflow: hidden; pointer-events: none;
+      background: var(--bg) url("me-hero-poster.jpg?v=196") center / cover no-repeat; }
+    .me-hero__vid { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* the veil - one vertical pass in the store's salmon, thinning through white, landing on the page */
+    .me-hero__bg::before { content: ""; position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(254, 172, 151, 0.70) 0%, rgba(255, 255, 255, 0.62) 56.49%, var(--bg) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 50.24%, var(--bg) 100%); }
+    .me-hero__head { position: sticky; top: calc(var(--hdr-h) + clamp(2.25rem, 6vw, 5rem)); z-index: 3;
+      max-width: 62rem; margin-inline: auto; will-change: opacity; }
+    /* Talmind's lead, line for line: the big claim in its bold, the story in its light weight */
+    .me-hero__lead { margin: 0 auto; color: var(--ink); font-family: var(--f-display); font-weight: 300;
+      letter-spacing: -0.011em; font-size: clamp(1.15rem, 1.75vw, 1.44rem); line-height: 1.45; }
+    .me-hero__lead strong { display: block; font-weight: 700; font-size: 1.17em; margin-bottom: .45em; }
+    .me-phone { position: relative; z-index: 2; width: min(268px, 62vw); margin: clamp(2.75rem, 7vw, 5rem) auto 0;
+      transform-style: preserve-3d; will-change: transform, opacity;
+      animation: mePhoneIn 1.15s cubic-bezier(.2,.7,.2,1) 1.9s both; }
+    .me-mock { position: relative; aspect-ratio: 957 / 1971;
+      filter: drop-shadow(0 40px 60px rgba(90, 40, 30, 0.30)) drop-shadow(0 6px 14px rgba(90, 40, 30, 0.16)); }
+    .me-mock img { display: block; width: 100%; height: auto; }
+    /* same measured opening as TrailDesk's mock (871x1892 inside 957x1971) */
+    .me-mock__screen { position: absolute; z-index: 1; left: 4.389%; top: 2.131%; width: 91.014%; height: 95.992%;
+      border-radius: 11.808% / 5.733%; overflow: hidden;
+      background: #fff url("me-hero-screen-poster.jpg?v=196") center top / cover no-repeat; }
+    .me-mock__vid { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    @keyframes mePhoneIn { from { opacity: 0; transform: translateY(64px) scale(1.08); } to { opacity: 1; transform: none; } }
+    .me-cover { position: relative; z-index: 2;
+      background: linear-gradient(180deg, rgba(240,239,233,0) 0, var(--bg) clamp(200px, 26vh, 340px)); }
+
+    /* ---------- Wordmark + meta ---------- */
+    .me-idsection { padding-top: clamp(1.25rem, 3vw, 2.25rem); }
+    .me-wordmark { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.02em;
+      font-size: clamp(3rem, 9vw, 6.6rem); line-height: .92; color: var(--ink); text-transform: uppercase; }
+    .me-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--line); padding-block: clamp(1.15rem, 2.6vw, 1.7rem); margin-top: clamp(1rem, 2.4vw, 1.6rem); }
+    .me-meta div { display: flex; flex-direction: column; gap: .28rem; }
+    .me-meta dt { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); font-weight: 600; }
+    .me-meta dd { font-family: var(--f-display); font-weight: 500; font-size: .98rem; color: var(--ink); }
+
+    /* ---------- Measurement ---------- */
+    .me-tools { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
+    .me-tools div { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .me-tools h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.25rem); color: var(--ink); }
+    .me-tools p { margin-top: .55rem; color: var(--me-mut); font-family: var(--f-display); font-size: 1rem; line-height: 1.5; max-width: 30ch; }
+
+    /* ---------- Single screen (cart) and the screen pair (category, product) ---------- */
+    .me-single { margin: clamp(1.9rem, 3.6vw, 2.6rem) auto 0; width: clamp(210px, 26vw, 300px); }
+    .me-pair { margin-top: clamp(1.6rem, 3vw, 2.2rem); display: flex; justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); }
+    .me-pair figure { width: clamp(140px, 22vw, 250px); }
+    .me-pair figcaption, .me-single figcaption { margin-top: .8rem; text-align: center; }
+
+    /* ---------- Checkout: one long page vs four steps ---------- */
+    .me-co { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
+    .me-co__before { width: clamp(110px, 15vw, 170px); }
+    .me-co__before .me-shot { border-radius: 8px; }
+    .me-co__after { padding-right: clamp(0px, 11vw, 140px); }
+    .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
+    .me-co__step { position: relative; width: clamp(150px, 21vw, 270px); }
+    /* the step's name sits OUTSIDE the screen, on its right, level with the site header */
+    .me-co__step figcaption { position: absolute; left: calc(100% + 16px); top: 2.2%; white-space: nowrap; color: var(--ink); }
+
+    /* ---------- Written communication ---------- */
+    .me-scen { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: rgba(255,255,255,.55); border-radius: clamp(18px, 2.2vw, 28px);
+      padding: clamp(1.4rem, 3.4vw, 2.4rem) clamp(1.1rem, 3.4vw, 2.4rem); }
+    .me-msgs { margin-top: 1.2rem; }
+    .me-msg { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .me-msg__ch { justify-self: start; font-family: var(--f-display); font-weight: 700; font-size: .78rem; color: var(--ink);
+      border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .28rem .7rem; }
+    .me-msg__from { display: block; font-family: var(--f-display); font-weight: 600; font-size: .85rem; color: var(--me-mut); }
+    .me-msg__subj { display: block; margin-top: .2rem; font-family: var(--f-display); font-weight: 600; font-size: clamp(1rem, 1.3vw, 1.08rem); color: var(--ink); }
+    .me-msg__note { display: block; margin-top: .3rem; font-family: var(--f-display); font-size: .9rem; color: var(--me-note); }
+    .me-msg__when { font-family: var(--f-display); font-size: .85rem; color: var(--me-mut); white-space: nowrap; }
+    .me-scen__sum { margin-top: 0; padding-top: 1.1rem; border-top: 2px solid var(--ink); font-family: var(--f-display); font-weight: 800;
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem); color: var(--ink); }
+    .me-msgs .me-msg:last-child { border-bottom: 0; }
+    .me-mails { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.9rem, 2vw, 1.5rem); }
+    .me-mail__card { background: #f8efed; border: 1px solid #efe0dc; border-radius: 16px; padding: 8px; overflow: hidden; }
+    .me-mail__card img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .me-mail h3 { margin-top: .9rem; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+    .me-mail p { margin-top: .3rem; font-family: var(--f-display); font-size: .9rem; color: var(--me-mut); line-height: 1.45; }
+
+    /* ---------- Visuals: the old homepage, marked up ---------- */
+    .me-vis { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start;
+      gap: clamp(1rem, 14vw, 190px); padding-left: clamp(0px, 13vw, 170px); }
+    .me-vis__col { width: clamp(140px, 18vw, 220px); }
+    .me-vis__img { position: relative; }
+    .me-vis__img .me-shot { border-radius: 10px; }
+    .me-notes { list-style: none; margin: 0; padding: 0; }
+    .me-notes--list { display: none; }
+    .me-note { position: absolute; top: var(--y); right: calc(100% + 26px); width: clamp(110px, 12vw, 150px); transform: translateY(-50%);
+      text-align: right; font-family: var(--f-display); font-weight: 600; font-size: .84rem; line-height: 1.35; color: var(--me-note); }
+    /* the arrow runs from just past the note to the dot; its % is the IMAGE's width, so it lands on the
+       dot at every size */
+    .me-arrow { position: absolute; top: var(--y); left: -20px; height: 1px; background: var(--me-note); }
+    .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+      background: var(--me-note); box-shadow: 0 0 0 3px rgba(255,255,255,.85); }
+    .me-scroll { position: absolute; top: var(--y); left: -4px; width: calc(100% + 26px); border-top: 1.5px dashed var(--ink); }
+    .me-scroll span { position: absolute; left: 100%; top: 0; transform: translate(4px, -50%); white-space: nowrap; background: var(--ink); color: #fff;
+      font-family: var(--f-display); font-weight: 700; font-size: .76rem; padding: .32rem .75rem; border-radius: 999px; }
+
+    /* ---------- Colours ---------- */
+    .me-colors { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.9rem, 2vw, 1.25rem); }
+    .me-swatch { aspect-ratio: 208 / 150; border-radius: clamp(14px, 1.6vw, 18px); background: var(--c); }
+    .me-swatch--white { box-shadow: inset 0 0 0 1px #dcd9d1; }
+    .me-color h3 { margin-top: .8rem; font-family: var(--f-display); font-weight: 700; font-size: 1rem; color: var(--ink); }
+    .me-color p { margin-top: .3rem; font-family: var(--f-display); font-size: .95rem; color: var(--me-mut); }
+
+    /* ---------- Performance ---------- */
+    .me-stats { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.6rem, 3.4vw, 2.6rem) clamp(1.5rem, 5vw, 4rem); }
+    .me-stat { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .me-stat__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; }
+    .me-stat__was { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.5rem); color: var(--me-mut); }
+    .me-stat__was i { font-style: normal; font-weight: 400; margin-left: .35em; }
+    .me-stat__now { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; color: var(--ink); }
+    .me-stat p { margin-top: .35rem; font-family: var(--f-display); font-size: 1rem; color: var(--me-mut); }
+    .me-pending { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: rgba(255,255,255,.55); border-radius: 18px; padding: 1.25rem 1.4rem; }
+    .me-pending h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+    .me-pending p { margin-top: .35rem; font-family: var(--f-display); font-size: .98rem; color: var(--me-mut); line-height: 1.5; }
+    .me-src { margin-top: 1.1rem; font-size: .82rem; color: var(--me-mut); }
+
+    /* ---------- CTA ---------- */
+    .me-cta { margin-top: clamp(1.75rem, 4vw, 3.25rem);
+      padding-top: clamp(3.25rem, 6.5vw, 5.5rem); padding-bottom: calc(clamp(3.25rem, 6.5vw, 5.5rem) + 84px); }
+    .me-cta h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 4.5rem); letter-spacing: -0.03em; line-height: 1; max-width: 16ch; }
+    .me-cta .pill { margin-top: 2.25rem; }
+    .me-backall { display: inline-flex; align-items: center; gap: .5em; margin-top: 2.5rem; color: var(--me-mut); font-family: var(--f-display); font-weight: 500; font-size: .95rem; transition: color .25s ease, gap .25s ease; }
+    .me-backall:hover { color: var(--brand); gap: .8em; }
+
+    /* ---------- Right-side scroll progress rail (TrailDesk's) ---------- */
+    .me-rail { position: fixed; right: max(10px, calc((100vw - 1180px) / 2 - 50px)); top: 50%; transform: translateY(-50%); z-index: 55; height: min(52vh, 440px); display: flex; align-items: center;
+      opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+    .me-rail.is-on { opacity: 1; pointer-events: auto; }
+    .me-rail__bar { position: relative; width: 2px; height: 100%; background: var(--line); border-radius: 2px; }
+    .me-rail__fill { position: absolute; left: 0; top: 0; width: 2px; height: 0; background: var(--brand); border-radius: 2px; }
+    .me-rail__dots { position: absolute; left: 50%; top: 0; height: 100%; width: 0; transform: translateX(-50%); display: block; }
+    .me-rail__dot { position: absolute; left: 0; top: var(--pos, 0%); margin: -4.5px 0 0 -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--line); transition: transform .3s ease, box-shadow .3s ease, background .3s ease; }
+    .me-rail__cap { top: 100%; }
+    .me-rail__dot.is-done { background: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+    .me-rail__dot.is-active { background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); transform: scale(1.55); }
+    .me .hdr--float { animation: hdrIn 1.15s cubic-bezier(.2,.7,.2,1) .85s both; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) { .me-rail { display: none; } }
+    @media (max-width: 860px) {
+      .me-tools { grid-template-columns: 1fr; }
+      .me-mails, .me-colors { grid-template-columns: 1fr 1fr; row-gap: 1.6rem; }
+      .me-stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .me-meta { gap: 1rem 1.5rem; }
+      .me-meta div { min-width: 40%; }
+      .me-msg { grid-template-columns: 1fr auto; }
+      .me-msg__ch { grid-column: 1 / -1; }
+      /* checkout: no room beside the screens, so each step's name drops under it */
+      .me-co { gap: 1rem; }
+      .me-co__before { width: 30vw; }
+      .me-co__after { padding-right: 0; }
+      .me-co__step { width: 46vw; }
+      .me-co__step figcaption { position: static; margin-top: .45rem; text-align: center; white-space: normal; }
+      /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
+      .me-vis { padding-left: 0; gap: 1rem; }
+      .me-vis__col { width: 42vw; }
+      .me-notes--side, .me-dot, .me-arrow { display: none; }
+      .me-notes--list { display: grid; gap: .6rem; list-style: none; margin: 1.4rem 0 0; padding: 0; }
+      .me-notes--list li { position: relative; padding-left: 18px; font-family: var(--f-display); font-weight: 600; font-size: .95rem; line-height: 1.4; color: var(--me-note); }
+      .me-notes--list li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--me-note); }
+      .me-label { font-size: .78rem; white-space: nowrap; }
+      .me-scroll { width: 100%; left: 0; }
+      .me-scroll span { left: auto; right: 4px; transform: translate(0, -50%); font-size: .68rem; padding: .25rem .55rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
+      .me-mock__vid, .me-hero__vid { display: none; }
+      .me-hero__bg { position: absolute; }
+      .me-hero__head { position: static; }
+    }
+  </style>
+</head>
+<body class="me">
+  <div class="pgbar" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#approach">Skip to content</a>
+
+  <!-- ===== HEADER ===== -->
+  <header class="hdr hdr--float hdr--bare" id="top">
+    <div class="hdr__pill">
+      <a class="hdr__logo" href="/#top" aria-label="Yehuda Amitzur, home">
+        <span class="hdr__avatar"><img class="hdr__avatar-img" src="profile.jpg?v=195" alt="Yehuda Amitzur" width="46" height="52" /></span>
+      </a>
+      <div class="hdr__expand">
+        <nav class="hdr__nav" aria-label="Primary">
+          <a href="/#top">Home</a>
+          <a href="/#work">Work</a>
+        </nav>
+        <a class="hdr__cta" href="/#contact">Contact</a>
+        <button class="hdr__menu" aria-label="Open menu" aria-expanded="false" aria-controls="hdr-drawer"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="hdr__drawer" id="hdr-drawer" hidden>
+      <div class="hdr__drawer-top">
+        <span class="hdr__drawer-ava"><img src="profile.jpg?v=195" alt="" width="46" height="52" /></span>
+        <button class="hdr__drawer-close" type="button" aria-label="Close menu"><span></span><span></span></button>
+      </div>
+      <a href="/#top">Home</a>
+      <a href="/#work">Projects</a>
+      <a class="hdr__drawer-contact" href="/#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- ===== RIGHT-SIDE SCROLL PROGRESS RAIL (one dot per step, no numbers) ===== -->
+  <nav class="me-rail" aria-label="Section progress">
+    <span class="me-rail__bar"><span class="me-rail__fill"></span></span>
+    <span class="me-rail__dots">
+      <a class="me-rail__dot" href="#measure" aria-label="Measurement"></a>
+      <a class="me-rail__dot" href="#cart" aria-label="Insights: the cart"></a>
+      <a class="me-rail__dot" href="#checkout" aria-label="Checkout"></a>
+      <a class="me-rail__dot" href="#comms" aria-label="Written communication"></a>
+      <a class="me-rail__dot" href="#visuals" aria-label="Visuals"></a>
+      <a class="me-rail__dot" href="#performance" aria-label="Performance"></a>
+      <span class="me-rail__dot me-rail__cap" aria-hidden="true"></span>
+    </span>
+  </nav>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <h1 class="sr-only">Mor Edri: redesigning an online store for professional lash products</h1>
+    <section class="me-hero me-wrap">
+      <!-- the store's own hero film, looping for as long as the page is open -->
+      <div class="me-hero__bg" aria-hidden="true">
+        <video class="me-hero__vid" autoplay muted loop playsinline preload="metadata" poster="me-hero-poster.jpg?v=196">
+          <source src="me-hero.mp4?v=196" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="me-hero__head" data-hero-head>
+        <p class="me-hero__lead reveal"><strong>I increased sales potential by double-digit percentages</strong>
+          It started with a phone call: “Yehuda, my wife has an excellent business with ambitions to go
+          international, but customers always call Mor instead of ordering from the website. I want you to
+          build me a new website that looks wow.”</p>
+      </div>
+
+      <div class="me-phone" data-phone>
+        <div class="me-mock">
+          <img src="td-hero-mock.png?v=195" width="860" height="1771" fetchpriority="high" decoding="async" alt="" />
+          <span class="me-mock__screen">
+            <video class="me-mock__vid" muted loop playsinline preload="auto" poster="me-hero-screen-poster.jpg?v=196"
+                   aria-label="A scroll through the new moredri.com homepage on a phone, recorded 14.12.2026">
+              <source src="me-hero-screen.mp4?v=196" type="video/mp4" />
+            </video>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="me-cover">
+    <!-- ===== WORDMARK + META ===== -->
+    <section class="me-idsection me-wrap">
+      <p class="me-wordmark reveal" aria-hidden="true">Mor Edri</p>
+      <dl class="me-meta reveal">
+        <div><dt>Platform</dt><dd>Online store (WooCommerce)</dd></div>
+        <div><dt>Role</dt><dd>UX/UI Designer</dd></div>
+        <div><dt>Timeline</dt><dd>6 weeks</dd></div>
+        <div><dt>Tools</dt><dd>Figma · Clarity · GA4 · Elementor · Claude Code</dd></div>
+      </dl>
+    </section>
+
+    <section class="me-section me-wrap" id="approach">
+      <h2 class="me-h2 reveal">How did I approach it?</h2>
+    </section>
+
+    <!-- ===== MEASUREMENT ===== -->
+    <section class="me-section me-wrap" id="measure">
+      <h2 class="me-h2 reveal">The site had no measurement, so first of all I set up a measurement system</h2>
+      <div class="me-tools reveal">
+        <div><h3>Microsoft Clarity</h3><p>Recordings, heatmaps and scroll depth. Where they click, where they give up and where they leave.</p></div>
+        <div><h3>Google Analytics 4</h3><p>Add to cart and purchase, to see the funnel from end to end.</p></div>
+        <div><h3>WooCommerce</h3><p>The orders themselves. The source of truth for every before-and-after comparison.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== INSIGHTS: THE CART ===== -->
+    <section class="me-section me-wrap" id="cart">
+      <h2 class="me-h2 reveal">The clearest signal: customers dropped off between the cart and the checkout</h2>
+      <figure class="me-single reveal">
+        <img class="me-shot" src="me-cart.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async"
+             alt="The new cart drawer on moredri.com: two products, quantity controls, the order total and one checkout button" />
+        <figcaption class="me-cap">After: the new cart drawer</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== CHECKOUT ===== -->
+    <section class="me-section me-wrap" id="checkout">
+      <h2 class="me-h2 reveal">Even those who reached the checkout got stuck in it</h2>
+      <p class="me-body reveal">It was one long, crowded page, with lots of small details and no clear hierarchy.</p>
+      <div class="me-panel reveal">
+        <div class="me-co">
+          <div class="me-co__before">
+            <p class="me-label">Before · one page</p>
+            <img class="me-shot" src="me-co-before.jpg?v=196" width="229" height="4024" loading="lazy" decoding="async"
+                 alt="The old checkout: a single long page with coupon and points boxes, billing fields, order details and payment, one under the other" />
+          </div>
+          <div class="me-co__after">
+            <p class="me-label">After · 4 steps</p>
+            <div class="me-co__steps">
+              <figure class="me-co__step"><img class="me-shot" src="me-co-1.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step one: how would you like to receive the order - pickup point near me, another pickup point, or self-pickup" /><figcaption class="me-cap">Shipping method</figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-2.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step two: contact details" /><figcaption class="me-cap">Details &amp; address</figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-3.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step three: order summary with the products, the pickup point and the total" /><figcaption class="me-cap">Order summary</figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-4.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step four: payment by card, Bit, Apple Pay or bank transfer" /><figcaption class="me-cap">Payment</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WRITTEN COMMUNICATION ===== -->
+    <section class="me-section me-wrap" id="comms">
+      <h2 class="me-h2 reveal">The written communication was outdated and confusing</h2>
+      <p class="me-body reveal">Every order set off several systems, and each system sent a message of its own: from a different address, in a different design and sometimes in a different language.</p>
+
+      <div class="me-scen reveal">
+        <p class="me-lead2">A typical scenario: a customer orders lashes, pays by credit card and chooses delivery to a pickup point. This is what she received:</p>
+        <ul class="me-msgs">
+          <li class="me-msg"><span class="me-msg__ch">SMS</span><span><span class="me-msg__from">Grow (the payment processor)</span><span class="me-msg__subj">“Payment made…”</span></span><span class="me-msg__when">Within a minute</span></li>
+          <li class="me-msg"><span class="me-msg__ch">Email</span><span><span class="me-msg__from">Grow · support@grow.security</span><span class="me-msg__subj">“Payment confirmation from Mor Edri”</span></span><span class="me-msg__when">Within a minute</span></li>
+          <li class="me-msg"><span class="me-msg__ch">Email</span><span><span class="me-msg__from">The website (WooCommerce)</span><span class="me-msg__subj">“Your order has been received!”</span><span class="me-msg__note">A default design and 4 attached PDF files, with the Hebrew in them shown as squares</span></span><span class="me-msg__when">Within a minute</span></li>
+          <li class="me-msg"><span class="me-msg__ch">Email</span><span><span class="me-msg__from">Yesh Invoice</span><span class="me-msg__subj">“Tax invoice/receipt”</span><span class="me-msg__note">The invoicing system's branding</span></span><span class="me-msg__when">Within a minute</span></li>
+        </ul>
+        <p class="me-scen__sum">4 messages · 3 senders · 2 channels</p>
+      </div>
+
+      <p class="me-body reveal">So I redesigned all of the written communication: one language, one design and Mor's tone. I built a copy skill that learned her voice from her Instagram, split the emails into 4 clear categories, and built automations for support emails and WhatsApp messages.</p>
+
+      <div class="me-mails reveal">
+        <figure class="me-mail"><div class="me-mail__card"><img src="me-email-before.jpg?v=196" width="624" height="900" loading="lazy" decoding="async" alt="Welcome email: a points card and an offer to match the right curl and length on WhatsApp" /></div><h3>Before the purchase</h3><p>Welcome, abandoned cart, back in stock</p></figure>
+        <figure class="me-mail"><div class="me-mail__card"><img src="me-email-order.jpg?v=196" width="624" height="900" loading="lazy" decoding="async" alt="Order email: paid, being packed in Tiberias, a timeline to pickup and what is in the parcel" /></div><h3>Order &amp; payment</h3><p>Order confirmation, awaiting payment</p></figure>
+        <figure class="me-mail"><div class="me-mail__card"><img src="me-email-ship.jpg?v=196" width="624" height="900" loading="lazy" decoding="async" alt="Shipping email: the parcel has left Tiberias, with the pickup point and the timeline" /></div><h3>Shipping &amp; pickup</h3><p>On the way to the point, ready for pickup</p></figure>
+        <figure class="me-mail"><div class="me-mail__card"><img src="me-email-after.jpg?v=196" width="624" height="900" loading="lazy" decoding="async" alt="After-purchase email: one tip from Mor for the new glue" /></div><h3>After the purchase</h3><p>Tips, points, we've missed you</p></figure>
+      </div>
+    </section>
+
+    <!-- ===== VISUALS ===== -->
+    <section class="me-section me-wrap" id="visuals">
+      <h2 class="me-h2 reveal">Customers left the homepage almost without scrolling</h2>
+      <p class="me-body reveal">26% left before scrolling through 15% of the page, and only 6.5% reached the end. I realised the problem was the visual overload! I started with mobile, because almost 92% of customers come from there, and almost half of them straight from Mor's Instagram:</p>
+
+      <ul class="me-notes--list reveal">
+        <li>A 22.7MB video shown as a blurry strip</li>
+        <li>The WhatsApp bubble sits on the first product</li>
+        <li>The cookie banner: the most common click on the page</li>
+        <li>A loud button on every card, all competing with each other</li>
+      </ul>
+      <div class="me-panel reveal">
+        <div class="me-vis">
+          <div class="me-vis__col">
+            <p class="me-label">Before</p>
+            <div class="me-vis__img">
+              <img class="me-shot" src="me-home-before.jpg?v=196" width="390" height="6520" loading="lazy" decoding="async"
+                   alt="The old mobile homepage: a blurry video strip, product cards with a button each, category tiles and three academy blocks" />
+              <span class="me-arrow" style="--y: 3.37%; width: calc(20px + 30.7%);"></span><span class="me-dot" style="--y: 3.37%; --x: 30.7%;"></span>
+              <span class="me-arrow" style="--y: 9.90%; width: calc(20px + 67.0%);"></span><span class="me-dot" style="--y: 9.90%; --x: 67.0%;"></span>
+              <span class="me-arrow" style="--y: 13.49%; width: calc(20px + 15.2%);"></span><span class="me-dot" style="--y: 13.49%; --x: 15.2%;"></span>
+              <span class="me-arrow" style="--y: 17.32%; width: calc(20px + 25.7%);"></span><span class="me-dot" style="--y: 17.32%; --x: 25.7%;"></span>
+              <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
+              <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
+              <ul class="me-notes me-notes--side">
+                <li class="me-note" style="--y: 3.37%;">A 22.7MB video shown as a blurry strip</li>
+                <li class="me-note" style="--y: 9.90%;">The WhatsApp bubble sits on the first product</li>
+                <li class="me-note" style="--y: 13.49%;">The cookie banner: the most common click on the page</li>
+                <li class="me-note" style="--y: 17.32%;">A loud button on every card, all competing with each other</li>
+              </ul>
+            </div>
+          </div>
+          <div class="me-vis__col">
+            <p class="me-label">After</p>
+            <img class="me-shot" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
+                 alt="The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer" />
+          </div>
+        </div>
+      </div>
+
+      <p class="me-body reveal">After that, I moved on to the category and product pages:</p>
+      <div class="me-pair reveal">
+        <figure><img class="me-shot" src="me-cat.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="The glue category page: category chips, a breadcrumb and the glues in two columns" /><figcaption class="me-cap">Category page · Glues</figcaption></figure>
+        <figure><img class="me-shot" src="me-pdp.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="A product page: 5D premium silk lashes with the gallery on top" /><figcaption class="me-cap">Product page</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== COLOURS ===== -->
+    <section class="me-section me-wrap" id="colors">
+      <h2 class="me-h2 reveal">How did I choose the colours?</h2>
+      <div class="me-colors reveal">
+        <div class="me-color"><div class="me-swatch" style="--c: #713131;"></div><h3>Wine · #713131</h3><p>Seriousness, maturity and strength</p></div>
+        <div class="me-color"><div class="me-swatch" style="--c: #FEAC97;"></div><h3>Signature · #FEAC97</h3><p>The brand's own colour</p></div>
+        <div class="me-color"><div class="me-swatch" style="--c: #FFE49A;"></div><h3>Butter · #FFE49A</h3><p>A reminder of the “oil”</p></div>
+        <div class="me-color"><div class="me-swatch me-swatch--white" style="--c: #FFFFFF;"></div><h3>White · #FFFFFF</h3><p>Cleanliness and elegance</p></div>
+      </div>
+    </section>
+
+    <!-- ===== PERFORMANCE ===== -->
+    <section class="me-section me-wrap" id="performance">
+      <h2 class="me-h2 reveal">Improving performance</h2>
+      <p class="me-body reveal">Alongside the design, I dealt with speed and bugs. On mobile, the homepage loaded an entire 22.7MB video just to show a narrow strip of it, the server ran without a cache, and buttons didn't respond because of a code error. After the fixes:</p>
+      <div class="me-stats reveal">
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">23.5MB<i aria-hidden="true">→</i></span><b class="me-stat__now">2.1MB</b></div><p>Mobile homepage weight</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">1.7 seconds<i aria-hidden="true">→</i></span><b class="me-stat__now">0.07 seconds</b></div><p>Server response time</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">2.6 seconds<i aria-hidden="true">→</i></span><b class="me-stat__now">0.15 seconds</b></div><p>Opening the product-selection window</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">41%<i aria-hidden="true">→</i></span><b class="me-stat__now">0%</b></div><p>Recordings with a code error</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">6.4%<i aria-hidden="true">→</i></span><b class="me-stat__now">0%</b></div><p>Clicks on buttons that don't respond</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">Sold out<i aria-hidden="true">→</i></span><b class="me-stat__now">In stock</b></div><p>5D lashes, from the line that brings in the most</p></div>
+      </div>
+      <div class="me-pending reveal">
+        <h3>Sales data · pending</h3>
+        <p>Orders, cart-to-checkout and conversion, before vs. after. To be added after 4–6 weeks of data (around the end of January 2027).</p>
+      </div>
+      <p class="me-src">Source: on-site measurements and Microsoft Clarity, November–December 2026</p>
+    </section>
+
+    <!-- ===== NEXT PROJECT - the loop now runs Mor Edri -> Talmind -> Bianca -> TrailDesk -> Mor Edri ===== -->
+    <section class="nxt nxt--talmind" aria-label="Next project">
+      <div class="nxt__inner reveal">
+        <a class="nxt__link" href="/talmind">
+          <span class="nxt__text">
+            <span class="nxt__name">Next project<i class="nxt__arrow" aria-hidden="true">→</i></span>
+            <span class="nxt__desc"><b>TALMIND</b> a tablet learning app for Korean classrooms</span>
+          </span>
+          <span class="nxt__frame">
+            <img class="nxt__img" src="tile-talmind.jpg?v=195" width="1200" height="750" alt="" loading="lazy" />
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="me-cta me-wrap">
+      <h2 class="reveal">Liked this project?<br>Let's talk.</h2>
+      <div class="reveal"><a class="pill" href="/#contact"><span>Let's work together</span></a></div>
+      <div><a class="me-backall" href="/#top"><span aria-hidden="true">←</span> Back to all work</a></div>
+    </section>
+    </div><!-- /.me-cover -->
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>© 2026 Yehuda Amitzur</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=195"></script>
+  <script>
+    /* ---- Mor Edri case-study interactions (page-scoped) ----
+         TrailDesk's three moves: the right-side rail, the hero title dissolve, and the cursor
+         parallax on the hero phone, live from the first frame. ---- */
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+      if (reduce) document.querySelectorAll('.me-hero__vid, .me-mock__vid').forEach((v) => { v.pause(); v.remove(); });
+
+      // Right-side progress rail
+      const railEl = document.querySelector('.me-rail');
+      const fill = document.querySelector('.me-rail__fill');
+      const dots = Array.from(document.querySelectorAll('.me-rail__dot')).filter((d) => !d.classList.contains('me-rail__cap'));
+      const railCap = document.querySelector('.me-rail__cap');
+      const targets = dots.map((d) => document.querySelector(d.getAttribute('href')));
+      const revealSec = document.querySelector('#approach');
+      const pgbar = document.querySelector('.pgbar');
+      const pgfill = pgbar && pgbar.firstElementChild;
+      function railUpdate() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        const y = doc.scrollTop, vh = window.innerHeight;
+        const reach = targets.map((t) => (t ? Math.max(0, t.getBoundingClientRect().top + window.scrollY - vh * 0.4) : 0));
+        let startY = revealSec ? revealSec.getBoundingClientRect().top + window.scrollY - vh * 0.6 : 0;
+        if (!(startY < reach[0])) startY = reach[0] - 1;
+        const stops = [startY].concat(reach, [maxScroll]);
+        const segs = stops.length - 1;
+        let seg = 0;
+        for (let i = 0; i < segs; i++) if (y >= stops[i]) seg = i;
+        const span = stops[seg + 1] - stops[seg];
+        const frac = span > 0 ? clamp((y - stops[seg]) / span, 0, 1) : 1;
+        const p = clamp(((seg + frac) / segs) * 100, 0, 100);
+        if (fill) fill.style.height = p + '%';
+        let idx = -1;
+        dots.forEach((d, i) => { const pos = ((i + 1) / segs) * 100; d.style.setProperty('--pos', pos + '%'); if (p + 0.001 >= pos) idx = i; });
+        const started = revealSec ? revealSec.getBoundingClientRect().top < window.innerHeight * 0.6 : true;
+        if (railEl) railEl.classList.toggle('is-on', started);
+        if (pgfill) { pgfill.style.width = p + '%'; pgbar.classList.toggle('is-on', started); }
+        dots.forEach((d, i) => { d.classList.toggle('is-active', i === idx); d.classList.toggle('is-done', i < idx); });
+        if (railCap) railCap.classList.toggle('is-done', p >= 99.5);
+      }
+
+      // Hero title - dissolves as you scroll while the band stays pinned
+      const heroHead = document.querySelector('[data-hero-head]');
+      function heroFade() {
+        if (!heroHead || reduce) return;
+        const o = clamp(1 - window.scrollY / 90, 0, 1);
+        heroHead.style.opacity = o.toFixed(3);
+        heroHead.style.pointerEvents = o < 0.05 ? 'none' : '';
+      }
+      let ticking = false;
+      function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { railUpdate(); heroFade(); ticking = false; }); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+
+      // Hero phone: cursor parallax across the whole window, from the very first frame
+      const phone = document.querySelector('[data-phone]');
+      if (phone && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const hero = phone.closest('.me-hero');
+        let raf = null, tx = 0, ty = 0, cx = 0, cy = 0, box = null;
+        const apply = () => {
+          cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+          const ax = -cy * 0.05, ay = cx * 0.05, deg = Math.hypot(ax, ay);
+          phone.style.translate = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px 0';
+          phone.style.rotate = deg < 0.005 ? 'none' : ax.toFixed(4) + ' ' + ay.toFixed(4) + ' 0 ' + deg.toFixed(3) + 'deg';
+          if (Math.hypot(tx - cx, ty - cy) > 0.3) raf = requestAnimationFrame(apply); else raf = null;
+        };
+        const drop = () => { box = null; };
+        window.addEventListener('scroll', drop, { passive: true });
+        window.addEventListener('resize', drop);
+        window.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const r = box || (box = (hero || phone).getBoundingClientRect());
+          if (r.bottom <= 0) return;
+          tx = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5) * 34;
+          ty = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5) * 22;
+          if (!raf) raf = requestAnimationFrame(apply);
+        }, { passive: true });
+      }
+
+      // The scroll film in the phone waits for the phone to land, and pauses off screen
+      const film = document.querySelector('.me-mock__vid');
+      if (film) {
+        let entered = reduce, inView = false;
+        const settle = () => { (entered && inView) ? film.play().catch(() => {}) : film.pause(); };
+        if (!entered && phone) {
+          phone.addEventListener('animationend', () => { entered = true; settle(); }, { once: true });
+          setTimeout(() => { if (!entered) { entered = true; settle(); } }, 4200);
+        }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((es) => { es.forEach((e) => { inView = e.isIntersecting; settle(); }); }, { threshold: 0.35 }).observe(film);
+        } else { inView = true; settle(); }
+      }
+
+      onScroll();
+      window.addEventListener('load', onScroll);
+    })();
+  </script>
+  <script src="s.js?v=195" defer></script>
+</body>
+</html>
