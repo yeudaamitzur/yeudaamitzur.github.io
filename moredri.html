@@ -317,7 +317,7 @@
     <!-- ===== HERO ===== -->
     <h1 class="sr-only">Mor Edri: redesigning an online store for professional lash products</h1>
     <section class="me-hero me-wrap">
-      <!-- An ME lash studio and its store in five shots at one even pace: past the treatment beds, a shelf of ME products, a stockroom full of stock, a low glide over the beds, then the academy certificates; a 22.5-second seamless loop -->
+      <!-- An ME lash studio and its store in five shots at one even pace: past the treatment beds, a shelf of ME products, a stockroom full of stock, a low glide over the beds, then the academy certificates; a 22.5-second seamless loop, played at double speed (see the page script) -->
       <div class="me-hero__bg" aria-hidden="true">
         <video class="me-hero__vid" autoplay muted loop playsinline preload="metadata">
           <source src="me-hero-studio-tall.mp4?v=212" type="video/mp4" media="(max-width: 600px)" />
@@ -570,6 +570,15 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
       if (reduce) document.querySelectorAll('.me-hero__vid, .me-mock__vid').forEach((v) => { v.pause(); v.remove(); });
+
+      // The hero film plays at double speed; the file itself stays as edited.
+      // Browsers reset playbackRate on load, so set the default too and re-apply on load and play.
+      const heroVid = document.querySelector('.me-hero__vid');
+      if (heroVid) {
+        const fast = () => { heroVid.defaultPlaybackRate = 2; heroVid.playbackRate = 2; };
+        fast();
+        ['loadedmetadata', 'play'].forEach((ev) => heroVid.addEventListener(ev, fast));
+      }
 
       // Right-side progress rail
       const railEl = document.querySelector('.me-rail');
