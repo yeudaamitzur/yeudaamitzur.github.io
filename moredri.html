@@ -49,7 +49,7 @@
       margin-top: 1.1rem; max-width: 64rem; }
     .me-lead2 { font-family: var(--f-display); font-weight: 600; color: var(--ink);
       font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.5; }
-    .me-shot { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 16px); box-shadow: var(--me-shot); background: #fff; }
+    .me-shot { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 16px); border: 1px solid #dad6cb; background: #fff; }
     .me-label { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: .95rem; text-align: center; margin-bottom: 1.1rem; }
     .me-cap { font-family: var(--f-display); font-weight: 600; color: var(--me-mut); font-size: .9rem; line-height: 1.35; }
     .me-panel { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: var(--me-panel);
@@ -99,10 +99,10 @@
     .me-meta dd { font-family: var(--f-display); font-weight: 500; font-size: .98rem; color: var(--ink); }
 
     /* ---------- Measurement ---------- */
-    .me-tools { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
-    .me-tools div { border-top: 1px solid var(--line); padding-top: 1.1rem; }
-    .me-tools h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.25rem); color: var(--ink); }
-    .me-tools p { margin-top: .55rem; color: var(--me-mut); font-family: var(--f-display); font-size: 1rem; line-height: 1.5; max-width: 30ch; }
+    .me-tools { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .me-tools div { background: #f7f6f2; border-radius: 18px; padding: 24px; }
+    .me-tools h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--ink); }
+    .me-tools p { margin-top: 8px; color: #4a473f; font-family: var(--f-display); font-size: 1rem; line-height: 1.5; }
 
     /* ---------- Single screen (cart) and the screen pair (category, product) ---------- */
     .me-single { margin: clamp(1.9rem, 3.6vw, 2.6rem) auto 0; width: clamp(210px, 26vw, 300px); }
@@ -113,7 +113,7 @@
     /* ---------- Checkout: one long page vs four steps ---------- */
     .me-co { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
     .me-co__before { width: clamp(110px, 15vw, 170px); }
-    .me-co__before .me-shot { border-radius: 8px; }
+    .me-co__before .me-shot { border-radius: 8px; border: 0; }
     .me-co__after { padding-right: clamp(0px, 11vw, 140px); }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
     .me-co__step { position: relative; width: clamp(150px, 21vw, 270px); }
@@ -134,11 +134,12 @@
     .me-scen__sum { margin-top: 0; padding-top: 1.1rem; border-top: 2px solid var(--ink); font-family: var(--f-display); font-weight: 800;
       font-size: clamp(1.15rem, 1.8vw, 1.4rem); color: var(--ink); }
     .me-msgs .me-msg:last-child { border-bottom: 0; }
-    .me-mails { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.9rem, 2vw, 1.5rem); }
-    .me-mail__card { background: #f8efed; border: 1px solid #efe0dc; border-radius: 16px; padding: 8px; overflow: hidden; }
-    .me-mail__card img { display: block; width: 100%; height: auto; border-radius: 10px; }
-    .me-mail h3 { margin-top: .9rem; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
-    .me-mail p { margin-top: .3rem; font-family: var(--f-display); font-size: .9rem; color: var(--me-mut); line-height: 1.45; }
+    .me-mails { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    /* the exported card already carries Figma's white card, 1px line and the email's pink margin;
+       the corners are cut here at the card's own 16px-in-208px radius so they scale with it */
+    .me-mail__card img { display: block; width: 100%; height: auto; border-radius: 7.69% / 5.33%; }
+    .me-mail h3 { margin-top: 12px; font-family: var(--f-display); font-weight: 700; font-size: 1.06rem; color: var(--ink); }
+    .me-mail p { margin-top: .2rem; font-family: var(--f-display); font-size: .875rem; color: #8a867b; line-height: 1.45; }
 
     /* ---------- Visuals: the old homepage, marked up ---------- */
     .me-vis { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start;
@@ -167,17 +168,17 @@
     .me-color p { margin-top: .3rem; font-family: var(--f-display); font-size: .95rem; color: var(--me-mut); }
 
     /* ---------- Performance ---------- */
-    .me-stats { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.6rem, 3.4vw, 2.6rem) clamp(1.5rem, 5vw, 4rem); }
-    .me-stat { border-top: 1px solid var(--line); padding-top: 1.1rem; }
-    .me-stat__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; }
-    .me-stat__was { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.5rem); color: var(--me-mut); }
-    .me-stat__was i { font-style: normal; font-weight: 400; margin-left: .35em; }
-    .me-stat__now { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; color: var(--ink); }
-    .me-stat p { margin-top: .35rem; font-family: var(--f-display); font-size: 1rem; color: var(--me-mut); }
-    .me-pending { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: rgba(255,255,255,.55); border-radius: 18px; padding: 1.25rem 1.4rem; }
-    .me-pending h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); }
-    .me-pending p { margin-top: .35rem; font-family: var(--f-display); font-size: .98rem; color: var(--me-mut); line-height: 1.5; }
-    .me-src { margin-top: 1.1rem; font-size: .82rem; color: var(--me-mut); }
+    .me-stats { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .me-stat { background: #f7f6f2; border-radius: 18px; padding: 24px 28px; }
+    .me-stat__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+    .me-stat__was { font-family: var(--f-display); font-weight: 600; font-size: 1.5rem; color: #8a867b; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+    .me-stat__arr { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; color: #8a867b; }
+    .me-stat__now { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 3.6vw, 2.75rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+    .me-stat p { margin-top: 6px; font-family: var(--f-display); font-size: 1rem; color: #4a473f; }
+    .me-pending { margin-top: 16px; background: #e8e6df; border: 1.5px dashed #b9b4a8; border-radius: 18px; padding: 24px 28px; }
+    .me-pending h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.125rem; color: var(--ink); }
+    .me-pending p { margin-top: 6px; font-family: var(--f-display); font-size: .94rem; line-height: 1.47; color: #8a867b; }
+    .me-src { margin-top: 18px; font-family: var(--f-display); font-size: .8125rem; color: #8a867b; }
 
     /* ---------- CTA ---------- */
     .me-cta { margin-top: clamp(1.75rem, 4vw, 3.25rem);
@@ -188,16 +189,24 @@
     .me-backall:hover { color: var(--brand); gap: .8em; }
 
     /* ---------- Right-side scroll progress rail (TrailDesk's) ---------- */
-    .me-rail { position: fixed; right: max(10px, calc((100vw - 1180px) / 2 - 50px)); top: 50%; transform: translateY(-50%); z-index: 55; height: min(52vh, 440px); display: flex; align-items: center;
+    .me-rail { position: fixed; left: calc(50% + min(590px, 50vw) - var(--pad) + 18px); top: 50%; transform: translateY(-50%); z-index: 55; height: min(52vh, 440px); display: flex; align-items: center;
       opacity: 0; pointer-events: none; transition: opacity .4s ease; }
     .me-rail.is-on { opacity: 1; pointer-events: auto; }
     .me-rail__bar { position: relative; width: 2px; height: 100%; background: var(--line); border-radius: 2px; }
     .me-rail__fill { position: absolute; left: 0; top: 0; width: 2px; height: 0; background: var(--brand); border-radius: 2px; }
     .me-rail__dots { position: absolute; left: 50%; top: 0; height: 100%; width: 0; transform: translateX(-50%); display: block; }
-    .me-rail__dot { position: absolute; left: 0; top: var(--pos, 0%); margin: -4.5px 0 0 -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--line); transition: transform .3s ease, box-shadow .3s ease, background .3s ease; }
+    .me-rail__dot { position: absolute; left: 0; top: var(--pos, 0%); width: 0; height: 0; }
     .me-rail__cap { top: 100%; }
-    .me-rail__dot.is-done { background: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
-    .me-rail__dot.is-active { background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); transform: scale(1.55); }
+    .me-rail__pip { position: absolute; left: -4.5px; top: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--line); transition: transform .3s ease, box-shadow .3s ease, background .3s ease; }
+    .me-rail__dot.is-done .me-rail__pip { background: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+    .me-rail__dot.is-active .me-rail__pip { background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); transform: scale(1.55); }
+    .me-rail__chip { position: absolute; left: 17px; top: 0; transform: translateY(-50%); white-space: nowrap;
+      font-family: var(--f-display); font-weight: 600; font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 99px;
+      border: 1px solid #dad6cb; color: #8a867b; opacity: .55; transition: opacity .3s ease, background .3s ease, color .3s ease, border-color .3s ease; }
+    .me-rail__dot:hover .me-rail__chip { opacity: 1; }
+    .me-rail__dot.is-active .me-rail__chip { opacity: 1; background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+    /* the chips need ~135px beside the content; narrower windows keep the dots alone */
+    @media (max-width: 1419px) { .me-rail__chip { display: none; } }
     .me .hdr--float { animation: hdrIn 1.15s cubic-bezier(.2,.7,.2,1) .85s both; }
 
     /* ---------- Responsive ---------- */
@@ -271,13 +280,13 @@
   <nav class="me-rail" aria-label="Section progress">
     <span class="me-rail__bar"><span class="me-rail__fill"></span></span>
     <span class="me-rail__dots">
-      <a class="me-rail__dot" href="#measure" aria-label="Measurement"></a>
-      <a class="me-rail__dot" href="#cart" aria-label="Insights: the cart"></a>
-      <a class="me-rail__dot" href="#checkout" aria-label="Checkout"></a>
-      <a class="me-rail__dot" href="#comms" aria-label="Written communication"></a>
-      <a class="me-rail__dot" href="#visuals" aria-label="Visuals"></a>
-      <a class="me-rail__dot" href="#performance" aria-label="Performance"></a>
-      <span class="me-rail__dot me-rail__cap" aria-hidden="true"></span>
+      <a class="me-rail__dot" href="#measure"><i class="me-rail__pip" aria-hidden="true"></i><span class="me-rail__chip">Measurement</span></a>
+      <a class="me-rail__dot" href="#cart"><i class="me-rail__pip" aria-hidden="true"></i><span class="me-rail__chip">Insights</span></a>
+      <a class="me-rail__dot" href="#checkout"><i class="me-rail__pip" aria-hidden="true"></i><span class="me-rail__chip">Checkout</span></a>
+      <a class="me-rail__dot" href="#comms"><i class="me-rail__pip" aria-hidden="true"></i><span class="me-rail__chip">Communication</span></a>
+      <a class="me-rail__dot" href="#visuals"><i class="me-rail__pip" aria-hidden="true"></i><span class="me-rail__chip">Visuals</span></a>
+      <a class="me-rail__dot" href="#performance"><i class="me-rail__pip" aria-hidden="true"></i><span class="me-rail__chip">Performance</span></a>
+      <span class="me-rail__dot me-rail__cap" aria-hidden="true"><i class="me-rail__pip"></i></span>
     </span>
   </nav>
 
@@ -461,12 +470,12 @@
       <h2 class="me-h2 reveal">Improving performance</h2>
       <p class="me-body reveal">Alongside the design, I dealt with speed and bugs. On mobile, the homepage loaded an entire 22.7MB video just to show a narrow strip of it, the server ran without a cache, and buttons didn't respond because of a code error. After the fixes:</p>
       <div class="me-stats reveal">
-        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">23.5MB<i aria-hidden="true">→</i></span><b class="me-stat__now">2.1MB</b></div><p>Mobile homepage weight</p></div>
-        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">1.7 seconds<i aria-hidden="true">→</i></span><b class="me-stat__now">0.07 seconds</b></div><p>Server response time</p></div>
-        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">2.6 seconds<i aria-hidden="true">→</i></span><b class="me-stat__now">0.15 seconds</b></div><p>Opening the product-selection window</p></div>
-        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">41%<i aria-hidden="true">→</i></span><b class="me-stat__now">0%</b></div><p>Recordings with a code error</p></div>
-        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">6.4%<i aria-hidden="true">→</i></span><b class="me-stat__now">0%</b></div><p>Clicks on buttons that don't respond</p></div>
-        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">Sold out<i aria-hidden="true">→</i></span><b class="me-stat__now">In stock</b></div><p>5D lashes, from the line that brings in the most</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">23.5MB</span><span class="me-stat__arr" aria-hidden="true">→</span><b class="me-stat__now">2.1MB</b></div><p>Mobile homepage weight</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">1.7 seconds</span><span class="me-stat__arr" aria-hidden="true">→</span><b class="me-stat__now">0.07 seconds</b></div><p>Server response time</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">2.6 seconds</span><span class="me-stat__arr" aria-hidden="true">→</span><b class="me-stat__now">0.15 seconds</b></div><p>Opening the product-selection window</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">41%</span><span class="me-stat__arr" aria-hidden="true">→</span><b class="me-stat__now">0%</b></div><p>Recordings with a code error</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">6.4%</span><span class="me-stat__arr" aria-hidden="true">→</span><b class="me-stat__now">0%</b></div><p>Clicks on buttons that don't respond</p></div>
+        <div class="me-stat"><div class="me-stat__row"><span class="me-stat__was">Sold out</span><span class="me-stat__arr" aria-hidden="true">→</span><b class="me-stat__now">In stock</b></div><p>5D lashes, from the line that brings in the most</p></div>
       </div>
       <div class="me-pending reveal">
         <h3>Sales data · pending</h3>
