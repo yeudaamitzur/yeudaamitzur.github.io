@@ -82,7 +82,7 @@
     /* same measured opening as TrailDesk's mock (871x1892 inside 957x1971) */
     .me-mock__screen { position: absolute; z-index: 1; left: 4.389%; top: 2.131%; width: 91.014%; height: 95.992%;
       border-radius: 11.808% / 5.733%; overflow: hidden;
-      background: #fff url("me-hero-screen-poster.jpg?v=197") center top / cover no-repeat; }
+      background: #fff url("me-hero-screen-poster.jpg?v=199") center top / cover no-repeat; }
     .me-mock__vid { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     @keyframes mePhoneIn { from { opacity: 0; transform: translateY(64px) scale(1.08); } to { opacity: 1; transform: none; } }
     .me-cover { position: relative; z-index: 2;
@@ -179,6 +179,22 @@
     .me-pending h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.125rem; color: var(--ink); }
     .me-pending p { margin-top: 6px; font-family: var(--f-display); font-size: .94rem; line-height: 1.47; color: #8a867b; }
     .me-src { margin-top: 18px; font-family: var(--f-display); font-size: .8125rem; color: #8a867b; }
+
+    /* ---------- The live store, in a phone (loads only on request) ---------- */
+    .me-live { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); display: flex; flex-direction: column; align-items: center; }
+    .me-live .me-mock { width: min(340px, 78vw); }
+    .me-live__screen { background: #fff; }
+    .me-live__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      filter: brightness(.8) saturate(.9); transition: opacity .5s ease; }
+    .me-live__start { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); white-space: nowrap;
+      border: 0; cursor: pointer; border-radius: 999px; padding: .9rem 1.45rem; background: var(--ink); color: #fff;
+      font-family: var(--f-display); font-weight: 600; font-size: 1rem; box-shadow: 0 10px 28px -10px rgba(0,0,0,.5);
+      transition: transform .25s ease, background .25s ease, opacity .4s ease; }
+    .me-live__start:hover { background: var(--brand); transform: translate(-50%, -50%) scale(1.04); }
+    .me-live__frame { position: absolute; left: 0; top: 0; z-index: 1; width: 390px; border: 0; background: #fff; transform-origin: 0 0; }
+    .me-live.is-loading .me-live__start { opacity: .6; pointer-events: none; }
+    .me-live.is-live .me-live__poster, .me-live.is-live .me-live__start { opacity: 0; pointer-events: none; }
+    .me-live__note { margin-top: 1.1rem; font-family: var(--f-display); font-size: .9rem; color: var(--me-mut); text-align: center; }
 
     /* ---------- CTA ---------- */
     .me-cta { margin-top: clamp(1.75rem, 4vw, 3.25rem);
@@ -313,9 +329,9 @@
         <div class="me-mock">
           <img src="td-hero-mock.png?v=195" width="860" height="1771" fetchpriority="high" decoding="async" alt="" />
           <span class="me-mock__screen">
-            <video class="me-mock__vid" muted loop playsinline preload="auto" poster="me-hero-screen-poster.jpg?v=197"
+            <video class="me-mock__vid" muted loop playsinline preload="auto" poster="me-hero-screen-poster.jpg?v=199"
                    aria-label="A scroll through the new moredri.com homepage on a phone, recorded 14.12.2026">
-              <source src="me-hero-screen.mp4?v=198" type="video/mp4" />
+              <source src="me-hero-screen.mp4?v=199" type="video/mp4" />
             </video>
           </span>
         </div>
@@ -366,8 +382,8 @@
         <div class="me-co">
           <div class="me-co__before">
             <p class="me-label">Before · one page</p>
-            <img class="me-shot" src="me-co-before.jpg?v=196" width="229" height="4024" loading="lazy" decoding="async"
-                 alt="The old checkout: a single long page with coupon and points boxes, billing fields, order details and payment, one under the other" />
+            <img class="me-shot" src="me-co-before.jpg?v=200" width="460" height="4387" loading="lazy" decoding="async"
+                 alt="The old checkout: a single long page with login and coupon links, billing fields, order details and payment, one under the other" />
           </div>
           <div class="me-co__after">
             <p class="me-label">After · 4 steps</p>
@@ -424,19 +440,19 @@
           <div class="me-vis__col">
             <p class="me-label">Before</p>
             <div class="me-vis__img">
-              <img class="me-shot" src="me-home-before.jpg?v=196" width="390" height="6520" loading="lazy" decoding="async"
+              <img class="me-shot" src="me-home-before.jpg?v=200" width="520" height="8004" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-arrow" style="--y: 3.37%; width: calc(20px + 30.7%);"></span><span class="me-dot" style="--y: 3.37%; --x: 30.7%;"></span>
-              <span class="me-arrow" style="--y: 9.90%; width: calc(20px + 67.0%);"></span><span class="me-dot" style="--y: 9.90%; --x: 67.0%;"></span>
-              <span class="me-arrow" style="--y: 13.49%; width: calc(20px + 15.2%);"></span><span class="me-dot" style="--y: 13.49%; --x: 15.2%;"></span>
-              <span class="me-arrow" style="--y: 17.32%; width: calc(20px + 25.7%);"></span><span class="me-dot" style="--y: 17.32%; --x: 25.7%;"></span>
+              <span class="me-arrow" style="--y: 3.22%; width: calc(20px + 30%);"></span><span class="me-dot" style="--y: 3.22%; --x: 30%;"></span>
+              <span class="me-arrow" style="--y: 12.1%; width: calc(20px + 91%);"></span><span class="me-dot" style="--y: 12.1%; --x: 91%;"></span>
+              <span class="me-arrow" style="--y: 13.9%; width: calc(20px + 15%);"></span><span class="me-dot" style="--y: 13.9%; --x: 15%;"></span>
+              <span class="me-arrow" style="--y: 10.7%; width: calc(20px + 27.6%);"></span><span class="me-dot" style="--y: 10.7%; --x: 27.6%;"></span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
               <ul class="me-notes me-notes--side">
-                <li class="me-note" style="--y: 3.37%;">A 22.7MB video shown as a blurry strip</li>
-                <li class="me-note" style="--y: 9.90%;">The WhatsApp bubble sits on the first product</li>
-                <li class="me-note" style="--y: 13.49%;">The cookie banner: the most common click on the page</li>
-                <li class="me-note" style="--y: 17.32%;">A loud button on every card, all competing with each other</li>
+                <li class="me-note" style="--y: 3.22%;">A 22.7MB video shown as a blurry strip</li>
+                <li class="me-note" style="--y: 12.1%;">The WhatsApp bubble sits on the first product</li>
+                <li class="me-note" style="--y: 13.9%;">The cookie banner: the most common click on the page</li>
+                <li class="me-note" style="--y: 10.7%;">A loud button on every card, all competing with each other</li>
               </ul>
             </div>
           </div>
@@ -483,6 +499,24 @@
         <p>Orders, cart-to-checkout and conversion, before vs. after. To be added after 4–6 weeks of data (around the end of January 2027).</p>
       </div>
       <p class="me-src">Source: on-site measurements and Microsoft Clarity, November–December 2026</p>
+    </section>
+
+    <!-- ===== THE LIVE STORE - moredri.com in a phone, loaded only when the visitor asks for it, so the page
+         stays light and Mor's analytics only see people who chose to open it (they arrive as referrals
+         from yehudaamitzur.com, so they can be filtered out of her before/after numbers). ===== -->
+    <section class="me-section me-wrap" id="live">
+      <h2 class="me-h2 reveal">Try the live store</h2>
+      <p class="me-body reveal">This is moredri.com as it runs today. Scroll it, open products and move between pages.</p>
+      <div class="me-live reveal" data-live>
+        <div class="me-mock">
+          <img src="td-hero-mock.png?v=195" width="860" height="1771" loading="lazy" decoding="async" alt="" />
+          <span class="me-mock__screen me-live__screen">
+            <img class="me-live__poster" src="me-hero-screen-poster.jpg?v=199" width="660" height="1428" loading="lazy" decoding="async" alt="" />
+            <button class="me-live__start" type="button">Open the live store</button>
+          </span>
+        </div>
+        <p class="me-live__note">moredri.com · live</p>
+      </div>
     </section>
 
     <!-- ===== NEXT PROJECT - the loop now runs Mor Edri -> Talmind -> Bianca -> TrailDesk -> Mor Edri ===== -->
@@ -532,7 +566,7 @@
       const dots = Array.from(document.querySelectorAll('.me-rail__dot')).filter((d) => !d.classList.contains('me-rail__cap'));
       const railCap = document.querySelector('.me-rail__cap');
       const targets = dots.map((d) => document.querySelector(d.getAttribute('href')));
-      const revealSec = document.querySelector('.me-meta');   // rail appears as soon as the details row comes into view
+      const revealSec = document.querySelector('.me-meta');   // rail appears only once the details row has left the top of the screen
       const pgbar = document.querySelector('.pgbar');
       const pgfill = pgbar && pgbar.firstElementChild;
       function railUpdate() {
@@ -540,7 +574,7 @@
         const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
         const y = doc.scrollTop, vh = window.innerHeight;
         const reach = targets.map((t) => (t ? Math.max(0, t.getBoundingClientRect().top + window.scrollY - vh * 0.4) : 0));
-        let startY = revealSec ? revealSec.getBoundingClientRect().top + window.scrollY - vh * 0.9 : 0;
+        let startY = revealSec ? revealSec.getBoundingClientRect().bottom + window.scrollY : 0;
         if (!(startY < reach[0])) startY = reach[0] - 1;
         const stops = [startY].concat(reach, [maxScroll]);
         const segs = stops.length - 1;
@@ -552,7 +586,7 @@
         if (fill) fill.style.height = p + '%';
         let idx = -1;
         dots.forEach((d, i) => { const pos = ((i + 1) / segs) * 100; d.style.setProperty('--pos', pos + '%'); if (p + 0.001 >= pos) idx = i; });
-        const started = revealSec ? revealSec.getBoundingClientRect().top < window.innerHeight * 0.9 : true;
+        const started = revealSec ? revealSec.getBoundingClientRect().bottom <= 0 : true;
         if (railEl) railEl.classList.toggle('is-on', started);
         if (pgfill) { pgfill.style.width = p + '%'; pgbar.classList.toggle('is-on', started); }
         dots.forEach((d, i) => { d.classList.toggle('is-active', i === idx); d.classList.toggle('is-done', i < idx); });
@@ -609,6 +643,23 @@
         if ('IntersectionObserver' in window) {
           new IntersectionObserver((es) => { es.forEach((e) => { inView = e.isIntersecting; settle(); }); }, { threshold: 0.35 }).observe(film);
         } else { inView = true; settle(); }
+      }
+
+      // The live store: an iframe at a real phone width (390px), scaled to fit the mock's screen
+      const live = document.querySelector('[data-live]');
+      if (live) {
+        const box = live.querySelector('.me-live__screen'), btn = live.querySelector('.me-live__start');
+        let fr = null;
+        const fit = () => { if (!fr) return; const k = box.clientWidth / 390; fr.style.transform = 'scale(' + k + ')'; fr.style.height = (box.clientHeight / k) + 'px'; };
+        btn.addEventListener('click', () => {
+          if (fr) return;
+          live.classList.add('is-loading');
+          fr = document.createElement('iframe');
+          fr.className = 'me-live__frame'; fr.title = 'moredri.com, live'; fr.src = 'https://moredri.com/';
+          fr.addEventListener('load', () => { live.classList.remove('is-loading'); live.classList.add('is-live'); }, { once: true });
+          box.insertBefore(fr, box.firstChild); fit();
+        });
+        window.addEventListener('resize', fit);
       }
 
       onScroll();
