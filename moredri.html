@@ -82,7 +82,7 @@
     /* same measured opening as TrailDesk's mock (871x1892 inside 957x1971) */
     .me-mock__screen { position: absolute; z-index: 1; left: 4.389%; top: 2.131%; width: 91.014%; height: 95.992%;
       border-radius: 11.808% / 5.733%; overflow: hidden;
-      background: #fff url("me-hero-screen-poster.jpg?v=196") center top / cover no-repeat; }
+      background: #fff url("me-hero-screen-poster.jpg?v=197") center top / cover no-repeat; }
     .me-mock__vid { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     @keyframes mePhoneIn { from { opacity: 0; transform: translateY(64px) scale(1.08); } to { opacity: 1; transform: none; } }
     .me-cover { position: relative; z-index: 2;
@@ -189,7 +189,7 @@
     .me-backall:hover { color: var(--brand); gap: .8em; }
 
     /* ---------- Right-side scroll progress rail (TrailDesk's) ---------- */
-    .me-rail { position: fixed; left: calc(50% + min(590px, 50vw) - var(--pad) + 18px); top: 50%; transform: translateY(-50%); z-index: 55; height: min(52vh, 440px); display: flex; align-items: center;
+    .me-rail { position: fixed; right: max(10px, calc((100vw - 1180px) / 2 - 50px)); top: 50%; transform: translateY(-50%); z-index: 55; height: min(52vh, 440px); display: flex; align-items: center;
       opacity: 0; pointer-events: none; transition: opacity .4s ease; }
     .me-rail.is-on { opacity: 1; pointer-events: auto; }
     .me-rail__bar { position: relative; width: 2px; height: 100%; background: var(--line); border-radius: 2px; }
@@ -200,13 +200,16 @@
     .me-rail__pip { position: absolute; left: -4.5px; top: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--line); transition: transform .3s ease, box-shadow .3s ease, background .3s ease; }
     .me-rail__dot.is-done .me-rail__pip { background: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
     .me-rail__dot.is-active .me-rail__pip { background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); transform: scale(1.55); }
-    .me-rail__chip { position: absolute; left: 17px; top: 0; transform: translateY(-50%); white-space: nowrap;
-      font-family: var(--f-display); font-weight: 600; font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 99px;
-      border: 1px solid #dad6cb; color: #8a867b; opacity: .55; transition: opacity .3s ease, background .3s ease, color .3s ease, border-color .3s ease; }
-    .me-rail__dot:hover .me-rail__chip { opacity: 1; }
+    /* the rail keeps the site's usual spot; its chips open toward the page, on the page colour so they stay legible */
+    .me-rail__chip { position: absolute; right: 14px; top: 0; transform: translateY(-50%); white-space: nowrap;
+      font-family: var(--f-display); font-weight: 600; font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 99px;
+      background: var(--bg); border: 1px solid #e4e1d9; color: #b3afa5; opacity: 0; pointer-events: none;
+      transition: opacity .3s ease, background .3s ease, color .3s ease, border-color .3s ease; }
+    /* only the live step's chip stays out; hovering the rail shows the rest, so the page edge stays clean */
+    .me-rail:hover .me-rail__chip { opacity: 1; pointer-events: auto; }
+    .me-rail__dot:hover .me-rail__chip { color: #8a867b; border-color: #dad6cb; }
     .me-rail__dot.is-active .me-rail__chip { opacity: 1; background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
-    /* the chips need ~135px beside the content; narrower windows keep the dots alone */
-    @media (max-width: 1419px) { .me-rail__chip { display: none; } }
+    @media (max-width: 1299px) { .me-rail__chip { display: none; } }
     .me .hdr--float { animation: hdrIn 1.15s cubic-bezier(.2,.7,.2,1) .85s both; }
 
     /* ---------- Responsive ---------- */
@@ -312,9 +315,9 @@
         <div class="me-mock">
           <img src="td-hero-mock.png?v=195" width="860" height="1771" fetchpriority="high" decoding="async" alt="" />
           <span class="me-mock__screen">
-            <video class="me-mock__vid" muted loop playsinline preload="auto" poster="me-hero-screen-poster.jpg?v=196"
+            <video class="me-mock__vid" muted loop playsinline preload="auto" poster="me-hero-screen-poster.jpg?v=197"
                    aria-label="A scroll through the new moredri.com homepage on a phone, recorded 14.12.2026">
-              <source src="me-hero-screen.mp4?v=196" type="video/mp4" />
+              <source src="me-hero-screen.mp4?v=197" type="video/mp4" />
             </video>
           </span>
         </div>
