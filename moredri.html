@@ -194,6 +194,10 @@
     .me-live__frame { position: absolute; left: 0; top: 0; z-index: 1; width: 390px; border: 0; background: #fff; transform-origin: 0 0; }
     .me-live.is-loading .me-live__start { opacity: .6; pointer-events: none; }
     .me-live.is-live .me-live__poster, .me-live.is-live .me-live__start { opacity: 0; pointer-events: none; }
+    /* Over the live phone the site's purple cursor steps aside: the frame has its own (real) cursor */
+    html.has-cursor .me-live .me-mock, html.has-cursor .me-live .me-mock * { cursor: auto !important; }
+    html.has-cursor .me-live .me-live__start { cursor: pointer !important; }
+    html.me-cursor-off .cursor-dot { opacity: 0 !important; visibility: hidden !important; }
     .me-live__note { margin-top: 1.1rem; font-family: var(--f-display); font-size: .9rem; color: var(--me-mut); text-align: center; }
 
     /* ---------- CTA ---------- */
@@ -367,11 +371,14 @@
     <!-- ===== INSIGHTS: THE CART ===== -->
     <section class="me-section me-wrap" id="cart">
       <h2 class="me-h2 reveal">The clearest signal: customers dropped off between the cart and the checkout</h2>
-      <figure class="me-single reveal">
-        <img class="me-shot" src="me-cart.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async"
+      <div class="me-pair reveal">
+        <figure><img class="me-shot" src="me-cart-before.jpg?v=201" width="600" height="1298" loading="lazy" decoding="async"
+             alt="The old side cart: one product, the subtotal, a go-to-cart button and a payment button" />
+          <figcaption class="me-cap">Before: the old side cart</figcaption></figure>
+        <figure><img class="me-shot" src="me-cart.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async"
              alt="The new cart drawer on moredri.com: two products, quantity controls, the order total and one checkout button" />
-        <figcaption class="me-cap">After: the new cart drawer</figcaption>
-      </figure>
+          <figcaption class="me-cap">After: the new cart drawer</figcaption></figure>
+      </div>
     </section>
 
     <!-- ===== CHECKOUT ===== -->
@@ -382,7 +389,7 @@
         <div class="me-co">
           <div class="me-co__before">
             <p class="me-label">Before · one page</p>
-            <img class="me-shot" src="me-co-before.jpg?v=200" width="460" height="4387" loading="lazy" decoding="async"
+            <img class="me-shot" src="me-co-before.jpg?v=201" width="460" height="4438" loading="lazy" decoding="async"
                  alt="The old checkout: a single long page with login and coupon links, billing fields, order details and payment, one under the other" />
           </div>
           <div class="me-co__after">
@@ -440,19 +447,19 @@
           <div class="me-vis__col">
             <p class="me-label">Before</p>
             <div class="me-vis__img">
-              <img class="me-shot" src="me-home-before.jpg?v=200" width="520" height="8004" loading="lazy" decoding="async"
+              <img class="me-shot" src="me-home-before.jpg?v=201" width="520" height="8063" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-arrow" style="--y: 3.22%; width: calc(20px + 30%);"></span><span class="me-dot" style="--y: 3.22%; --x: 30%;"></span>
-              <span class="me-arrow" style="--y: 12.1%; width: calc(20px + 91%);"></span><span class="me-dot" style="--y: 12.1%; --x: 91%;"></span>
-              <span class="me-arrow" style="--y: 13.9%; width: calc(20px + 15%);"></span><span class="me-dot" style="--y: 13.9%; --x: 15%;"></span>
-              <span class="me-arrow" style="--y: 10.7%; width: calc(20px + 27.6%);"></span><span class="me-dot" style="--y: 10.7%; --x: 27.6%;"></span>
+              <span class="me-arrow" style="--y: 3.93%; width: calc(20px + 30%);"></span><span class="me-dot" style="--y: 3.93%; --x: 30%;"></span>
+              <span class="me-arrow" style="--y: 12.2%; width: calc(20px + 91%);"></span><span class="me-dot" style="--y: 12.2%; --x: 91%;"></span>
+              <span class="me-arrow" style="--y: 13.7%; width: calc(20px + 15%);"></span><span class="me-dot" style="--y: 13.7%; --x: 15%;"></span>
+              <span class="me-arrow" style="--y: 16.24%; width: calc(20px + 27.6%);"></span><span class="me-dot" style="--y: 16.24%; --x: 27.6%;"></span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
               <ul class="me-notes me-notes--side">
-                <li class="me-note" style="--y: 3.22%;">A 22.7MB video shown as a blurry strip</li>
-                <li class="me-note" style="--y: 12.1%;">The WhatsApp bubble sits on the first product</li>
-                <li class="me-note" style="--y: 13.9%;">The cookie banner: the most common click on the page</li>
-                <li class="me-note" style="--y: 10.7%;">A loud button on every card, all competing with each other</li>
+                <li class="me-note" style="--y: 3.93%;">A 22.7MB video shown as a blurry strip</li>
+                <li class="me-note" style="--y: 12.2%;">The WhatsApp bubble sits on the first product</li>
+                <li class="me-note" style="--y: 13.7%;">The cookie banner: the most common click on the page</li>
+                <li class="me-note" style="--y: 16.24%;">A loud button on every card, all competing with each other</li>
               </ul>
             </div>
           </div>
@@ -655,11 +662,14 @@
           if (fr) return;
           live.classList.add('is-loading');
           fr = document.createElement('iframe');
-          fr.className = 'me-live__frame'; fr.title = 'moredri.com, live'; fr.src = 'https://moredri.com/';
+          fr.className = 'me-live__frame'; fr.title = 'moredri.com, live'; fr.src = 'https://moredri.com/?from=portfolio';   // a query string skips the page cache, so the frame gets today's page
           fr.addEventListener('load', () => { live.classList.remove('is-loading'); live.classList.add('is-live'); }, { once: true });
           box.insertBefore(fr, box.firstChild); fit();
         });
         window.addEventListener('resize', fit);
+        const mock = live.querySelector('.me-mock'), root = document.documentElement;
+        mock.addEventListener('mouseenter', () => root.classList.add('me-cursor-off'));
+        mock.addEventListener('mouseleave', () => root.classList.remove('me-cursor-off'));
       }
 
       onScroll();
