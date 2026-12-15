@@ -84,6 +84,7 @@
       border-radius: 11.808% / 5.733%; overflow: hidden;
       background: #fff url("me-hero-screen-poster.jpg?v=202") center top / cover no-repeat; }
     .me-mock__vid { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .me-mock__cv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; pointer-events: none; }
     @keyframes mePhoneIn { from { opacity: 0; transform: translateY(64px) scale(1.08); } to { opacity: 1; transform: none; } }
     .me-cover { position: relative; z-index: 2;
       background: linear-gradient(180deg, rgba(240,239,233,0) 0, var(--bg) clamp(200px, 26vh, 340px)); }
@@ -261,7 +262,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
-      .me-mock__vid, .me-hero__vid { display: none; }
+      .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: static; }
     }
@@ -335,8 +336,9 @@
           <span class="me-mock__screen">
             <video class="me-mock__vid" muted loop playsinline preload="auto" poster="me-hero-screen-poster.jpg?v=202"
                    aria-label="A scroll through the new moredri.com homepage on a phone, recorded 14.12.2026">
-              <source src="me-hero-screen.mp4?v=202" type="video/mp4" />
+              <source src="me-hero-screen.mp4?v=203" type="video/mp4" />
             </video>
+            <canvas class="me-mock__cv" width="780" height="1688" aria-hidden="true"></canvas>
           </span>
         </div>
       </div>
@@ -640,6 +642,14 @@
 
       // The scroll film in the phone waits for the phone to land, and pauses off screen
       const film = document.querySelector('.me-mock__vid');
+      // Chrome on the Mac paints <video> a shade lighter than images (the colours look washed out once it plays).
+      // Painted through a canvas, every frame matches the poster exactly.
+      const cv = document.querySelector('.me-mock__cv');
+      if (film && cv && 'requestVideoFrameCallback' in film) {
+        const g = cv.getContext('2d');
+        const paint = () => { g.drawImage(film, 0, 0, cv.width, cv.height); film.requestVideoFrameCallback(paint); };
+        film.requestVideoFrameCallback(paint);
+      }
       if (film) {
         let entered = reduce, inView = false;
         const settle = () => { (entered && inView) ? film.play().catch(() => {}) : film.pause(); };
