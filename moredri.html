@@ -123,6 +123,7 @@
     .me-co__before { width: clamp(110px, 15vw, 170px); }
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
     .me-co__after { --stepw: clamp(150px, 21vw, 270px); --b: clamp(58px, 5.5vw, 74px); }
+    .me-co__after > .me-label { width: var(--stepw); } /* centred over the screens, not the screens + circle */
     .me-co__track { display: grid; grid-template-columns: auto auto; column-gap: clamp(28px, 4vw, 56px); }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
     .me-co__step { position: relative; width: var(--stepw); --r: clamp(10px, 1.4vw, 16px); }
