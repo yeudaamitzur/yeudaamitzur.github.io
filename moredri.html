@@ -37,7 +37,7 @@
        Everything DRAWN here carries the store's own colours (salmon #FEAC97, wine #713131);
        the purple left is the site's own voice: the header, the rail and the next-project link.
        ========================================================= */
-    .me { --me-salmon: #FEAC97; --me-wine: #713131; --me-note: #9B4646;
+    .me { --me-salmon: #FEAC97; --me-wine: #713131; --me-note: #5c574e; /* problem notes: a warm dark grey from the portfolio's ink, not a colour */
           --me-panel: #e8e6df; --me-mut: rgba(40,37,30,0.58);
           --me-shot: 0 1px 3px rgba(40,37,30,.08), 0 14px 34px -14px rgba(40,37,30,.30); }
     .me-wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: var(--pad); }
@@ -190,26 +190,33 @@
     .me-mail p { margin-top: .2rem; font-family: var(--f-display); font-size: .875rem; color: #8a867b; line-height: 1.45; }
 
     /* ---------- Visuals: the old homepage, marked up ---------- */
-    /* old homepage on the left, the new one centred on the page */
-    .me-vis { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; column-gap: 1.5rem; }
+    /* old homepage on the left with its notes beside it, the new one centred on the page. The first column is
+       never narrower than old screen + notes + a clear gap, so the notes never touch the new screen */
+    .me-vis { --vb: clamp(140px, 18vw, 220px); --nw: 124px;
+      display: grid; grid-template-columns: minmax(calc(var(--vb) + 26px + var(--nw) + 44px - 1.5rem), 1fr) auto 1fr;
+      align-items: start; column-gap: 1.5rem; }
     .me-vis__col:first-child { justify-self: start; }
-    .me-vis__col { width: clamp(140px, 18vw, 220px); }
+    .me-vis__col { width: var(--vb); }
     .me-vis__img { position: relative; }
     .me-vis__img .me-shot { border-radius: 10px; }
-    /* the notes: a numbered list above the screens, each number pinned on the old homepage where it applies */
-    .me-notes--list { list-style: none; counter-reset: me-n; margin: clamp(1.4rem, 3vw, 2rem) 0 0; padding: 0;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .7rem 2rem; }
-    .me-notes--list li { counter-increment: me-n; position: relative; padding-left: 30px; font-family: var(--f-display); font-weight: 600;
-      font-size: .92rem; line-height: 1.4; color: var(--me-note); }
-    .me-notes--list li::before { content: counter(me-n); position: absolute; left: 0; top: .05em; width: 20px; height: 20px; border-radius: 50%;
-      display: grid; place-items: center; background: var(--me-note); color: #fff; font-size: .7rem; font-weight: 700; }
-    .me-dot { position: absolute; top: var(--y); left: var(--x); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-      display: grid; place-items: center; background: var(--me-note); color: #fff; font-family: var(--f-display); font-weight: 700; font-size: .62rem; line-height: 1;
-      box-shadow: 0 0 0 1.5px rgba(255,255,255,.45); }
+    .me-notes { list-style: none; margin: 0; padding: 0; }
+    .me-note { position: absolute; top: var(--ny, var(--y)); left: calc(100% + 26px); width: var(--nw); transform: translateY(-50%);
+      text-align: left; font-family: var(--f-display); font-weight: 600; font-size: .78rem; line-height: 1.32; color: var(--me-note); }
+    /* the arrow runs from just past the note to the dot; its % is the IMAGE's width, so it lands on the
+       dot at every size */
+    .me-arrow { position: absolute; top: var(--y); right: -20px; height: 1px; background: var(--me-note); }
+    /* where notes sit close together the label moves to --ny, and an elbow joins it to its arrow */
+    .me-elbow { position: absolute; right: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
+    .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; padding: 0; border: 0;
+      border-radius: 50%; appearance: none; background: var(--me-note); box-shadow: 0 0 0 1.5px rgba(255,255,255,.45); pointer-events: none; }
+    .me-tip { display: none; }
+    @media (max-width: 1100px) { .me-note { font-size: .74rem; } }
+    @keyframes meDotPulse { 0% { box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 0 0 0 rgba(92,87,78,.45); }
+                            70%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 0 0 11px rgba(92,87,78,0); } }
     /* everything that names the OLD site is washed out: faded warm greys from the page's own palette */
     .me-co__before .me-label, .me-vis__col:first-child .me-label, #cart .me-pair figure:first-child figcaption { color: #a19c92; }
-    .me-scroll { position: absolute; top: var(--y); left: 0; width: 100%; border-top: 1.5px dashed #aaa59b; }
-    .me-scroll span { position: absolute; right: 6px; top: 0; transform: translateY(-50%); white-space: nowrap; background: #d3cec4; color: #6e6a61;
+    .me-scroll { position: absolute; top: var(--y); left: 0; width: 100%; border-top: 1.5px dashed #7a756b; }
+    .me-scroll span { position: absolute; right: 6px; top: 0; transform: translateY(-50%); white-space: nowrap; background: #7a756b; color: #f8f7f2;
       font-family: var(--f-display); font-weight: 700; font-size: .76rem; padding: .32rem .75rem; border-radius: 999px; }
 
     /* ---------- Colours ---------- */
@@ -300,9 +307,20 @@
       .me-co__before { width: 30vw; }
       .me-co__after { --stepw: 46vw; }
       .me-co__rail { display: none; }
-      /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
+      /* visuals: no room for notes beside the old homepage, so each red dot opens its note in a bubble */
       .me-vis { grid-template-columns: auto auto; justify-content: start; gap: 1rem; }
       .me-vis__col { width: 42vw; }
+      .me-notes--side, .me-arrow, .me-elbow { display: none; }
+      .me-dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+        box-shadow: 0 0 0 2px rgba(255,255,255,.75); animation: meDotPulse 2.4s ease-out infinite; }
+      .me-dot::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; } /* 36px to tap */
+      .me-dot[aria-expanded="true"] { animation: none; box-shadow: 0 0 0 2px #fff, 0 0 0 5px rgba(92,87,78,.28); }
+      .me-tip { display: block; position: absolute; z-index: 6; width: min(240px, calc(100vw - 32px)); padding: .6rem .8rem; border-radius: 10px;
+        background: #fff; border: 1px solid rgba(92,87,78,.22); box-shadow: 0 12px 28px -12px rgba(40,37,30,.38);
+        text-align: left; font-family: var(--f-display); font-weight: 600; font-size: .84rem; line-height: 1.38; color: var(--me-note); }
+      .me-tip[hidden] { display: none; }
+      .me-tip::before { content: ""; position: absolute; top: -6px; left: var(--ax, 20px); width: 10px; height: 10px; margin-left: -5px;
+        background: #fff; border: solid rgba(92,87,78,.22); border-width: 1px 0 0 1px; transform: rotate(45deg); }
       .me-label { font-size: .78rem; white-space: nowrap; }
       .me-scroll span { right: 4px; font-size: .68rem; padding: .25rem .55rem; }
     }
@@ -310,6 +328,7 @@
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
       .me-co__num.is-in, .me-co__step.is-on::before, .me-co__step.is-on::after { animation: none; }
       .me-glow::before { display: none; }
+      .me-dot { animation: none !important; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: relative; } /* not sticky; still the halo's frame */
@@ -490,13 +509,6 @@
       <h2 class="me-h2 reveal">Customers left the homepage almost without scrolling</h2>
       <p class="me-body reveal">26% left before scrolling through 15% of the page, and only 6.5% reached the end. I realised the problem was the visual overload! I started with mobile, because almost 92% of customers come from there, and almost half of them straight from Mor's Instagram:</p>
 
-      <ol class="me-notes--list reveal">
-        <li>The header's menu icon opens the same categories as the one in the bottom bar</li>
-        <li>A 22.7MB video shown as a blurry strip</li>
-        <li>The cookie banner: the most common click on the page</li>
-        <li>A bottom bar that repeats the header: double the clutter</li>
-        <li>A loud button on every card, all competing with each other</li>
-      </ol>
       <div class="me-panel reveal">
         <div class="me-vis">
           <div class="me-vis__col">
@@ -504,13 +516,29 @@
             <div class="me-vis__img">
               <img class="me-shot me-shot--bare" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-dot" style="--y: 1.26%; --x: 8.6%;" aria-hidden="true">1</span>
-              <span class="me-dot" style="--y: 3.97%; --x: 30%;" aria-hidden="true">2</span>
-              <span class="me-dot" style="--y: 12.59%; --x: 50%;" aria-hidden="true">3</span>
-              <span class="me-dot" style="--y: 13.52%; --x: 11%;" aria-hidden="true">4</span>
-              <span class="me-dot" style="--y: 16.39%; --x: 27.6%;" aria-hidden="true">5</span>
+              <span class="me-arrow" style="--y: 1.26%; width: calc(20px + 91.4%);"></span>
+              <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 70%);"></span>
+              <span class="me-arrow" style="--y: 12.59%; width: calc(20px + 50%);"></span>
+              <span class="me-elbow" style="--t: 11.45%; --h: 1.14%;"></span>
+              <span class="me-arrow" style="--y: 13.52%; width: calc(20px + 89%);"></span>
+              <span class="me-elbow" style="--t: 13.52%; --h: 0.33%;"></span>
+              <span class="me-arrow" style="--y: 16.39%; width: calc(20px + 72.4%);"></span>
+              <span class="me-elbow" style="--t: 16.39%; --h: 0.41%;"></span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
+              <button class="me-dot" type="button" style="--y: 1.26%; --x: 8.6%;" aria-expanded="false" aria-controls="me-tip" tabindex="-1"></button>
+              <button class="me-dot" type="button" style="--y: 3.97%; --x: 30%;" aria-expanded="false" aria-controls="me-tip" tabindex="-1"></button>
+              <button class="me-dot" type="button" style="--y: 12.59%; --x: 50%;" aria-expanded="false" aria-controls="me-tip" tabindex="-1"></button>
+              <button class="me-dot" type="button" style="--y: 13.52%; --x: 11%;" aria-expanded="false" aria-controls="me-tip" tabindex="-1"></button>
+              <button class="me-dot" type="button" style="--y: 16.39%; --x: 27.6%;" aria-expanded="false" aria-controls="me-tip" tabindex="-1"></button>
+              <ul class="me-notes me-notes--side">
+                <li class="me-note" style="--y: 1.26%; --ny: 1.4%;">The header's menu icon opens the same categories as the one in the bottom bar</li>
+                <li class="me-note" style="--y: 3.97%;">A 22.7MB video shown as a blurry strip</li>
+                <li class="me-note" style="--y: 12.59%; --ny: 11.45%;">The cookie banner: the most common click on the page</li>
+                <li class="me-note" style="--y: 13.52%; --ny: 13.85%;">A bottom bar that repeats the header: double the clutter</li>
+                <li class="me-note" style="--y: 16.39%; --ny: 16.8%;">A loud button on every card, all competing with each other</li>
+              </ul>
+              <p class="me-tip" id="me-tip" role="status" hidden></p>
             </div>
           </div>
           <div class="me-vis__col">
@@ -754,6 +782,35 @@
       };
       const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
       addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); update();
+    })();
+  </script>
+  <script>
+    /* phone: the notes don't fit beside the old homepage, so tapping a red dot opens its note in a bubble */
+    (() => {
+      const box = document.querySelector('.me-vis__img'); if (!box) return;
+      const dots = [...box.querySelectorAll('.me-dot')], notes = [...box.querySelectorAll('.me-note')], tip = box.querySelector('.me-tip');
+      if (!tip || !dots.length || dots.length !== notes.length) return;
+      const mq = matchMedia('(max-width: 760px)');
+      let open = null;
+      const close = () => { if (!open) return; open.setAttribute('aria-expanded', 'false'); open = null; tip.hidden = true; };
+      const show = d => {
+        close();
+        tip.textContent = notes[dots.indexOf(d)].textContent; tip.hidden = false;
+        const br = box.getBoundingClientRect(), dr = d.getBoundingClientRect(), cx = dr.left + dr.width / 2;
+        const w = tip.offsetWidth, m = 16, left = Math.max(m, Math.min(cx - 22, innerWidth - m - w));
+        tip.style.left = (left - br.left) + 'px';
+        tip.style.top = (dr.bottom - br.top + 10) + 'px';
+        tip.style.setProperty('--ax', (cx - left) + 'px');
+        d.setAttribute('aria-expanded', 'true'); open = d;
+      };
+      dots.forEach((d, i) => {
+        d.setAttribute('aria-label', notes[i].textContent);
+        d.addEventListener('click', e => { e.stopPropagation(); open === d ? close() : show(d); });
+      });
+      document.addEventListener('click', e => { if (open && !tip.contains(e.target)) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      const sync = () => { close(); dots.forEach(d => { d.tabIndex = mq.matches ? 0 : -1; }); };
+      mq.addEventListener('change', sync); sync();
     })();
   </script>
   <script src="s.js?v=195" defer></script>
