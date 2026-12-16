@@ -53,6 +53,13 @@
     /* what marks a NEW screen: its thin line is the brand's soft purple, not grey */
     .me-shot--after { border-color: rgba(119, 63, 156, .26); }
     .me-shot--bare { border: 0; }
+    /* a new screen whose purple line carries a faint band of light that keeps running round it */
+    .me-live { position: relative; --r: clamp(10px, 1.4vw, 16px); }
+    .me-live::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: var(--r); pointer-events: none; z-index: 1;
+      background: conic-gradient(from var(--me-a), transparent 0deg, rgba(119,63,156,.35) 30deg, rgba(201,166,228,.75) 50deg, rgba(119,63,156,.35) 70deg, transparent 100deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+              mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      animation: meRing 9s linear infinite; }
     .me-label { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: .95rem; text-align: center; margin-bottom: 1.1rem; }
     .me-cap { font-family: var(--f-display); font-weight: 600; color: var(--me-mut); font-size: .9rem; line-height: 1.35; }
     .me-panel { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); }
@@ -304,6 +311,7 @@
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
       .me-co__num.is-in, .me-co__step.is-on::before, .me-co__step.is-on::after { animation: none; }
+      .me-live::before { display: none; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: relative; } /* not sticky; still the halo's frame */
@@ -496,7 +504,7 @@
           <div class="me-vis__col">
             <p class="me-label">Before</p>
             <div class="me-vis__img">
-              <img class="me-shot" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
+              <img class="me-shot me-shot--bare" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
               <span class="me-arrow" style="--y: 1.26%; width: calc(20px + 91.4%);"></span><span class="me-dot" style="--y: 1.26%; --x: 8.6%;"></span>
               <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 70%);"></span><span class="me-dot" style="--y: 3.97%; --x: 30%;"></span>
@@ -519,8 +527,8 @@
           </div>
           <div class="me-vis__col">
             <p class="me-label">After</p>
-            <img class="me-shot me-shot--after" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
-                 alt="The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer" />
+            <div class="me-live"><img class="me-shot me-shot--after" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
+                 alt="The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer" /></div>
           </div>
         </div>
       </div>
