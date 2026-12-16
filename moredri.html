@@ -695,10 +695,9 @@
       const railCap = document.querySelector('.me-rail__cap');
       const targets = dots.map((d) => document.querySelector(d.getAttribute('href')));
       const revealSec = document.querySelector('.me-meta');   // rail appears only once the details row has left the top of the screen
-      // the line closes on its cap once Performance has been read (the live store section's top at 40%, the same
-      // point at which a section's own dot lights), so the live phone at the end doesn't stretch the last segment
+      // the rail tells the story's six chapters only: its line closes on the cap as the live store section comes
+      // up (top at 75% of the screen), stays full for a moment, and is gone once that section reaches mid-screen
       const liveSec = document.querySelector('#live');
-      const endSec = document.querySelector('.nxt');   // ...and, as on the other projects, the rail is gone by the hand-off
       const pgbar = document.querySelector('.pgbar');
       const pgfill = pgbar && pgbar.firstElementChild;
       function railUpdate() {
@@ -708,7 +707,7 @@
         const reach = targets.map((t) => (t ? Math.max(0, t.getBoundingClientRect().top + window.scrollY - vh * 0.4) : 0));
         let startY = revealSec ? revealSec.getBoundingClientRect().bottom + window.scrollY : 0;
         if (!(startY < reach[0])) startY = reach[0] - 1;
-        let endY = liveSec ? Math.min(maxScroll, liveSec.getBoundingClientRect().top + window.scrollY - vh * 0.4) : maxScroll;
+        let endY = liveSec ? Math.min(maxScroll, liveSec.getBoundingClientRect().top + window.scrollY - vh * 0.75) : maxScroll;
         if (!(endY > reach[reach.length - 1])) endY = reach[reach.length - 1] + 1;
         const stops = [startY].concat(reach, [endY]);
         const segs = stops.length - 1;
@@ -721,7 +720,7 @@
         let idx = -1;
         dots.forEach((d, i) => { const pos = ((i + 1) / segs) * 100; d.style.setProperty('--pos', pos + '%'); if (p + 0.001 >= pos) idx = i; });
         const started = revealSec ? revealSec.getBoundingClientRect().bottom <= 0 : true;
-        const ended = endSec ? endSec.getBoundingClientRect().top < vh * 0.9 : false;
+        const ended = liveSec ? liveSec.getBoundingClientRect().top < vh * 0.5 : false;
         if (railEl) railEl.classList.toggle('is-on', started && !ended);
         if (pgfill) { pgfill.style.width = p + '%'; pgbar.classList.toggle('is-on', started && !ended); }
         dots.forEach((d, i) => { d.classList.toggle('is-active', i === idx); d.classList.toggle('is-done', i < idx); });
