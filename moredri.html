@@ -127,12 +127,13 @@
     .me-pair figcaption, .me-single figcaption { margin-top: .8rem; text-align: center; }
 
     /* ---------- Checkout: one long page vs four steps ---------- */
-    .me-co { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
-    .me-co__before { width: clamp(110px, 15vw, 170px); }
+    /* old page on the left, the four new steps centred on the page, the step circle riding to their right */
+    .me-co { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; column-gap: 1.5rem; }
+    .me-co__before { width: clamp(140px, 18vw, 220px); justify-self: start; }
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
     .me-co__after { --stepw: clamp(150px, 21vw, 270px); --b: clamp(58px, 5.5vw, 74px); }
     .me-co__after > .me-label { width: var(--stepw); } /* centred over the screens, not the screens + circle */
-    .me-co__track { display: grid; grid-template-columns: auto auto; column-gap: clamp(28px, 4vw, 56px); }
+    .me-co__track { position: relative; }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
     .me-co__step { position: relative; width: var(--stepw); --r: clamp(10px, 1.4vw, 16px); }
     .me-co__step .me-shot { border-color: transparent; }
@@ -153,7 +154,8 @@
                           100% { box-shadow: 0 0 18px rgba(119,63,156,.10); } }
     /* ONE numbered circle rides beside the steps: it starts level with the middle of step 1, sticks at the
        middle of the window while the steps scroll past, and its number changes as each step reaches it */
-    .me-co__rail { padding-block: calc(var(--stepw) * 1298 / 600 / 2 - var(--b) / 2); }
+    .me-co__rail { position: absolute; top: 0; bottom: 0; left: calc(100% + clamp(28px, 4vw, 56px)); width: var(--b);
+      padding-block: calc(var(--stepw) * 1298 / 600 / 2 - var(--b) / 2); }
     .me-co__badge { position: sticky; top: calc(50vh - var(--b) / 2); width: var(--b); height: var(--b); border-radius: 50%;
       display: grid; place-items: center; background: var(--brand-soft, rgba(119,63,156,.10)); border: 1.25px solid rgba(119,63,156,.32); }
     .me-co__num { display: block; color: var(--brand, #773F9C); font-family: var(--f-display); font-weight: 700;
@@ -188,30 +190,26 @@
     .me-mail p { margin-top: .2rem; font-family: var(--f-display); font-size: .875rem; color: #8a867b; line-height: 1.45; }
 
     /* ---------- Visuals: the old homepage, marked up ---------- */
-    /* the new homepage's right edge lines up with the right edge of the checkout's step circle above:
-       old checkout + gap + step screen + gap + circle, never narrower than the room the notes need */
-    .me-vis { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start;
-      column-gap: calc(clamp(110px, 12vw, 150px) + 56px);
-      width: max(calc(2 * clamp(140px, 18vw, 220px) + clamp(110px, 12vw, 150px) + 56px),
-                 calc(clamp(110px, 15vw, 170px) + clamp(1.5rem, 7vw, 6rem) + clamp(150px, 21vw, 270px) + clamp(28px, 4vw, 56px) + clamp(58px, 5.5vw, 74px))); }
+    /* old homepage on the left, the new one centred on the page */
+    .me-vis { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; column-gap: 1.5rem; }
+    .me-vis__col:first-child { justify-self: start; }
     .me-vis__col { width: clamp(140px, 18vw, 220px); }
     .me-vis__img { position: relative; }
     .me-vis__img .me-shot { border-radius: 10px; }
-    .me-notes { list-style: none; margin: 0; padding: 0; }
-    .me-notes--list { display: none; }
-    .me-note { position: absolute; top: var(--ny, var(--y)); left: calc(100% + 26px); width: clamp(110px, 12vw, 150px); transform: translateY(-50%);
-      text-align: left; font-family: var(--f-display); font-weight: 600; font-size: .84rem; line-height: 1.35; color: var(--me-note); }
-    /* the arrow runs from just past the note to the dot; its % is the IMAGE's width, so it lands on the
-       dot at every size */
-    .me-arrow { position: absolute; top: var(--y); right: -20px; height: 1px; background: var(--me-note); }
-    /* where notes sit close together the label moves to --ny, and an elbow joins it to its arrow */
-    .me-elbow { position: absolute; right: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
-    .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
-      background: var(--me-note); box-shadow: 0 0 0 1.5px rgba(255,255,255,.45); }
+    /* the notes: a numbered list above the screens, each number pinned on the old homepage where it applies */
+    .me-notes--list { list-style: none; counter-reset: me-n; margin: clamp(1.4rem, 3vw, 2rem) 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .7rem 2rem; }
+    .me-notes--list li { counter-increment: me-n; position: relative; padding-left: 30px; font-family: var(--f-display); font-weight: 600;
+      font-size: .92rem; line-height: 1.4; color: var(--me-note); }
+    .me-notes--list li::before { content: counter(me-n); position: absolute; left: 0; top: .05em; width: 20px; height: 20px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--me-note); color: #fff; font-size: .7rem; font-weight: 700; }
+    .me-dot { position: absolute; top: var(--y); left: var(--x); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--me-note); color: #fff; font-family: var(--f-display); font-weight: 700; font-size: .62rem; line-height: 1;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,.45); }
     /* everything that names the OLD site is washed out: faded warm greys from the page's own palette */
     .me-co__before .me-label, .me-vis__col:first-child .me-label, #cart .me-pair figure:first-child figcaption { color: #a19c92; }
-    .me-scroll { position: absolute; top: var(--y); left: -4px; width: calc(100% + 26px); border-top: 1.5px dashed #aaa59b; }
-    .me-scroll span { position: absolute; left: 100%; top: 0; transform: translate(4px, -50%); white-space: nowrap; background: #d3cec4; color: #6e6a61;
+    .me-scroll { position: absolute; top: var(--y); left: 0; width: 100%; border-top: 1.5px dashed #aaa59b; }
+    .me-scroll span { position: absolute; right: 6px; top: 0; transform: translateY(-50%); white-space: nowrap; background: #d3cec4; color: #6e6a61;
       font-family: var(--f-display); font-weight: 700; font-size: .76rem; padding: .32rem .75rem; border-radius: 999px; }
 
     /* ---------- Colours ---------- */
@@ -298,21 +296,15 @@
       .me-msg { grid-template-columns: 1fr auto; }
       .me-msg__ch { grid-column: 1 / -1; }
       /* checkout: no room beside the screens, so each step's name drops under it */
-      .me-co { gap: 1rem; }
+      .me-co { grid-template-columns: auto auto; justify-content: start; gap: 1rem; }
       .me-co__before { width: 30vw; }
       .me-co__after { --stepw: 46vw; }
-      .me-co__track { grid-template-columns: auto; }
       .me-co__rail { display: none; }
       /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
-      .me-vis { gap: 1rem; width: auto; justify-content: start; }
+      .me-vis { grid-template-columns: auto auto; justify-content: start; gap: 1rem; }
       .me-vis__col { width: 42vw; }
-      .me-notes--side, .me-dot, .me-arrow, .me-elbow { display: none; }
-      .me-notes--list { display: grid; gap: .6rem; list-style: none; margin: 1.4rem 0 0; padding: 0; }
-      .me-notes--list li { position: relative; padding-left: 18px; font-family: var(--f-display); font-weight: 600; font-size: .95rem; line-height: 1.4; color: var(--me-note); }
-      .me-notes--list li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--me-note); }
       .me-label { font-size: .78rem; white-space: nowrap; }
-      .me-scroll { width: 100%; left: 0; }
-      .me-scroll span { left: auto; right: 4px; transform: translate(0, -50%); font-size: .68rem; padding: .25rem .55rem; }
+      .me-scroll span { right: 4px; font-size: .68rem; padding: .25rem .55rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
@@ -498,13 +490,13 @@
       <h2 class="me-h2 reveal">Customers left the homepage almost without scrolling</h2>
       <p class="me-body reveal">26% left before scrolling through 15% of the page, and only 6.5% reached the end. I realised the problem was the visual overload! I started with mobile, because almost 92% of customers come from there, and almost half of them straight from Mor's Instagram:</p>
 
-      <ul class="me-notes--list reveal">
+      <ol class="me-notes--list reveal">
         <li>The header's menu icon opens the same categories as the one in the bottom bar</li>
         <li>A 22.7MB video shown as a blurry strip</li>
         <li>The cookie banner: the most common click on the page</li>
         <li>A bottom bar that repeats the header: double the clutter</li>
         <li>A loud button on every card, all competing with each other</li>
-      </ul>
+      </ol>
       <div class="me-panel reveal">
         <div class="me-vis">
           <div class="me-vis__col">
@@ -512,23 +504,13 @@
             <div class="me-vis__img">
               <img class="me-shot me-shot--bare" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-arrow" style="--y: 1.26%; width: calc(20px + 91.4%);"></span><span class="me-dot" style="--y: 1.26%; --x: 8.6%;"></span>
-              <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 70%);"></span><span class="me-dot" style="--y: 3.97%; --x: 30%;"></span>
-              <span class="me-arrow" style="--y: 12.59%; width: calc(20px + 50%);"></span><span class="me-dot" style="--y: 12.59%; --x: 50%;"></span>
-              <span class="me-elbow" style="--t: 11.6%; --h: 0.99%;"></span>
-              <span class="me-arrow" style="--y: 13.52%; width: calc(20px + 89%);"></span><span class="me-dot" style="--y: 13.52%; --x: 11%;"></span>
-              <span class="me-elbow" style="--t: 13.52%; --h: 0.18%;"></span>
-              <span class="me-arrow" style="--y: 16.39%; width: calc(20px + 72.4%);"></span><span class="me-dot" style="--y: 16.39%; --x: 27.6%;"></span>
-              <span class="me-elbow" style="--t: 16.39%; --h: 0.41%;"></span>
+              <span class="me-dot" style="--y: 1.26%; --x: 8.6%;" aria-hidden="true">1</span>
+              <span class="me-dot" style="--y: 3.97%; --x: 30%;" aria-hidden="true">2</span>
+              <span class="me-dot" style="--y: 12.59%; --x: 50%;" aria-hidden="true">3</span>
+              <span class="me-dot" style="--y: 13.52%; --x: 11%;" aria-hidden="true">4</span>
+              <span class="me-dot" style="--y: 16.39%; --x: 27.6%;" aria-hidden="true">5</span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
-              <ul class="me-notes me-notes--side">
-                <li class="me-note" style="--y: 1.26%; --ny: 1.5%;">The header's menu icon opens the same categories as the one in the bottom bar</li>
-                <li class="me-note" style="--y: 3.97%;">A 22.7MB video shown as a blurry strip</li>
-                <li class="me-note" style="--y: 12.59%; --ny: 11.6%;">The cookie banner: the most common click on the page</li>
-                <li class="me-note" style="--y: 13.52%; --ny: 13.7%;">A bottom bar that repeats the header: double the clutter</li>
-                <li class="me-note" style="--y: 16.39%; --ny: 16.8%;">A loud button on every card, all competing with each other</li>
-              </ul>
             </div>
           </div>
           <div class="me-vis__col">
