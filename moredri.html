@@ -54,8 +54,8 @@
     .me-shot--after { border-color: rgba(119, 63, 156, .26); }
     .me-shot--bare { border: 0; }
     /* a new screen whose purple line carries a faint band of light that keeps running round it */
-    .me-live { position: relative; --r: clamp(10px, 1.4vw, 16px); }
-    .me-live::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: var(--r); pointer-events: none; z-index: 1;
+    .me-glow { position: relative; --r: clamp(10px, 1.4vw, 16px); }
+    .me-glow::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: var(--r); pointer-events: none; z-index: 1;
       background: conic-gradient(from var(--me-a), transparent 0deg, rgba(119,63,156,.35) 30deg, rgba(201,166,228,.75) 50deg, rgba(119,63,156,.35) 70deg, transparent 100deg, transparent 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -311,7 +311,7 @@
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
       .me-co__num.is-in, .me-co__step.is-on::before, .me-co__step.is-on::after { animation: none; }
-      .me-live::before { display: none; }
+      .me-glow::before { display: none; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: relative; } /* not sticky; still the halo's frame */
@@ -527,7 +527,7 @@
           </div>
           <div class="me-vis__col">
             <p class="me-label">After</p>
-            <div class="me-live"><img class="me-shot me-shot--after" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
+            <div class="me-glow"><img class="me-shot me-shot--after" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
                  alt="The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer" /></div>
           </div>
         </div>
