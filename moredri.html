@@ -133,9 +133,9 @@
     /* ---------- Checkout: one long page vs four steps ---------- */
     /* old page on the left, the four new steps centred on the page, the step circle riding to their right */
     .me-co { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; column-gap: 1.5rem; }
-    .me-co__before { width: clamp(140px, 18vw, 220px); justify-self: start; }
+    .me-co__before { width: clamp(140px, 22vw, 250px); justify-self: start; } /* every before screen is as wide as the cart pair's */
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
-    .me-co__after { --stepw: clamp(150px, 21vw, 270px); --b: clamp(58px, 5.5vw, 74px); }
+    .me-co__after { --stepw: clamp(140px, 22vw, 250px); --b: clamp(58px, 5.5vw, 74px); }
     .me-co__after > .me-label { width: var(--stepw); } /* centred over the screens, not the screens + circle */
     .me-co__track { position: relative; }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
@@ -196,21 +196,21 @@
     /* ---------- Visuals: the old homepage, marked up ---------- */
     /* old homepage on the left with its notes beside it, the new one centred on the page. The first column is
        never narrower than old screen + notes + a clear gap, so the notes never touch the new screen */
-    .me-vis { --vb: clamp(140px, 18vw, 220px); --nw: 124px;
-      display: grid; grid-template-columns: minmax(calc(var(--vb) + 26px + var(--nw) + 44px - 1.5rem), 1fr) auto 1fr;
+    .me-vis { --vb: clamp(140px, 22vw, 250px); --nw: 116px; /* both homepages as wide as the cart pair's screens */
+      display: grid; grid-template-columns: minmax(calc(var(--vb) + 20px + var(--nw) + 30px - 1.5rem), 1fr) auto 1fr;
       align-items: start; column-gap: 1.5rem; }
     .me-vis__col:first-child { justify-self: start; }
     .me-vis__col { width: var(--vb); }
     .me-vis__img { position: relative; }
     .me-vis__img .me-shot { border-radius: 10px; }
     .me-notes { list-style: none; margin: 0; padding: 0; }
-    .me-note { position: absolute; top: var(--ny, var(--y)); left: calc(100% + 26px); width: var(--nw); transform: translateY(-50%);
+    .me-note { position: absolute; top: var(--ny, var(--y)); left: calc(100% + 20px); width: var(--nw); transform: translateY(-50%);
       text-align: left; font-family: var(--f-display); font-weight: 600; font-size: .78rem; line-height: 1.32; color: var(--me-note); }
     /* the arrow runs from just past the note to the dot; its % is the IMAGE's width, so it lands on the
        dot at every size */
-    .me-arrow { position: absolute; top: var(--y); right: -20px; height: 1px; background: var(--me-note); }
+    .me-arrow { position: absolute; top: var(--y); right: -14px; height: 1px; background: var(--me-note); }
     /* where notes sit close together the label moves to --ny, and an elbow joins it to its arrow */
-    .me-elbow { position: absolute; right: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
+    .me-elbow { position: absolute; right: -14px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
     .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; padding: 0; border: 0;
       border-radius: 50%; appearance: none; background: var(--me-note); box-shadow: 0 0 0 1.5px rgba(255,255,255,.45); pointer-events: none; }
     .me-tip { display: none; }
@@ -517,13 +517,13 @@
             <div class="me-vis__img">
               <img class="me-shot me-shot--bare" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-arrow" style="--y: 1.26%; width: calc(20px + 91.4%);"></span>
-              <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 70%);"></span>
-              <span class="me-arrow" style="--y: 12.59%; width: calc(20px + 50%);"></span>
+              <span class="me-arrow" style="--y: 1.26%; width: calc(14px + 91.4%);"></span>
+              <span class="me-arrow" style="--y: 3.97%; width: calc(14px + 70%);"></span>
+              <span class="me-arrow" style="--y: 12.59%; width: calc(14px + 50%);"></span>
               <span class="me-elbow" style="--t: 11.45%; --h: 1.14%;"></span>
-              <span class="me-arrow" style="--y: 13.52%; width: calc(20px + 89%);"></span>
+              <span class="me-arrow" style="--y: 13.52%; width: calc(14px + 89%);"></span>
               <span class="me-elbow" style="--t: 13.52%; --h: 0.33%;"></span>
-              <span class="me-arrow" style="--y: 16.39%; width: calc(20px + 72.4%);"></span>
+              <span class="me-arrow" style="--y: 16.39%; width: calc(14px + 72.4%);"></span>
               <span class="me-elbow" style="--t: 16.39%; --h: 0.41%;"></span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
