@@ -120,15 +120,21 @@
     .me-co { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
     .me-co__before { width: clamp(110px, 15vw, 170px); }
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
-    .me-co__after { padding-right: clamp(0px, 11vw, 140px); }
+    .me-co__after { --stepw: clamp(150px, 21vw, 270px); --b: clamp(58px, 5.5vw, 74px); }
+    .me-co__track { display: grid; grid-template-columns: auto auto; column-gap: clamp(28px, 4vw, 56px); }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
-    .me-co__step { position: relative; width: clamp(150px, 21vw, 270px); }
-    /* each step gets a numbered circle OUTSIDE the screen, on its right, level with the screen's middle */
-    .me-co__badge { position: absolute; left: calc(100% + clamp(28px, 4vw, 56px)); top: 50%; transform: translateY(-50%); width: clamp(58px, 5.5vw, 74px); }
-    .me-co__badge svg { display: block; width: 100%; height: auto; overflow: visible;
-      filter: drop-shadow(0 6px 12px rgba(119,63,156,.16)) drop-shadow(0 2px 3px rgba(119,63,156,.08)); }
-    .me-co__badge circle { fill: #ede6ef; }
-    .me-co__num { fill: var(--brand, #773F9C); font-family: var(--f-display); font-weight: 700; font-size: 36px; }
+    .me-co__step { position: relative; width: var(--stepw); }
+    /* ONE numbered circle rides beside the steps: it starts level with the middle of step 1, sticks at the
+       middle of the window while the steps scroll past, and its number changes as each step reaches it */
+    .me-co__rail { padding-block: calc(var(--stepw) * 1298 / 600 / 2 - var(--b) / 2); }
+    .me-co__badge { position: sticky; top: calc(50vh - var(--b) / 2); width: var(--b); height: var(--b); border-radius: 50%;
+      display: grid; place-items: center; background: #ede6ef;
+      box-shadow: 0 6px 14px rgba(119,63,156,.16), 0 2px 3px rgba(119,63,156,.08); }
+    .me-co__num { display: block; color: var(--brand, #773F9C); font-family: var(--f-display); font-weight: 700;
+      font-size: calc(var(--b) * .48); line-height: 1; }
+    .me-co__num.is-in { animation: meNumIn .38s cubic-bezier(.2,.7,.2,1); }
+    @keyframes meNumIn { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+    .me-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* ---------- Written communication ---------- */
     .me-scen { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: rgba(255,255,255,.55); border-radius: clamp(18px, 2.2vw, 28px);
@@ -258,9 +264,9 @@
       /* checkout: no room beside the screens, so each step's name drops under it */
       .me-co { gap: 1rem; }
       .me-co__before { width: 30vw; }
-      .me-co__after { padding-right: 0; }
-      .me-co__step { width: 46vw; }
-      .me-co__badge { position: static; transform: none; width: 52px; margin: .6rem auto 0; }
+      .me-co__after { --stepw: 46vw; }
+      .me-co__track { grid-template-columns: auto; }
+      .me-co__rail { display: none; }
       /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
       .me-vis { gap: 1rem; }
       .me-vis__col { width: 42vw; }
@@ -274,6 +280,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
+      .me-co__num.is-in { animation: none; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: relative; } /* not sticky; still the halo's frame */
@@ -409,11 +416,14 @@
           </div>
           <div class="me-co__after">
             <p class="me-label">After · 4 steps</p>
-            <div class="me-co__steps">
-              <figure class="me-co__step"><img class="me-shot" src="me-co-1.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step one: how would you like to receive the order - pickup point near me, another pickup point, or self-pickup" /><figcaption class="me-co__badge" aria-label="Step 1: Shipping method"><svg viewBox="29 29 74 74" aria-hidden="true"><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">1</text></svg></figcaption></figure>
-              <figure class="me-co__step"><img class="me-shot" src="me-co-2.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step two: contact details" /><figcaption class="me-co__badge" aria-label="Step 2: Details &amp; address"><svg viewBox="29 29 74 74" aria-hidden="true"><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">2</text></svg></figcaption></figure>
-              <figure class="me-co__step"><img class="me-shot" src="me-co-3.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step three: order summary with the products, the pickup point and the total" /><figcaption class="me-co__badge" aria-label="Step 3: Order summary"><svg viewBox="29 29 74 74" aria-hidden="true"><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">3</text></svg></figcaption></figure>
-              <figure class="me-co__step"><img class="me-shot" src="me-co-4.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step four: payment by card, Bit, Apple Pay or bank transfer" /><figcaption class="me-co__badge" aria-label="Step 4: Payment"><svg viewBox="29 29 74 74" aria-hidden="true"><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">4</text></svg></figcaption></figure>
+            <div class="me-co__track">
+              <div class="me-co__steps">
+                <figure class="me-co__step"><img class="me-shot" src="me-co-1.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step one: how would you like to receive the order - pickup point near me, another pickup point, or self-pickup" /><figcaption class="me-vh">Step 1: Shipping method</figcaption></figure>
+                <figure class="me-co__step"><img class="me-shot" src="me-co-2.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step two: contact details" /><figcaption class="me-vh">Step 2: Details &amp; address</figcaption></figure>
+                <figure class="me-co__step"><img class="me-shot" src="me-co-3.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step three: order summary with the products, the pickup point and the total" /><figcaption class="me-vh">Step 3: Order summary</figcaption></figure>
+                <figure class="me-co__step"><img class="me-shot" src="me-co-4.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step four: payment by card, Bit, Apple Pay or bank transfer" /><figcaption class="me-vh">Step 4: Payment</figcaption></figure>
+              </div>
+              <div class="me-co__rail" aria-hidden="true"><div class="me-co__badge"><span class="me-co__num" data-co-num>1</span></div></div>
             </div>
           </div>
         </div>
@@ -708,6 +718,22 @@
 
       onScroll();
       window.addEventListener('load', onScroll);
+    })();
+  </script>
+  <script>
+    (() => {
+      const steps = [...document.querySelectorAll('.me-co__step')], num = document.querySelector('[data-co-num]');
+      if (!steps.length || !num) return;
+      let cur = 1, ticking = false;
+      const update = () => {
+        ticking = false;
+        const mid = innerHeight / 2; let best = 1, bestD = Infinity;
+        steps.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = i + 1; } });
+        if (best === cur) return;
+        cur = best; num.textContent = best; num.classList.remove('is-in'); void num.offsetWidth; num.classList.add('is-in');
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); update();
     })();
   </script>
   <script src="s.js?v=195" defer></script>
