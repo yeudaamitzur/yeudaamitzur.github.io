@@ -156,11 +156,13 @@
     .me-vis__img .me-shot { border-radius: 10px; }
     .me-notes { list-style: none; margin: 0; padding: 0; }
     .me-notes--list { display: none; }
-    .me-note { position: absolute; top: var(--y); right: calc(100% + 26px); width: clamp(110px, 12vw, 150px); transform: translateY(-50%);
+    .me-note { position: absolute; top: var(--ny, var(--y)); right: calc(100% + 26px); width: clamp(110px, 12vw, 150px); transform: translateY(-50%);
       text-align: right; font-family: var(--f-display); font-weight: 600; font-size: .84rem; line-height: 1.35; color: var(--me-note); }
     /* the arrow runs from just past the note to the dot; its % is the IMAGE's width, so it lands on the
        dot at every size */
     .me-arrow { position: absolute; top: var(--y); left: -20px; height: 1px; background: var(--me-note); }
+    /* where notes sit close together the label moves to --ny, and an elbow joins it to its arrow */
+    .me-elbow { position: absolute; left: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
     .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
       background: var(--me-note); box-shadow: 0 0 0 3px rgba(255,255,255,.85); }
     .me-scroll { position: absolute; top: var(--y); left: -4px; width: calc(100% + 26px); border-top: 1.5px dashed var(--ink); }
@@ -258,7 +260,7 @@
       /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
       .me-vis { padding-left: 0; gap: 1rem; }
       .me-vis__col { width: 42vw; }
-      .me-notes--side, .me-dot, .me-arrow { display: none; }
+      .me-notes--side, .me-dot, .me-arrow, .me-elbow { display: none; }
       .me-notes--list { display: grid; gap: .6rem; list-style: none; margin: 1.4rem 0 0; padding: 0; }
       .me-notes--list li { position: relative; padding-left: 18px; font-family: var(--f-display); font-weight: 600; font-size: .95rem; line-height: 1.4; color: var(--me-note); }
       .me-notes--list li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--me-note); }
@@ -449,6 +451,7 @@
         <li>A 22.7MB video shown as a blurry strip</li>
         <li>The WhatsApp bubble sits on the first product</li>
         <li>The cookie banner: the most common click on the page</li>
+        <li>A bottom bar that repeats the header: double the clutter</li>
         <li>A loud button on every card, all competing with each other</li>
       </ul>
       <div class="me-panel reveal">
@@ -456,19 +459,25 @@
           <div class="me-vis__col">
             <p class="me-label">Before</p>
             <div class="me-vis__img">
-              <img class="me-shot" src="me-home-before.jpg?v=201" width="520" height="8063" loading="lazy" decoding="async"
-                   alt="The old mobile homepage: a blurry video strip, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-arrow" style="--y: 3.93%; width: calc(20px + 30%);"></span><span class="me-dot" style="--y: 3.93%; --x: 30%;"></span>
-              <span class="me-arrow" style="--y: 12.2%; width: calc(20px + 91%);"></span><span class="me-dot" style="--y: 12.2%; --x: 91%;"></span>
-              <span class="me-arrow" style="--y: 13.7%; width: calc(20px + 15%);"></span><span class="me-dot" style="--y: 13.7%; --x: 15%;"></span>
-              <span class="me-arrow" style="--y: 16.24%; width: calc(20px + 27.6%);"></span><span class="me-dot" style="--y: 16.24%; --x: 27.6%;"></span>
+              <img class="me-shot" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
+                   alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
+              <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 30%);"></span><span class="me-dot" style="--y: 3.97%; --x: 30%;"></span>
+              <span class="me-arrow" style="--y: 11.64%; width: calc(20px + 91%);"></span><span class="me-dot" style="--y: 11.64%; --x: 91%;"></span>
+              <span class="me-elbow" style="--t: 9.8%; --h: 1.84%;"></span>
+              <span class="me-arrow" style="--y: 12.59%; width: calc(20px + 50%);"></span><span class="me-dot" style="--y: 12.59%; --x: 50%;"></span>
+              <span class="me-elbow" style="--t: 12%; --h: 0.59%;"></span>
+              <span class="me-arrow" style="--y: 13.52%; width: calc(20px + 11%);"></span><span class="me-dot" style="--y: 13.52%; --x: 11%;"></span>
+              <span class="me-elbow" style="--t: 13.52%; --h: 0.88%;"></span>
+              <span class="me-arrow" style="--y: 16.39%; width: calc(20px + 27.6%);"></span><span class="me-dot" style="--y: 16.39%; --x: 27.6%;"></span>
+              <span class="me-elbow" style="--t: 16.39%; --h: 0.81%;"></span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
               <ul class="me-notes me-notes--side">
-                <li class="me-note" style="--y: 3.93%;">A 22.7MB video shown as a blurry strip</li>
-                <li class="me-note" style="--y: 12.2%;">The WhatsApp bubble sits on the first product</li>
-                <li class="me-note" style="--y: 13.7%;">The cookie banner: the most common click on the page</li>
-                <li class="me-note" style="--y: 16.24%;">A loud button on every card, all competing with each other</li>
+                <li class="me-note" style="--y: 3.97%;">A 22.7MB video shown as a blurry strip</li>
+                <li class="me-note" style="--y: 11.64%; --ny: 9.8%;">The WhatsApp bubble sits on the first product</li>
+                <li class="me-note" style="--y: 12.59%; --ny: 12%;">The cookie banner: the most common click on the page</li>
+                <li class="me-note" style="--y: 13.52%; --ny: 14.4%;">A bottom bar that repeats the header: double the clutter</li>
+                <li class="me-note" style="--y: 16.39%; --ny: 17.2%;">A loud button on every card, all competing with each other</li>
               </ul>
             </div>
           </div>
