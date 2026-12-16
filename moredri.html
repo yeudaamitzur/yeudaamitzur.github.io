@@ -130,20 +130,20 @@
     .me-co__step { position: relative; width: var(--stepw); --r: clamp(10px, 1.4vw, 16px); }
     .me-co__step .me-shot { border-color: transparent; }
     @property --me-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    .me-co__step::before, .me-co__step::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+    .me-co__step::before, .me-co__step::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
     /* the ring: a band of light that keeps running round the screen's edge */
-    .me-co__step::before { inset: -1.5px; padding: 1.5px; border-radius: calc(var(--r) + 1.5px); z-index: 1;
-      background: conic-gradient(from var(--me-a), rgba(119,63,156,.22) 0deg, #773F9C 50deg, #c9a6e4 80deg, #773F9C 110deg, rgba(119,63,156,.22) 160deg, rgba(119,63,156,.22) 360deg);
+    .me-co__step::before { inset: -1px; padding: 1px; border-radius: calc(var(--r) + 1px); z-index: 1;
+      background: conic-gradient(from var(--me-a), rgba(119,63,156,.16) 0deg, rgba(119,63,156,.55) 50deg, rgba(201,166,228,.9) 80deg, rgba(119,63,156,.55) 110deg, rgba(119,63,156,.16) 160deg, rgba(119,63,156,.16) 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
     /* the glow: flares as the step lights up, then settles */
-    .me-co__step::after { inset: 0; border-radius: var(--r); box-shadow: 0 0 26px rgba(119,63,156,.22); }
-    .me-co__step.is-on::before { opacity: 1; animation: meRing 3.6s linear infinite; }
-    .me-co__step.is-on::after { opacity: 1; animation: meIgnite .9s ease-out; }
+    .me-co__step::after { inset: 0; border-radius: var(--r); box-shadow: 0 0 18px rgba(119,63,156,.10); }
+    .me-co__step.is-on::before { opacity: 1; animation: meRing 7s linear infinite; }
+    .me-co__step.is-on::after { opacity: 1; animation: meIgnite 1.2s ease-out; }
     @keyframes meRing { to { --me-a: 360deg; } }
-    @keyframes meIgnite { 0% { opacity: 0; box-shadow: 0 0 0 0 rgba(119,63,156,.5); }
-                          35% { opacity: 1; box-shadow: 0 0 0 5px rgba(119,63,156,.16), 0 0 46px rgba(119,63,156,.42); }
-                          100% { box-shadow: 0 0 26px rgba(119,63,156,.22); } }
+    @keyframes meIgnite { 0% { opacity: 0; box-shadow: 0 0 0 0 rgba(119,63,156,.2); }
+                          40% { opacity: 1; box-shadow: 0 0 0 3px rgba(119,63,156,.06), 0 0 26px rgba(119,63,156,.18); }
+                          100% { box-shadow: 0 0 18px rgba(119,63,156,.10); } }
     /* ONE numbered circle rides beside the steps: it starts level with the middle of step 1, sticks at the
        middle of the window while the steps scroll past, and its number changes as each step reaches it */
     .me-co__rail { padding-block: calc(var(--stepw) * 1298 / 600 / 2 - var(--b) / 2); }
