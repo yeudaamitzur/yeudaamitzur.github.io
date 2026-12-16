@@ -127,7 +127,6 @@
     .me-pair figcaption, .me-single figcaption { margin-bottom: .8rem; text-align: center; } /* the caption sits above its screen */
     /* the new cart drawer carries notes on what was added and why, on its right, like the old homepage's */
     .me-anno { position: relative; --nw: 200px; }
-    .me-pair--one figure { grid-column: 2; } /* a single after screen: centred like the others */
     #cart .me-shot--bare { border: 1px solid transparent; } /* same box as the outlined after screen, so both tops line up */
     /* first screen on the left, the second (new cart drawer, product page) centred on the page like the other after screens */
     .me-pair { display: grid; grid-template-columns: 1fr auto 1fr; }
@@ -145,7 +144,7 @@
     .me-co__step { position: relative; width: var(--stepw); --r: clamp(10px, 1.4vw, 16px); }
     .me-co__step .me-shot { border-color: transparent; }
     @property --me-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    .me-co__step::before, .me-co__step::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
+    .me-co__step::before, .me-co__step::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .8s cubic-bezier(.4,0,.2,1); }
     /* the ring: a band of light that keeps running round the screen's edge */
     .me-co__step::before { inset: -1px; padding: 1px; border-radius: calc(var(--r) + 1px); z-index: 1;
       background: conic-gradient(from var(--me-a), rgba(119,63,156,.16) 0deg, rgba(119,63,156,.55) 50deg, rgba(201,166,228,.9) 80deg, rgba(119,63,156,.55) 110deg, rgba(119,63,156,.16) 160deg, rgba(119,63,156,.16) 360deg);
@@ -153,11 +152,11 @@
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
     /* the glow: lights up as the step reaches the circle and STAYS at full strength while the step is there */
     .me-co__step::after { inset: 0; border-radius: var(--r); box-shadow: 0 0 0 3px rgba(119,63,156,.06), 0 0 26px rgba(119,63,156,.18); }
-    .me-co__step.is-on::before { opacity: 1; animation: meRing 7s linear infinite; }
-    .me-co__step.is-on::after { opacity: 1; animation: meIgnite .6s ease-out both; }
+    /* the ring turns on every step all the time and only its opacity changes, so a step that hands over
+       fades out where it is instead of snapping back to the start of the turn */
+    .me-co__step::before { animation: meRing 7s linear infinite; }
+    .me-co__step.is-on::before, .me-co__step.is-on::after { opacity: 1; }
     @keyframes meRing { to { --me-a: 360deg; } }
-    @keyframes meIgnite { from { opacity: 0; box-shadow: 0 0 0 0 rgba(119,63,156,.2); }
-                          to { opacity: 1; box-shadow: 0 0 0 3px rgba(119,63,156,.06), 0 0 26px rgba(119,63,156,.18); } }
     /* ONE numbered circle rides beside the steps: it starts level with the middle of step 1, sticks at the
        middle of the window while the steps scroll past, and its number changes as each step reaches it */
     .me-co__rail { position: absolute; top: 0; bottom: 0; left: calc(100% + clamp(28px, 4vw, 56px)); width: var(--b);
@@ -315,7 +314,6 @@
       .me-vis { grid-template-columns: auto auto; justify-content: start; gap: 1rem; }
       .me-vis__col { width: 42vw; }
       .me-pair { display: flex; } /* phones: the two screens side by side again */
-      .me-pair--one { justify-content: center; }
       .me-notes--side, .me-arrow, .me-elbow { display: none; }
       .me-dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
         box-shadow: 0 0 0 2px rgba(255,255,255,.75); animation: meDotPulse 2.4s ease-out infinite; }
@@ -332,7 +330,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
-      .me-co__num.is-in, .me-co__step.is-on::before, .me-co__step.is-on::after { animation: none; }
+      .me-co__num.is-in, .me-co__step::before { animation: none; }
       .me-glow::before { display: none; }
       .me-dot { animation: none !important; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
@@ -563,30 +561,26 @@
           </div>
           <div class="me-vis__col">
             <p class="me-label">After</p>
-            <div class="me-glow"><img class="me-shot me-shot--after" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
-                 alt="The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer" /></div>
+            <div class="me-anno me-anno--home">
+              <div class="me-glow"><img class="me-shot me-shot--after" src="me-home-after.jpg?v=196" width="520" height="5359" loading="lazy" decoding="async"
+                   alt="The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer" /></div>
+              <span class="me-arrow" style="--y: 3.1%; width: calc(14px + 19%);"></span>
+              <span class="me-arrow" style="--y: 6%; width: calc(14px + 12%);"></span>
+              <span class="me-arrow" style="--y: 20.5%; width: calc(14px + 27.5%);"></span>
+              <button class="me-dot" type="button" style="--y: 3.1%; --x: 81%;" aria-expanded="false" aria-controls="me-tip-home" tabindex="-1"></button>
+              <button class="me-dot" type="button" style="--y: 6%; --x: 88%;" aria-expanded="false" aria-controls="me-tip-home" tabindex="-1"></button>
+              <button class="me-dot" type="button" style="--y: 20.5%; --x: 72.5%;" aria-expanded="false" aria-controls="me-tip-home" tabindex="-1"></button>
+              <ul class="me-notes me-notes--side">
+                <li class="me-note" style="--y: 3.1%;">Every category one tap away, with no menu to open</li>
+                <li class="me-note" style="--y: 6%;">One light banner instead of a 22.7MB video strip</li>
+                <li class="me-note" style="--y: 20.5%;">A small + adds to the cart, instead of a loud button on every card</li>
+              </ul>
+              <p class="me-tip" id="me-tip-home" role="status" hidden></p>
+            </div>
           </div>
         </div>
       </div>
 
-      <p class="me-body reveal">After that, I moved on to the category pages:</p>
-      <div class="me-pair me-pair--one reveal">
-        <figure><figcaption class="me-cap">Category page · Glues</figcaption>
-          <div class="me-anno"><img class="me-shot me-shot--after" src="me-cat.jpg?v=219" width="600" height="1298" loading="lazy" decoding="async" alt="The glue category page: category chips, a breadcrumb and the glues in two columns, with one glue already in the cart" />
-            <span class="me-arrow" style="--y: 14.9%; width: calc(14px + 19.3%);"></span>
-            <span class="me-arrow" style="--y: 37.4%; width: calc(14px + 73%);"></span>
-            <span class="me-arrow" style="--y: 51.4%; width: calc(14px + 37%);"></span>
-            <button class="me-dot" type="button" style="--y: 14.9%; --x: 80.7%;" aria-expanded="false" aria-controls="me-tip-cat" tabindex="-1"></button>
-            <button class="me-dot" type="button" style="--y: 37.4%; --x: 27%;" aria-expanded="false" aria-controls="me-tip-cat" tabindex="-1"></button>
-            <button class="me-dot" type="button" style="--y: 51.4%; --x: 63%;" aria-expanded="false" aria-controls="me-tip-cat" tabindex="-1"></button>
-            <ul class="me-notes me-notes--side">
-              <li class="me-note" style="--y: 14.9%;">Every category one tap away, with no menu to open</li>
-              <li class="me-note" style="--y: 37.4%;">What's already in the cart shows right on the product</li>
-              <li class="me-note" style="--y: 51.4%;">A small + adds to the cart, instead of a loud button on every card</li>
-            </ul>
-            <p class="me-tip" id="me-tip-cat" role="status" hidden></p>
-          </div></figure>
-      </div>
     </section>
 
     <!-- ===== COLOURS ===== -->
