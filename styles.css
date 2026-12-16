@@ -738,9 +738,13 @@ ul, ol { list-style: none; padding: 0; }
 .pcard--bianca  { --pc-top: rgba(243, 178, 112, .82); --pc-soft: #FCF2E7; }
 .pcard--traildesk { --pc-top: rgba(110, 205, 214, .78); --pc-soft: #E5F5F7; }
 .pcard--moredri { --pc-top: rgba(254, 172, 151, .82); --pc-soft: #FDF0EC; }
-/* Mor Edri's strip is phones cut out of their backdrop, so there is no box to draw: no white tile, no
-   shadow, no radius, and no fade at the foot either (it read as a white shadow under the screens). */
+/* Mor Edri's strip is two whole phone screens per picture, with no box behind them. Each phone already
+   carries the tiles' own shadow (the two layers above, baked in at the 600px card's scale), so the
+   figure draws no tile, shadow or radius of its own. The picture is taller than the 16:10 slot: the top
+   lines up with the other cards' tiles, and the phones carry on down to their own rounded foot (or off
+   the card) instead of being sliced at the bottom of the slot. */
 .pcard--moredri .pcard__strip .shot { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.pcard--moredri .pcard__strip .shot img { height: auto; }
 /* .pcard--ds (green) retired 13.08.2026 with the Design System case study. */
 
 /* Only the card in the middle answers a pointer - the two parked ones are scenery, and a hover
