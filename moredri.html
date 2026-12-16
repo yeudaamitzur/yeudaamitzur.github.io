@@ -88,6 +88,7 @@
     .me-hero__lead { margin: 0 auto; color: var(--ink); font-family: var(--f-display); font-weight: 300;
       letter-spacing: -0.011em; font-size: clamp(1.15rem, 1.75vw, 1.44rem); line-height: 1.45; }
     .me-hero__lead strong { display: block; font-weight: 700; font-size: 1.17em; margin-bottom: .45em; }
+    .me-hero__quote { color: var(--brand); }
     .me-phone { position: relative; z-index: 2; width: min(268px, 62vw); margin: clamp(2.75rem, 7vw, 5rem) auto 0;
       transform-style: preserve-3d; will-change: transform, opacity;
       animation: mePhoneIn 1.15s cubic-bezier(.2,.7,.2,1) 1.9s both; }
@@ -172,9 +173,10 @@
     /* ---------- Written communication ---------- */
     .me-scen { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: rgba(255,255,255,.55); border-radius: clamp(18px, 2.2vw, 28px);
       padding: clamp(1.4rem, 3.4vw, 2.4rem) clamp(1.1rem, 3.4vw, 2.4rem); }
-    .me-msgs { margin-top: 1.2rem; }
-    .me-msg { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--line); }
-    .me-msg__ch { justify-self: start; font-family: var(--f-display); font-weight: 700; font-size: .78rem; color: var(--ink);
+    /* rows share one grid (subgrid): the chip column is as wide as the widest chip, so the text never runs into it */
+    .me-msgs { margin-top: 1.2rem; display: grid; grid-template-columns: max-content 1fr auto; column-gap: 1.5rem; }
+    .me-msg { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .me-msg__ch { justify-self: stretch; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: .78rem; color: var(--ink);
       border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .28rem .7rem; }
     .me-msg__from { display: block; font-family: var(--f-display); font-weight: 600; font-size: .85rem; color: var(--me-mut); }
     .me-msg__subj { display: block; margin-top: .2rem; font-family: var(--f-display); font-weight: 600; font-size: clamp(1rem, 1.3vw, 1.08rem); color: var(--ink); }
@@ -303,8 +305,9 @@
     @media (max-width: 760px) {
       .me-meta { gap: 1rem 1.5rem; }
       .me-meta div { min-width: 40%; }
-      .me-msg { grid-template-columns: 1fr auto; }
-      .me-msg__ch { grid-column: 1 / -1; }
+      .me-msgs { display: block; }
+      .me-msg { grid-template-columns: 1fr auto; gap: .9rem; }
+      .me-msg__ch { grid-column: 1 / -1; justify-self: start; }
       /* checkout: no room beside the screens, so each step's name drops under it */
       .me-co { grid-template-columns: auto auto; justify-content: start; gap: 1rem; }
       .me-co__before { width: 30vw; }
@@ -397,9 +400,9 @@
 
       <div class="me-hero__head" data-hero-head>
         <p class="me-hero__lead reveal"><strong>Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and overall conversion rose by 18%.</strong>
-          It started with a phone call: “Yehuda, my wife has an excellent business with ambitions to go
+          It started with a phone call: <span class="me-hero__quote">“Yehuda, my wife has an excellent business with ambitions to go
           international, but customers always call Mor instead of ordering from the website. I want you to
-          build me a new website that looks wow.”</p>
+          build me a new website that looks wow.”</span></p>
       </div>
 
       <div class="me-phone" data-phone>
