@@ -208,8 +208,10 @@
     .me-elbow { position: absolute; right: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
     .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
       background: var(--me-note); box-shadow: 0 0 0 1.5px rgba(255,255,255,.45); }
-    .me-scroll { position: absolute; top: var(--y); left: -4px; width: calc(100% + 26px); border-top: 1.5px dashed var(--ink); }
-    .me-scroll span { position: absolute; left: 100%; top: 0; transform: translate(4px, -50%); white-space: nowrap; background: var(--ink); color: #fff;
+    /* everything that names the OLD site is washed out: faded warm greys from the page's own palette */
+    .me-co__before .me-label, .me-vis__col:first-child .me-label, #cart .me-pair figure:first-child figcaption { color: #a19c92; }
+    .me-scroll { position: absolute; top: var(--y); left: -4px; width: calc(100% + 26px); border-top: 1.5px dashed #aaa59b; }
+    .me-scroll span { position: absolute; left: 100%; top: 0; transform: translate(4px, -50%); white-space: nowrap; background: #d3cec4; color: #6e6a61;
       font-family: var(--f-display); font-weight: 700; font-size: .76rem; padding: .32rem .75rem; border-radius: 999px; }
 
     /* ---------- Colours ---------- */
