@@ -126,6 +126,9 @@
     .me-pair figure { width: clamp(140px, 22vw, 250px); }
     .me-pair figcaption, .me-single figcaption { margin-bottom: .8rem; text-align: center; } /* the caption sits above its screen */
     #cart .me-shot--bare { border: 1px solid transparent; } /* same box as the outlined after screen, so both tops line up */
+    /* first screen on the left, the second (new cart drawer, product page) centred on the page like the other after screens */
+    .me-pair { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .me-pair figure:first-child { justify-self: start; }
 
     /* ---------- Checkout: one long page vs four steps ---------- */
     /* old page on the left, the four new steps centred on the page, the step circle riding to their right */
@@ -309,6 +312,7 @@
       /* visuals: no room for notes beside the old homepage, so each red dot opens its note in a bubble */
       .me-vis { grid-template-columns: auto auto; justify-content: start; gap: 1rem; }
       .me-vis__col { width: 42vw; }
+      .me-pair { display: flex; } /* phones: the two screens side by side again */
       .me-notes--side, .me-arrow, .me-elbow { display: none; }
       .me-dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
         box-shadow: 0 0 0 2px rgba(255,255,255,.75); animation: meDotPulse 2.4s ease-out infinite; }
