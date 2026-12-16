@@ -122,9 +122,10 @@
 
     /* ---------- Single screen (cart) and the screen pair (category, product) ---------- */
     .me-single { margin: clamp(1.9rem, 3.6vw, 2.6rem) auto 0; width: clamp(210px, 26vw, 300px); }
-    .me-pair { margin-top: clamp(1.6rem, 3vw, 2.2rem); display: flex; justify-content: flex-start; gap: clamp(1rem, 4vw, 2.5rem); }
+    .me-pair { margin-top: clamp(1.6rem, 3vw, 2.2rem); display: flex; justify-content: flex-start; align-items: flex-end; gap: clamp(1rem, 4vw, 2.5rem); } /* bottoms aligned, so a caption that wraps can't push one screen down */
     .me-pair figure { width: clamp(140px, 22vw, 250px); }
-    .me-pair figcaption, .me-single figcaption { margin-top: .8rem; text-align: center; }
+    .me-pair figcaption, .me-single figcaption { margin-bottom: .8rem; text-align: center; } /* the caption sits above its screen */
+    #cart .me-shot--bare { border: 1px solid transparent; } /* same box as the outlined after screen, so both tops line up */
 
     /* ---------- Checkout: one long page vs four steps ---------- */
     /* old page on the left, the four new steps centred on the page, the step circle riding to their right */
@@ -442,12 +443,10 @@
     <section class="me-section me-wrap" id="cart">
       <h2 class="me-h2 reveal">The clearest signal: customers dropped off between the cart and the checkout</h2>
       <div class="me-pair reveal">
-        <figure><img class="me-shot me-shot--bare" src="me-cart-before.jpg?v=201" width="600" height="1298" loading="lazy" decoding="async"
-             alt="The old side cart: one product, the subtotal, a go-to-cart button and a payment button" />
-          <figcaption class="me-cap">Before: the old side cart</figcaption></figure>
-        <figure><img class="me-shot me-shot--after" src="me-cart.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async"
-             alt="The new cart drawer on moredri.com: two products, quantity controls, the order total and one checkout button" />
-          <figcaption class="me-cap">After: the new cart drawer</figcaption></figure>
+        <figure><figcaption class="me-cap">Before: the old side cart</figcaption><img class="me-shot me-shot--bare" src="me-cart-before.jpg?v=201" width="600" height="1298" loading="lazy" decoding="async"
+             alt="The old side cart: one product, the subtotal, a go-to-cart button and a payment button" /></figure>
+        <figure><figcaption class="me-cap">After: the new cart drawer</figcaption><img class="me-shot me-shot--after" src="me-cart.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async"
+             alt="The new cart drawer on moredri.com: two products, quantity controls, the order total and one checkout button" /></figure>
       </div>
     </section>
 
@@ -551,8 +550,8 @@
 
       <p class="me-body reveal">After that, I moved on to the category and product pages:</p>
       <div class="me-pair reveal">
-        <figure><img class="me-shot me-shot--after" src="me-cat.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="The glue category page: category chips, a breadcrumb and the glues in two columns" /><figcaption class="me-cap">Category page · Glues</figcaption></figure>
-        <figure><img class="me-shot me-shot--after" src="me-pdp.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="A product page: 5D premium silk lashes with the gallery on top" /><figcaption class="me-cap">Product page</figcaption></figure>
+        <figure><figcaption class="me-cap">Category page · Glues</figcaption><img class="me-shot me-shot--after" src="me-cat.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="The glue category page: category chips, a breadcrumb and the glues in two columns" /></figure>
+        <figure><figcaption class="me-cap">Product page</figcaption><img class="me-shot me-shot--after" src="me-pdp.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="A product page: 5D premium silk lashes with the gallery on top" /></figure>
       </div>
     </section>
 
