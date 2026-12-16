@@ -50,9 +50,8 @@
     .me-lead2 { font-family: var(--f-display); font-weight: 600; color: var(--ink);
       font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.5; }
     .me-shot { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 16px); border: 1px solid #dad6cb; background: #fff; }
-    /* old screens: no outline, the portfolio's usual soft image shadow; new screens: no shadow, a thin line in the brand's soft purple */
-    .me-shot--before { border: 0; box-shadow: var(--me-shot); }
-    .me-shot--after { border-color: rgba(119, 63, 156, .26); box-shadow: none; }
+    /* what marks a NEW screen: its thin line is the brand's soft purple, not grey */
+    .me-shot--after { border-color: rgba(119, 63, 156, .26); }
     .me-label { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: .95rem; text-align: center; margin-bottom: 1.1rem; }
     .me-cap { font-family: var(--f-display); font-weight: 600; color: var(--me-mut); font-size: .9rem; line-height: 1.35; }
     .me-panel { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); }
@@ -126,7 +125,23 @@
     .me-co__after { --stepw: clamp(150px, 21vw, 270px); --b: clamp(58px, 5.5vw, 74px); }
     .me-co__track { display: grid; grid-template-columns: auto auto; column-gap: clamp(28px, 4vw, 56px); }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
-    .me-co__step { position: relative; width: var(--stepw); }
+    .me-co__step { position: relative; width: var(--stepw); --r: clamp(10px, 1.4vw, 16px); }
+    .me-co__step .me-shot { border-color: transparent; }
+    @property --me-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    .me-co__step::before, .me-co__step::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+    /* the ring: a band of light that keeps running round the screen's edge */
+    .me-co__step::before { inset: -1.5px; padding: 1.5px; border-radius: calc(var(--r) + 1.5px); z-index: 1;
+      background: conic-gradient(from var(--me-a), rgba(119,63,156,.22) 0deg, #773F9C 50deg, #c9a6e4 80deg, #773F9C 110deg, rgba(119,63,156,.22) 160deg, rgba(119,63,156,.22) 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+              mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    /* the glow: flares as the step lights up, then settles */
+    .me-co__step::after { inset: 0; border-radius: var(--r); box-shadow: 0 0 26px rgba(119,63,156,.22); }
+    .me-co__step.is-on::before { opacity: 1; animation: meRing 3.6s linear infinite; }
+    .me-co__step.is-on::after { opacity: 1; animation: meIgnite .9s ease-out; }
+    @keyframes meRing { to { --me-a: 360deg; } }
+    @keyframes meIgnite { 0% { opacity: 0; box-shadow: 0 0 0 0 rgba(119,63,156,.5); }
+                          35% { opacity: 1; box-shadow: 0 0 0 5px rgba(119,63,156,.16), 0 0 46px rgba(119,63,156,.42); }
+                          100% { box-shadow: 0 0 26px rgba(119,63,156,.22); } }
     /* ONE numbered circle rides beside the steps: it starts level with the middle of step 1, sticks at the
        middle of the window while the steps scroll past, and its number changes as each step reaches it */
     .me-co__rail { padding-block: calc(var(--stepw) * 1298 / 600 / 2 - var(--b) / 2); }
@@ -283,7 +298,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
-      .me-co__num.is-in { animation: none; }
+      .me-co__num.is-in, .me-co__step.is-on::before, .me-co__step.is-on::after { animation: none; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: relative; } /* not sticky; still the halo's frame */
@@ -397,7 +412,7 @@
     <section class="me-section me-wrap" id="cart">
       <h2 class="me-h2 reveal">The clearest signal: customers dropped off between the cart and the checkout</h2>
       <div class="me-pair reveal">
-        <figure><img class="me-shot me-shot--before" src="me-cart-before.jpg?v=201" width="600" height="1298" loading="lazy" decoding="async"
+        <figure><img class="me-shot" src="me-cart-before.jpg?v=201" width="600" height="1298" loading="lazy" decoding="async"
              alt="The old side cart: one product, the subtotal, a go-to-cart button and a payment button" />
           <figcaption class="me-cap">Before: the old side cart</figcaption></figure>
         <figure><img class="me-shot me-shot--after" src="me-cart.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async"
@@ -414,7 +429,7 @@
         <div class="me-co">
           <div class="me-co__before">
             <p class="me-label">Before · one page</p>
-            <img class="me-shot me-shot--before" src="me-co-before.jpg?v=201" width="460" height="4438" loading="lazy" decoding="async"
+            <img class="me-shot" src="me-co-before.jpg?v=201" width="460" height="4438" loading="lazy" decoding="async"
                  alt="The old checkout: a single long page with login and coupon links, billing fields, order details and payment, one under the other" />
           </div>
           <div class="me-co__after">
@@ -476,7 +491,7 @@
           <div class="me-vis__col">
             <p class="me-label">Before</p>
             <div class="me-vis__img">
-              <img class="me-shot me-shot--before" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
+              <img class="me-shot" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
               <span class="me-arrow" style="--y: 1.26%; width: calc(20px + 91.4%);"></span><span class="me-dot" style="--y: 1.26%; --x: 8.6%;"></span>
               <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 70%);"></span><span class="me-dot" style="--y: 3.97%; --x: 30%;"></span>
@@ -732,6 +747,7 @@
         ticking = false;
         const mid = innerHeight / 2; let best = 1, bestD = Infinity;
         steps.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = i + 1; } });
+        steps.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('is-on', r.top <= mid && r.bottom >= mid); });
         if (best === cur) return;
         cur = best; num.textContent = best; num.classList.remove('is-in'); void num.offsetWidth; num.classList.add('is-in');
       };
