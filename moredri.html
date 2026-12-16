@@ -52,8 +52,7 @@
     .me-shot { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 16px); border: 1px solid #dad6cb; background: #fff; }
     .me-label { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: .95rem; text-align: center; margin-bottom: 1.1rem; }
     .me-cap { font-family: var(--f-display); font-weight: 600; color: var(--me-mut); font-size: .9rem; line-height: 1.35; }
-    .me-panel { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: var(--me-panel);
-      border-radius: clamp(18px, 2.2vw, 28px); padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem); }
+    .me-panel { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); }
 
     /* ---------- Hero ---------- */
     .me-hero { position: relative; z-index: 1; overflow: visible; text-align: center;
@@ -118,7 +117,7 @@
     .me-pair figcaption, .me-single figcaption { margin-top: .8rem; text-align: center; }
 
     /* ---------- Checkout: one long page vs four steps ---------- */
-    .me-co { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
+    .me-co { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
     .me-co__before { width: clamp(110px, 15vw, 170px); }
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
     .me-co__after { padding-right: clamp(0px, 11vw, 140px); }
@@ -149,20 +148,20 @@
     .me-mail p { margin-top: .2rem; font-family: var(--f-display); font-size: .875rem; color: #8a867b; line-height: 1.45; }
 
     /* ---------- Visuals: the old homepage, marked up ---------- */
-    .me-vis { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start;
-      gap: clamp(1rem, 14vw, 190px); padding-left: clamp(0px, 13vw, 170px); }
+    .me-vis { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start;
+      gap: calc(clamp(110px, 12vw, 150px) + 56px); }
     .me-vis__col { width: clamp(140px, 18vw, 220px); }
     .me-vis__img { position: relative; }
     .me-vis__img .me-shot { border-radius: 10px; }
     .me-notes { list-style: none; margin: 0; padding: 0; }
     .me-notes--list { display: none; }
-    .me-note { position: absolute; top: var(--ny, var(--y)); right: calc(100% + 26px); width: clamp(110px, 12vw, 150px); transform: translateY(-50%);
-      text-align: right; font-family: var(--f-display); font-weight: 600; font-size: .84rem; line-height: 1.35; color: var(--me-note); }
+    .me-note { position: absolute; top: var(--ny, var(--y)); left: calc(100% + 26px); width: clamp(110px, 12vw, 150px); transform: translateY(-50%);
+      text-align: left; font-family: var(--f-display); font-weight: 600; font-size: .84rem; line-height: 1.35; color: var(--me-note); }
     /* the arrow runs from just past the note to the dot; its % is the IMAGE's width, so it lands on the
        dot at every size */
-    .me-arrow { position: absolute; top: var(--y); left: -20px; height: 1px; background: var(--me-note); }
+    .me-arrow { position: absolute; top: var(--y); right: -20px; height: 1px; background: var(--me-note); }
     /* where notes sit close together the label moves to --ny, and an elbow joins it to its arrow */
-    .me-elbow { position: absolute; left: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
+    .me-elbow { position: absolute; right: -20px; width: 1px; top: var(--t); height: var(--h); background: var(--me-note); }
     .me-dot { position: absolute; top: var(--y); left: var(--x); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
       background: var(--me-note); box-shadow: 0 0 0 3px rgba(255,255,255,.85); }
     .me-scroll { position: absolute; top: var(--y); left: -4px; width: calc(100% + 26px); border-top: 1.5px dashed var(--ink); }
@@ -259,7 +258,7 @@
       .me-co__step { width: 46vw; }
       .me-co__step figcaption { position: static; margin-top: .45rem; text-align: center; white-space: normal; }
       /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
-      .me-vis { padding-left: 0; gap: 1rem; }
+      .me-vis { gap: 1rem; }
       .me-vis__col { width: 42vw; }
       .me-notes--side, .me-dot, .me-arrow, .me-elbow { display: none; }
       .me-notes--list { display: grid; gap: .6rem; list-style: none; margin: 1.4rem 0 0; padding: 0; }
@@ -462,23 +461,23 @@
             <div class="me-vis__img">
               <img class="me-shot" src="me-home-before.jpg?v=217" width="520" height="7988" loading="lazy" decoding="async"
                    alt="The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks" />
-              <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 30%);"></span><span class="me-dot" style="--y: 3.97%; --x: 30%;"></span>
-              <span class="me-arrow" style="--y: 11.64%; width: calc(20px + 91%);"></span><span class="me-dot" style="--y: 11.64%; --x: 91%;"></span>
-              <span class="me-elbow" style="--t: 9.8%; --h: 1.84%;"></span>
+              <span class="me-arrow" style="--y: 3.97%; width: calc(20px + 70%);"></span><span class="me-dot" style="--y: 3.97%; --x: 30%;"></span>
+              <span class="me-arrow" style="--y: 11.64%; width: calc(20px + 9%);"></span><span class="me-dot" style="--y: 11.64%; --x: 91%;"></span>
+              <span class="me-elbow" style="--t: 9.3%; --h: 2.34%;"></span>
               <span class="me-arrow" style="--y: 12.59%; width: calc(20px + 50%);"></span><span class="me-dot" style="--y: 12.59%; --x: 50%;"></span>
-              <span class="me-elbow" style="--t: 12%; --h: 0.59%;"></span>
-              <span class="me-arrow" style="--y: 13.52%; width: calc(20px + 11%);"></span><span class="me-dot" style="--y: 13.52%; --x: 11%;"></span>
-              <span class="me-elbow" style="--t: 13.52%; --h: 0.88%;"></span>
-              <span class="me-arrow" style="--y: 16.39%; width: calc(20px + 27.6%);"></span><span class="me-dot" style="--y: 16.39%; --x: 27.6%;"></span>
-              <span class="me-elbow" style="--t: 16.39%; --h: 0.81%;"></span>
+              <span class="me-elbow" style="--t: 11.6%; --h: 0.99%;"></span>
+              <span class="me-arrow" style="--y: 13.52%; width: calc(20px + 89%);"></span><span class="me-dot" style="--y: 13.52%; --x: 11%;"></span>
+              <span class="me-elbow" style="--t: 13.52%; --h: 0.18%;"></span>
+              <span class="me-arrow" style="--y: 16.39%; width: calc(20px + 72.4%);"></span><span class="me-dot" style="--y: 16.39%; --x: 27.6%;"></span>
+              <span class="me-elbow" style="--t: 16.39%; --h: 0.41%;"></span>
               <span class="me-scroll" style="--y: 15%;"><span>26% had already left here</span></span>
               <span class="me-scroll" style="--y: 99.9%;"><span>Only 6.5% got this far</span></span>
               <ul class="me-notes me-notes--side">
                 <li class="me-note" style="--y: 3.97%;">A 22.7MB video shown as a blurry strip</li>
-                <li class="me-note" style="--y: 11.64%; --ny: 9.8%;">The WhatsApp bubble sits on the first product</li>
-                <li class="me-note" style="--y: 12.59%; --ny: 12%;">The cookie banner: the most common click on the page</li>
-                <li class="me-note" style="--y: 13.52%; --ny: 14.4%;">A bottom bar that repeats the header: double the clutter</li>
-                <li class="me-note" style="--y: 16.39%; --ny: 17.2%;">A loud button on every card, all competing with each other</li>
+                <li class="me-note" style="--y: 11.64%; --ny: 9.3%;">The WhatsApp bubble sits on the first product</li>
+                <li class="me-note" style="--y: 12.59%; --ny: 11.6%;">The cookie banner: the most common click on the page</li>
+                <li class="me-note" style="--y: 13.52%; --ny: 13.7%;">A bottom bar that repeats the header: double the clutter</li>
+                <li class="me-note" style="--y: 16.39%; --ny: 16.8%;">A loud button on every card, all competing with each other</li>
               </ul>
             </div>
           </div>
