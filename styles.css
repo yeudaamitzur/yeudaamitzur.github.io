@@ -739,10 +739,8 @@ ul, ol { list-style: none; padding: 0; }
 .pcard--traildesk { --pc-top: rgba(110, 205, 214, .78); --pc-soft: #E5F5F7; }
 .pcard--moredri { --pc-top: rgba(254, 172, 151, .82); --pc-soft: #FDF0EC; }
 /* Mor Edri's strip is phones cut out of their backdrop, so there is no box to draw: no white tile, no
-   shadow, no radius. The phones run off the bottom of their capture, so each pair fades out there
-   instead of ending on a hard line. */
-.pcard--moredri .pcard__strip .shot { background: none; box-shadow: none; border-radius: 0; overflow: visible;
-  -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); }
+   shadow, no radius, and no fade at the foot either (it read as a white shadow under the screens). */
+.pcard--moredri .pcard__strip .shot { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 /* .pcard--ds (green) retired 13.08.2026 with the Design System case study. */
 
 /* Only the card in the middle answers a pointer - the two parked ones are scenery, and a hover
