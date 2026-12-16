@@ -120,11 +120,16 @@
     .me-co { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
     .me-co__before { width: clamp(110px, 15vw, 170px); }
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
-    .me-co__after { padding-right: clamp(0px, 11vw, 140px); }
+    .me-co__after { padding-right: clamp(0px, 13vw, 170px); }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
     .me-co__step { position: relative; width: clamp(150px, 21vw, 270px); }
-    /* the step's name sits OUTSIDE the screen, on its right, level with the site header */
-    .me-co__step figcaption { position: absolute; left: calc(100% + 16px); top: 2.2%; white-space: nowrap; color: var(--ink); }
+    /* each step gets a numbered circle OUTSIDE the screen, on its right, level with the screen's middle;
+       the step's name runs round the top of the circle */
+    .me-co__badge { position: absolute; left: calc(100% + 20px); top: 50%; transform: translateY(-50%); width: clamp(104px, 10vw, 132px); }
+    .me-co__badge svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .me-co__badge circle { fill: var(--ink); }
+    .me-co__num { fill: #fff; font-family: var(--f-display); font-weight: 800; font-size: 40px; }
+    .me-co__ring { fill: var(--ink); font-family: var(--f-display); font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; }
 
     /* ---------- Written communication ---------- */
     .me-scen { margin-top: clamp(1.9rem, 3.6vw, 2.6rem); background: rgba(255,255,255,.55); border-radius: clamp(18px, 2.2vw, 28px);
@@ -256,7 +261,7 @@
       .me-co__before { width: 30vw; }
       .me-co__after { padding-right: 0; }
       .me-co__step { width: 46vw; }
-      .me-co__step figcaption { position: static; margin-top: .45rem; text-align: center; white-space: normal; }
+      .me-co__badge { position: static; transform: none; width: 96px; margin: .6rem auto 0; }
       /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
       .me-vis { gap: 1rem; }
       .me-vis__col { width: 42vw; }
@@ -406,10 +411,10 @@
           <div class="me-co__after">
             <p class="me-label">After · 4 steps</p>
             <div class="me-co__steps">
-              <figure class="me-co__step"><img class="me-shot" src="me-co-1.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step one: how would you like to receive the order - pickup point near me, another pickup point, or self-pickup" /><figcaption class="me-cap">Shipping method</figcaption></figure>
-              <figure class="me-co__step"><img class="me-shot" src="me-co-2.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step two: contact details" /><figcaption class="me-cap">Details &amp; address</figcaption></figure>
-              <figure class="me-co__step"><img class="me-shot" src="me-co-3.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step three: order summary with the products, the pickup point and the total" /><figcaption class="me-cap">Order summary</figcaption></figure>
-              <figure class="me-co__step"><img class="me-shot" src="me-co-4.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step four: payment by card, Bit, Apple Pay or bank transfer" /><figcaption class="me-cap">Payment</figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-1.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step one: how would you like to receive the order - pickup point near me, another pickup point, or self-pickup" /><figcaption class="me-co__badge" aria-label="Step 1: Shipping method"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="me-ring-1" d="M 14 66 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" /></defs><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">1</text><text class="me-co__ring"><textPath href="#me-ring-1" startOffset="25%" text-anchor="middle">Shipping method</textPath></text></svg></figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-2.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step two: contact details" /><figcaption class="me-co__badge" aria-label="Step 2: Details &amp; address"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="me-ring-2" d="M 14 66 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" /></defs><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">2</text><text class="me-co__ring"><textPath href="#me-ring-2" startOffset="25%" text-anchor="middle">Details &amp; address</textPath></text></svg></figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-3.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step three: order summary with the products, the pickup point and the total" /><figcaption class="me-co__badge" aria-label="Step 3: Order summary"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="me-ring-3" d="M 14 66 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" /></defs><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">3</text><text class="me-co__ring"><textPath href="#me-ring-3" startOffset="25%" text-anchor="middle">Order summary</textPath></text></svg></figcaption></figure>
+              <figure class="me-co__step"><img class="me-shot" src="me-co-4.jpg?v=196" width="600" height="1298" loading="lazy" decoding="async" alt="Step four: payment by card, Bit, Apple Pay or bank transfer" /><figcaption class="me-co__badge" aria-label="Step 4: Payment"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="me-ring-4" d="M 14 66 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" /></defs><circle cx="66" cy="66" r="36" /><text class="me-co__num" x="66" y="66" text-anchor="middle" dominant-baseline="central">4</text><text class="me-co__ring"><textPath href="#me-ring-4" startOffset="25%" text-anchor="middle">Payment</textPath></text></svg></figcaption></figure>
             </div>
           </div>
         </div>
