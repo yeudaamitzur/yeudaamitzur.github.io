@@ -188,8 +188,12 @@
     .me-mail p { margin-top: .2rem; font-family: var(--f-display); font-size: .875rem; color: #8a867b; line-height: 1.45; }
 
     /* ---------- Visuals: the old homepage, marked up ---------- */
-    .me-vis { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start;
-      gap: calc(clamp(110px, 12vw, 150px) + 56px); }
+    /* the new homepage's right edge lines up with the right edge of the checkout's step circle above:
+       old checkout + gap + step screen + gap + circle, never narrower than the room the notes need */
+    .me-vis { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start;
+      column-gap: calc(clamp(110px, 12vw, 150px) + 56px);
+      width: max(calc(2 * clamp(140px, 18vw, 220px) + clamp(110px, 12vw, 150px) + 56px),
+                 calc(clamp(110px, 15vw, 170px) + clamp(1.5rem, 7vw, 6rem) + clamp(150px, 21vw, 270px) + clamp(28px, 4vw, 56px) + clamp(58px, 5.5vw, 74px))); }
     .me-vis__col { width: clamp(140px, 18vw, 220px); }
     .me-vis__img { position: relative; }
     .me-vis__img .me-shot { border-radius: 10px; }
@@ -298,7 +302,7 @@
       .me-co__track { grid-template-columns: auto; }
       .me-co__rail { display: none; }
       /* visuals: no margin for notes beside the old homepage, so they become a short list above it */
-      .me-vis { gap: 1rem; }
+      .me-vis { gap: 1rem; width: auto; justify-content: start; }
       .me-vis__col { width: 42vw; }
       .me-notes--side, .me-dot, .me-arrow, .me-elbow { display: none; }
       .me-notes--list { display: grid; gap: .6rem; list-style: none; margin: 1.4rem 0 0; padding: 0; }
