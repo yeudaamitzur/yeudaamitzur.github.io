@@ -120,13 +120,14 @@
     .me-co { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; gap: clamp(1.5rem, 7vw, 6rem); }
     .me-co__before { width: clamp(110px, 15vw, 170px); }
     .me-co__before .me-shot { border-radius: 8px; border: 0; }
-    .me-co__after { padding-right: clamp(0px, 8vw, 100px); }
+    .me-co__after { padding-right: clamp(0px, 11vw, 140px); }
     .me-co__steps { display: grid; gap: clamp(1.4rem, 3vw, 2.75rem); }
     .me-co__step { position: relative; width: clamp(150px, 21vw, 270px); }
     /* each step gets a numbered circle OUTSIDE the screen, on its right, level with the screen's middle */
-    .me-co__badge { position: absolute; left: calc(100% + 20px); top: 50%; transform: translateY(-50%); width: clamp(58px, 5.5vw, 74px); }
-    .me-co__badge svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .me-co__badge circle { fill: var(--brand-soft, rgba(119,63,156,.10)); stroke: rgba(119,63,156,.32); stroke-width: 1.25; }
+    .me-co__badge { position: absolute; left: calc(100% + clamp(28px, 4vw, 56px)); top: 50%; transform: translateY(-50%); width: clamp(58px, 5.5vw, 74px); }
+    .me-co__badge svg { display: block; width: 100%; height: auto; overflow: visible;
+      filter: drop-shadow(0 6px 12px rgba(119,63,156,.16)) drop-shadow(0 2px 3px rgba(119,63,156,.08)); }
+    .me-co__badge circle { fill: #ede6ef; }
     .me-co__num { fill: var(--brand, #773F9C); font-family: var(--f-display); font-weight: 700; font-size: 36px; }
 
     /* ---------- Written communication ---------- */
