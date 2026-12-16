@@ -389,8 +389,8 @@
       <!-- ME in five shots at one even pace: a slow push-in on a shelf of the real ME products, an order-packing station with open ME mailers (the real LASH GLUE and BONDER labels tracked onto the shot, the gold ME logo printed inside the raised lids and on the fronts of the closed boxes), a lash training class, ME ACADEMY certificates in Hebrew with the gold ME logo, then a pass along the treatment beds toward the window; a 22.5-second seamless loop, played at double speed (see the page script) -->
       <div class="me-hero__bg" aria-hidden="true">
         <video class="me-hero__vid" autoplay muted loop playsinline preload="metadata">
-          <source src="me-hero-studio-tall.mp4?v=221" type="video/mp4" media="(max-width: 600px)" />
-          <source src="me-hero-studio.mp4?v=221" type="video/mp4" />
+          <source src="me-hero-studio-tall.mp4?v=222" type="video/mp4" media="(max-width: 600px)" />
+          <source src="me-hero-studio.mp4?v=222" type="video/mp4" />
         </video>
       </div>
 
@@ -760,11 +760,22 @@
         // the store takes ~5s to load, so it starts early: 3s after this page has finished loading, or as soon as
         // the phone is within ~2500px, whichever comes first. By the time it's on screen it's already scrollable
         const later = () => setTimeout(start, 3000);
-        if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+        const afterLoad = () => { if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true }); };
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '2500px 0px' });
           io.observe(live);
-        }
+          // ...but never while the hero phone is on screen: loading the store there made the hero's scroll film stutter.
+          // It starts once the hero phone has left the screen (or 3s after load if the page opens below the hero).
+          if (phone) {
+            let first = true;
+            const ho = new IntersectionObserver((es) => {
+              const onScreen = es.some((e) => e.isIntersecting);
+              if (first) { first = false; if (!onScreen) { ho.disconnect(); afterLoad(); } return; }
+              if (!onScreen) { ho.disconnect(); start(); }
+            });
+            ho.observe(phone);
+          } else afterLoad();
+        } else afterLoad();
         window.addEventListener('resize', fit);
         const mock = live.querySelector('.me-mock'), root = document.documentElement;
         mock.addEventListener('mouseenter', () => root.classList.add('me-cursor-off'));
