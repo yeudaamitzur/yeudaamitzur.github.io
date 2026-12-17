@@ -86,8 +86,9 @@
     /* Talmind's lead, line for line: the big claim in its bold, the story in its light weight */
     .me-hero__lead { margin: 0 auto; color: var(--ink); font-family: var(--f-display); font-weight: 300;
       letter-spacing: -0.011em; font-size: clamp(1.15rem, 1.75vw, 1.44rem); line-height: 1.45; }
-    .me-hero__lead strong { display: block; font-weight: 700; font-size: 1.17em; margin-bottom: .45em; }
-    .me-hero__lead strong:last-child { margin-bottom: 0; }
+    /* the claim reads in a regular weight; only the result is bold, so the eye lands on it */
+    .me-hero__claim { display: block; font-weight: 400; font-size: 1.17em; }
+    .me-hero__claim strong { font-weight: 700; }
     .me-brief { margin-top: clamp(1.6rem, 3.2vw, 2.4rem); }
     .me-phone { position: relative; z-index: 2; width: min(268px, 62vw); margin: clamp(2.75rem, 7vw, 5rem) auto 0;
       transform-style: preserve-3d; will-change: transform, opacity;
@@ -397,7 +398,7 @@
       </div>
 
       <div class="me-hero__head" data-hero-head>
-        <p class="me-hero__lead reveal"><strong>Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and overall conversion rose by 18%.</strong></p>
+        <p class="me-hero__lead reveal"><span class="me-hero__claim">Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and <strong>overall conversion rose by 18%</strong>.</span></p>
       </div>
 
       <div class="me-phone" data-phone>
