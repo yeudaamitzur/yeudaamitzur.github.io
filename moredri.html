@@ -88,7 +88,8 @@
     .me-hero__lead { margin: 0 auto; color: var(--ink); font-family: var(--f-display); font-weight: 300;
       letter-spacing: -0.011em; font-size: clamp(1.15rem, 1.75vw, 1.44rem); line-height: 1.45; }
     .me-hero__lead strong { display: block; font-weight: 700; font-size: 1.17em; margin-bottom: .45em; }
-    .me-hero__quote { color: var(--brand); }
+    .me-hero__lead strong:last-child { margin-bottom: 0; }
+    .me-brief { margin-top: clamp(1.6rem, 3.2vw, 2.4rem); }
     .me-phone { position: relative; z-index: 2; width: min(268px, 62vw); margin: clamp(2.75rem, 7vw, 5rem) auto 0;
       transform-style: preserve-3d; will-change: transform, opacity;
       animation: mePhoneIn 1.15s cubic-bezier(.2,.7,.2,1) 1.9s both; }
@@ -397,10 +398,7 @@
       </div>
 
       <div class="me-hero__head" data-hero-head>
-        <p class="me-hero__lead reveal"><strong>Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and overall conversion rose by 18%.</strong>
-          It started with a phone call: <span class="me-hero__quote">“Yehuda, my wife has an excellent business with ambitions to go
-          international, but customers always call Mor instead of ordering from the website. I want you to
-          build me a new website that looks wow.”</span></p>
+        <p class="me-hero__lead reveal"><strong>Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and overall conversion rose by 18%.</strong></p>
       </div>
 
       <div class="me-phone" data-phone>
@@ -427,6 +425,7 @@
         <div><dt>Timeline</dt><dd>6 weeks</dd></div>
         <div><dt>Tools</dt><dd>Figma · Clarity · GA4 · Elementor · Claude Code</dd></div>
       </dl>
+      <p class="me-body me-brief reveal">Mor Edri sells professional lash-extension products. Her husband asked me for “a new website that looks wow”. The business wanted to grow abroad, but customers kept phoning Mor instead of ordering online, so before touching the design I set out to find out why.</p>
     </section>
 
     <!-- ===== MEASUREMENT ===== -->
