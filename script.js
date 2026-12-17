@@ -873,6 +873,45 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => {
   pin();
 })();
 
+// ---- Case studies: a reload always opens at the very first pixel ----
+// On a reload the browser put the reader back where they had scrolled to, so a case study opened
+// part-way down its hero. Here the browser's own restore is switched off for the case studies (each
+// ends on the next-project hand-off, .nxt), and a reload is HELD at the top the same way as the
+// homepage's #top landing above: the page keeps growing for a moment after it opens, and the first
+// real scroll input releases it. A section hash left by the side rail is dropped on a reload; a
+// fresh link to a section (#checkout) still lands on it, and Back/Forward still returns to the
+// spot the reader left.
+(function () {
+  if (!document.querySelector('.nxt') || !('scrollRestoration' in history)) return;
+  history.scrollRestoration = 'manual';
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const type = nav ? nav.type : '';
+  const key = 'cs-scroll:' + location.pathname;
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem(key, String(Math.round(window.scrollY))); } catch (e) {} });
+  if (type === 'back_forward') {
+    let y = 0;
+    try { y = parseInt(sessionStorage.getItem(key), 10) || 0; } catch (e) {}
+    if (y) window.addEventListener('load', () => window.scrollTo(0, y), { once: true });
+    return;
+  }
+  if (type !== 'reload') return;
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  let live = true;
+  const pin = () => { if (live && window.scrollY !== 0) window.scrollTo(0, 0); };
+  const iv = setInterval(pin, 100);
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(pin) : null;
+  if (ro) ro.observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin).catch(() => {});
+  window.addEventListener('load', pin);
+  const end = () => {
+    if (!live) return;
+    live = false; clearInterval(iv); if (ro) ro.disconnect();
+  };
+  setTimeout(end, 3000);
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, end, { passive: true, once: true }));
+  pin();
+})();
+
 // ---- "Let's work together" lands on the footer's top rule ----
 // Every Contact button - here and on the case studies (index.html#contact) - aims at the last
 // section on the page. The landing spot is the line the rings pile up on: the footer's top edge
