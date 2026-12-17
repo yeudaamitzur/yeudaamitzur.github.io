@@ -331,6 +331,12 @@
       .me-tip[hidden] { display: none; }
       .me-tip::before { content: ""; position: absolute; top: -6px; left: var(--ax, 20px); width: 10px; height: 10px; margin-left: -5px;
         background: #fff; border: solid rgba(92,87,78,.22); border-width: 1px 0 0 1px; transform: rotate(45deg); }
+      /* the first note opens by itself while scrolling: the dot gets a quick press, then the bubble pops out of it */
+      .me-dot.is-press { animation: meDotPress .5s ease-out; }
+      @keyframes meDotPress { 0% { transform: scale(1); } 35% { transform: scale(.72); box-shadow: 0 0 0 2px #fff, 0 0 0 0 rgba(92,87,78,.4); }
+                              100% { transform: scale(1); box-shadow: 0 0 0 2px #fff, 0 0 0 14px rgba(92,87,78,0); } }
+      .me-tip.is-pop { animation: meTipPop .34s cubic-bezier(.2,.8,.2,1); transform-origin: var(--ax, 20px) 0; }
+      @keyframes meTipPop { from { opacity: 0; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
       .me-label { font-size: .78rem; white-space: nowrap; }
       .me-scroll span { right: 4px; font-size: .68rem; padding: .25rem .55rem; }
     }
@@ -338,7 +344,7 @@
       .me-phone { transform: none !important; animation: none !important; opacity: 1 !important; }
       .me-co__num.is-in, .me-co__step::before { animation: none; }
       .me-glow::before { display: none; }
-      .me-dot { animation: none !important; }
+      .me-dot, .me-tip { animation: none !important; }
       .me-mock__vid, .me-mock__cv, .me-hero__vid { display: none; }
       .me-hero__bg { position: absolute; }
       .me-hero__head { position: relative; } /* not sticky */
@@ -848,6 +854,7 @@
   <script>
     /* phone: the notes don't fit beside the screens (old homepage, new cart), so tapping a dot opens its note in a bubble */
     (() => {
+      const taughtSections = new Set();
       document.querySelectorAll('.me-vis__img, .me-anno').forEach(box => {
       const dots = [...box.querySelectorAll('.me-dot')], notes = [...box.querySelectorAll('.me-note')], tip = box.querySelector('.me-tip');
       if (!tip || !dots.length || dots.length !== notes.length) return;
@@ -858,16 +865,35 @@
         close();
         tip.textContent = notes[dots.indexOf(d)].textContent; tip.hidden = false;
         const br = box.getBoundingClientRect(), dr = d.getBoundingClientRect(), cx = dr.left + dr.width / 2;
-        const w = tip.offsetWidth, m = 16, left = Math.max(m, Math.min(cx - 22, innerWidth - m - w));
+        const vw = document.documentElement.clientWidth, w = tip.offsetWidth, m = 16, left = Math.max(m, Math.min(cx - 22, vw - m - w));
         tip.style.left = (left - br.left) + 'px';
         tip.style.top = (dr.bottom - br.top + 10) + 'px';
         tip.style.setProperty('--ax', (cx - left) + 'px');
         d.setAttribute('aria-expanded', 'true'); open = d;
+        tip.classList.remove('is-pop'); void tip.offsetWidth; tip.classList.add('is-pop');
       };
+      let taught = false;
       dots.forEach((d, i) => {
         d.setAttribute('aria-label', notes[i].textContent);
-        d.addEventListener('click', e => { e.stopPropagation(); open === d ? close() : show(d); });
+        d.addEventListener('click', e => { e.stopPropagation(); taught = true; open === d ? close() : show(d); });
       });
+      /* the first time a section comes into view on a phone, its first note is already open, so it's clear the dots open bubbles (one per section) */
+      const sec = box.closest('section');
+      if (!taughtSections.has(sec)) {
+        taughtSections.add(sec);
+        const teach = () => {
+          if (taught || open || !mq.matches) return;
+          const img = box.querySelector('img');
+          if (img && !img.complete) { img.addEventListener('load', teach, { once: true }); return; }
+          taught = true;
+          const d = dots[0];
+          d.classList.add('is-press');
+          d.addEventListener('animationend', () => d.classList.remove('is-press'), { once: true });
+          setTimeout(() => { if (!open) show(d); }, 200);
+        };
+        new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); teach(); } },
+          { rootMargin: '0px 0px -40% 0px' }).observe(box);
+      }
       document.addEventListener('click', e => { if (open && !tip.contains(e.target)) close(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
       const sync = () => { close(); dots.forEach(d => { d.tabIndex = mq.matches ? 0 : -1; }); };
