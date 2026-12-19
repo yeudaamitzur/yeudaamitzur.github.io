@@ -236,9 +236,15 @@ ul, ol { list-style: none; padding: 0; }
    Contact button, which is exactly as tall as this box. The 5px block padding (cancelled again
    by an equal negative margin, so the pill's height is untouched) opens the clip box just enough
    for the button's 1px hover lift and its focus ring to stay whole. */
-.hdr__expand { display: inline-flex; align-items: center; gap: 40px;
-  max-width: 560px; opacity: 1; overflow: hidden; padding: 5px 0 5px 40px; margin-block: -5px;
-  transition: max-width .55s cubic-bezier(.2,.7,.2,1), opacity .35s ease, padding .5s cubic-bezier(.2,.7,.2,1); }
+/* --exp-w is the bar's real open width, measured by lang.js (the language switch is what changes
+   it). Animating to a real number is what makes the open and close smooth: to "none" the browser
+   cannot interpolate at all and the bar jumped open in one frame (the phone), and to a generous
+   560px most of the move was spent on width nobody could see, so it hung and then snapped.
+   Each direction has its own feel: opening glides out and settles, with the contents fading in a
+   beat after the room for them appears; closing fades the contents first and folds a bit quicker. */
+.hdr__expand { display: inline-flex; align-items: center; gap: 40px; --exp-pl: 40px; --exp-pr: 0px;
+  max-width: var(--exp-w, 560px); opacity: 1; overflow: hidden; padding: 5px var(--exp-pr) 5px var(--exp-pl); margin-block: -5px;
+  transition: max-width .5s cubic-bezier(.33,1,.68,1), padding .5s cubic-bezier(.33,1,.68,1), opacity .34s ease .12s; }
 .hdr--float .hdr__nav { display: flex; gap: clamp(1.4rem, 2.2vw, 1.75rem); }
 .hdr--float .hdr__nav a { font-size: 1rem; white-space: nowrap; }
 /* Outline only - no fill. It sits at the far left of the bar, where the avatar used to be, so a
@@ -281,7 +287,8 @@ ul, ol { list-style: none; padding: 0; }
   .hdr__dot { animation: none; }
   .hdr__dot::after { animation: none; opacity: 0; }
 }
-.hdr--float.is-scrolled .hdr__expand { max-width: 0; opacity: 0; padding-inline: 0; }
+.hdr--float.is-scrolled .hdr__expand { max-width: 0; opacity: 0; padding-inline: 0;
+  transition: max-width .42s cubic-bezier(.65,0,.35,1), padding .42s cubic-bezier(.65,0,.35,1), opacity .18s ease; }
 /* The dot's 4px glow ring is drawn OUTSIDE its box, and the dot is the last thing in a box that
    has overflow:hidden (which is what lets the label collapse to width 0). With no right padding
    the ring's outer edge was landing exactly on the clip line and getting shaved flat on one side.
@@ -298,7 +305,7 @@ ul, ol { list-style: none; padding: 0; }
 /* ---- Mobile + tablet: the floating pill expands into ONE connected menu card ---- */
 @media (max-width: 1024px) {
   .hdr--float .hdr__nav, .hdr--float .hdr__cta { display: none; }
-  .hdr--float .hdr__expand { max-width: none; opacity: 1; padding: 5px .3rem 5px .55rem; }
+  .hdr--float .hdr__expand { --exp-pl: .55rem; --exp-pr: .3rem; max-width: var(--exp-w, 140px); opacity: 1; padding: 5px var(--exp-pr) 5px var(--exp-pl); }
   .hdr--float .hdr__status, .hdr--float.is-scrolled .hdr__status { max-width: 0; opacity: 0; padding: 0; margin-right: 0; }
   .hdr--float .hdr__pill { padding: 8px 10px; }
   .hdr--float .hdr__menu { display: flex; width: 40px; height: 40px; }
@@ -311,7 +318,7 @@ ul, ol { list-style: none; padding: 0; }
   .hdr--float.is-scrolled .hdr__expand { max-width: 0; opacity: 0; padding-inline: 0; pointer-events: none; }
   .hdr--float.is-scrolled .hdr__pill { padding: 8px; }
   /* an open menu is never collapsed out from under the reader's finger */
-  .hdr--float.menu-open.is-scrolled .hdr__expand { max-width: none; opacity: 1; padding: 5px .3rem 5px .55rem; pointer-events: auto; }
+  .hdr--float.menu-open.is-scrolled .hdr__expand { max-width: var(--exp-w, 140px); opacity: 1; padding: 5px var(--exp-pr) 5px var(--exp-pl); pointer-events: auto; }
 
   /* when the menu is open, the pill gives way so the card reads as the bar expanded (one unit) */
   .hdr--float.menu-open .hdr__pill { opacity: 0; visibility: hidden; pointer-events: none; }

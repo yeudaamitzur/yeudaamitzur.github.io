@@ -165,8 +165,27 @@
     }
   }
 
+  // The header bar's open width, for its open/close animation (--exp-w in styles.css): the sum of
+  // what is inside it, read in px whatever state it is in, so it is right even mid-animation or
+  // while the bar is folded. Re-read once the fonts land and when the window changes size.
+  function measureBar() {
+    var e = document.querySelector('.hdr--float .hdr__expand'); if (!e) return;
+    var cs = getComputedStyle(e), rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    var px = function (v) { v = String(v).trim(); return /rem$/.test(v) ? parseFloat(v) * rem : parseFloat(v) || 0; };
+    var w = px(cs.getPropertyValue('--exp-pl')) + px(cs.getPropertyValue('--exp-pr')), n = 0;
+    Array.prototype.forEach.call(e.children, function (c) {
+      var k = getComputedStyle(c); if (k.display === 'none' || k.position === 'absolute') return;
+      w += c.getBoundingClientRect().width + (parseFloat(k.marginLeft) || 0) + (parseFloat(k.marginRight) || 0); n++;
+    });
+    if (n > 1) w += (parseFloat(cs.columnGap) || 0) * (n - 1);
+    e.style.setProperty('--exp-w', Math.ceil(w + 1) + 'px');
+  }
+
   function apply() {
     try { addSwitch(); if (lang === 'he') translate(); } finally { release(); }
+    measureBar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBar);
+    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(measureBar, 120); });
   }
 
   window.siteLang = { lang: lang, apply: apply, t: tr, choose: choose };
