@@ -1,0 +1,2591 @@
+{
+ "index": {
+  "title": "Yehuda Amitzur · UX/UI Designer",
+  "units": [
+   {
+    "tag": "a",
+    "cls": "skip-link",
+    "key": "Skip to work",
+    "html": "Skip to work"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Work",
+    "html": "Work"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "About",
+    "html": "About"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__cta",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Projects",
+    "html": "Projects"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "About",
+    "html": "About"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__drawer-contact",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "span",
+    "cls": "hero__rev",
+    "key": "Hey! I'm Yehuda",
+    "html": "Hey! I'm Yehuda"
+   },
+   {
+    "tag": "span",
+    "cls": "hero__rev",
+    "key": "Specializing in breaking down complex problems into organized and clear information.",
+    "html": "Specializing in breaking down complex problems into organized and clear information."
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__chip",
+    "key": "Project",
+    "html": "Project"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__name",
+    "key": "Mor Edri",
+    "html": "Mor Edri"
+   },
+   {
+    "tag": "h3",
+    "cls": "pcard__value",
+    "key": "Increased an online beauty store's conversion by 18%",
+    "html": "Increased an online beauty store's conversion by 18%"
+   },
+   {
+    "tag": "p",
+    "cls": "pcard__kind",
+    "key": "Lash-extension e-commerce brand",
+    "html": "Lash-extension e-commerce brand"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__view",
+    "key": "View",
+    "html": "View"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__chip",
+    "key": "Project",
+    "html": "Project"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__name",
+    "key": "Talmind",
+    "html": "Talmind"
+   },
+   {
+    "tag": "h3",
+    "cls": "pcard__value",
+    "key": "Built a pilot that answers a huge need in Korean classrooms",
+    "html": "Built a pilot that answers a huge need in Korean classrooms"
+   },
+   {
+    "tag": "p",
+    "cls": "pcard__kind",
+    "key": "Learning app",
+    "html": "Learning app"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__view",
+    "key": "View",
+    "html": "View"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__chip",
+    "key": "Case study",
+    "html": "Case study"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__name",
+    "key": "Bianca",
+    "html": "Bianca"
+   },
+   {
+    "tag": "h3",
+    "cls": "pcard__value",
+    "key": "Saved restaurant managers hours of work and frustration every week",
+    "html": "Saved restaurant managers hours of work and frustration every week"
+   },
+   {
+    "tag": "p",
+    "cls": "pcard__kind",
+    "key": "Management dashboard",
+    "html": "Management dashboard"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__view",
+    "key": "View",
+    "html": "View"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__chip",
+    "key": "Case study",
+    "html": "Case study"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__name",
+    "key": "TrailDesk",
+    "html": "TrailDesk"
+   },
+   {
+    "tag": "h3",
+    "cls": "pcard__value",
+    "key": "Helps hybrid employees get out of the house and improve productivity",
+    "html": "Helps hybrid employees get out of the house and improve productivity"
+   },
+   {
+    "tag": "p",
+    "cls": "pcard__kind",
+    "key": "Workspace discovery app",
+    "html": "Workspace discovery app"
+   },
+   {
+    "tag": "span",
+    "cls": "pcard__view",
+    "key": "View",
+    "html": "View"
+   },
+   {
+    "tag": "h2",
+    "cls": "glimpse__title",
+    "key": "A glimpse of me and my world",
+    "html": "A glimpse of me and my world"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "When I'm not designing, I'm usually at a piano somewhere, chasing a melody until it finally settles down just right. The rest of the time I'm buried in a new instrument or idea, taking things apart to see how they work.",
+    "html": "When I'm not designing, I'm usually at a piano somewhere, chasing a melody until it finally settles down just right. The rest of the time I'm buried in a new instrument or idea, taking things apart to see how they work."
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Music keeps me patient and curiosity keeps me moving forward.",
+    "html": "Music keeps me patient and curiosity keeps me moving forward."
+   },
+   {
+    "tag": "a",
+    "cls": "contact__headline",
+    "key": "Let's work together",
+    "html": "<span>Let's work</span> <span class=\"contact__accent\">together</span>"
+   },
+   {
+    "tag": "li",
+    "cls": "",
+    "key": "WhatsApp ↗",
+    "html": "<a href=\"https://wa.me/972533867295\" target=\"_blank\" rel=\"noopener\">WhatsApp <span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "li",
+    "cls": "",
+    "key": "Phone ↗",
+    "html": "<a href=\"tel:+972533867295\">Phone <span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "li",
+    "cls": "",
+    "key": "Email ↗",
+    "html": "<a href=\"mailto:yeudaamizur@gmail.com\">Email <span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "li",
+    "cls": "",
+    "key": "LinkedIn ↗",
+    "html": "<a href=\"https://www.linkedin.com/in/yehuda-amizur/\">LinkedIn <span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "© 2026 Yehuda Amitzur",
+    "html": "© 2026 Yehuda Amitzur"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Back to top ↑",
+    "html": "Back to top ↑"
+   }
+  ],
+  "attrs": [
+   {
+    "a": "aria-label",
+    "v": "Yehuda Amitzur, home"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda Amitzur"
+   },
+   {
+    "a": "aria-label",
+    "v": "Primary"
+   },
+   {
+    "a": "aria-label",
+    "v": "Open menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Close menu"
+   },
+   {
+    "a": "data-dots",
+    "v": "UX/UI & Product Designer"
+   },
+   {
+    "a": "aria-label",
+    "v": "UX/UI & Product Designer"
+   },
+   {
+    "a": "data-type",
+    "v": "This may have to do with the fact that until a few years ago I was an ultra-Orthodox yeshiva student, analyzing complicated texts."
+   },
+   {
+    "a": "aria-label",
+    "v": "Selected work"
+   },
+   {
+    "a": "aria-label",
+    "v": "Mor Edri - open the project"
+   },
+   {
+    "a": "aria-label",
+    "v": "Talmind - open the project"
+   },
+   {
+    "a": "aria-label",
+    "v": "Bianca - open the case study"
+   },
+   {
+    "a": "aria-label",
+    "v": "TrailDesk - open the case study"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda working on a laptop"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda playing a street piano at night"
+   }
+  ],
+  "meta": [
+   {
+    "a": "meta",
+    "v": "Yehuda Amitzur is a UX/UI designer specializing in B2B systems, complex workflows, and conversion-driven experiences."
+   },
+   {
+    "a": "meta",
+    "v": "Yehuda Amitzur · UX/UI Designer"
+   },
+   {
+    "a": "meta",
+    "v": "A UX/UI designer specializing in B2B systems, complex workflows, and conversion-driven experiences."
+   },
+   {
+    "a": "meta",
+    "v": "Yehuda Amitzur · UX/UI Designer"
+   },
+   {
+    "a": "meta",
+    "v": "A UX/UI designer specializing in B2B systems, complex workflows, and conversion-driven experiences."
+   }
+  ]
+ },
+ "moredri": {
+  "title": "Mor Edri case study · Yehuda Amitzur",
+  "units": [
+   {
+    "tag": "a",
+    "cls": "skip-link",
+    "key": "Skip to content",
+    "html": "Skip to content"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Work",
+    "html": "Work"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__cta",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Projects",
+    "html": "Projects"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__drawer-contact",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "span",
+    "cls": "me-rail__chip",
+    "key": "Measurement",
+    "html": "Measurement"
+   },
+   {
+    "tag": "span",
+    "cls": "me-rail__chip",
+    "key": "Insights",
+    "html": "Insights"
+   },
+   {
+    "tag": "span",
+    "cls": "me-rail__chip",
+    "key": "Checkout",
+    "html": "Checkout"
+   },
+   {
+    "tag": "span",
+    "cls": "me-rail__chip",
+    "key": "Communication",
+    "html": "Communication"
+   },
+   {
+    "tag": "span",
+    "cls": "me-rail__chip",
+    "key": "Visuals",
+    "html": "Visuals"
+   },
+   {
+    "tag": "span",
+    "cls": "me-rail__chip",
+    "key": "Performance",
+    "html": "Performance"
+   },
+   {
+    "tag": "h1",
+    "cls": "sr-only",
+    "key": "Mor Edri: redesigning an online store for professional lash products",
+    "html": "Mor Edri: redesigning an online store for professional lash products"
+   },
+   {
+    "tag": "span",
+    "cls": "me-hero__claim",
+    "key": "Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and overall conversion rose by 18%.",
+    "html": "Customers were dropping off on the homepage and at checkout. I found out why at each step, fixed it, and <strong>overall conversion rose by 18%</strong>."
+   },
+   {
+    "tag": "p",
+    "cls": "me-wordmark",
+    "key": "Mor Edri",
+    "html": "Mor Edri"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Platform",
+    "html": "Platform"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Online store (WooCommerce)",
+    "html": "Online store (WooCommerce)"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Role",
+    "html": "Role"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "UX/UI Designer",
+    "html": "UX/UI Designer"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Timeline",
+    "html": "Timeline"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "6 weeks",
+    "html": "6 weeks"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Tools",
+    "html": "Tools"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Figma · Clarity · GA4 · Elementor · Claude Code",
+    "html": "Figma · Clarity · GA4 · Elementor · Claude Code"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "Mor Edri is an Israeli lash-extension brand. It sells professional supplies, including a glue it developed itself, and runs an academy that trains lash artists. Mor's husband asked me for “a new website that looks great” so the brand could expand into selling abroad as well. But customers kept phoning Mor instead of ordering online, so before touching the design, I set out to find out why.",
+    "html": "Mor Edri is an Israeli lash-extension brand. It sells professional supplies, including a glue it developed itself, and runs an academy that trains lash artists. Mor's husband asked me for “a new website that looks great” so the brand could expand into selling abroad as well. But customers kept phoning Mor instead of ordering online, so before touching the design, I set out to find out why."
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "The site had no measurement, so first of all I set up a measurement system",
+    "html": "The site had no measurement, so first of all I set up a measurement system"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Microsoft Clarity",
+    "html": "Microsoft Clarity"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Recordings, heatmaps and scroll depth. Where they click, where they give up and where they leave.",
+    "html": "Recordings, heatmaps and scroll depth. Where they click, where they give up and where they leave."
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Google Analytics 4",
+    "html": "Google Analytics 4"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Add to cart and purchase, to see the funnel from end to end.",
+    "html": "Add to cart and purchase, to see the funnel from end to end."
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "The clearest signal: customers dropped off between the cart and the checkout",
+    "html": "The clearest signal: customers dropped off between the cart and the checkout"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "me-cap",
+    "key": "Before: the old side cart",
+    "html": "Before: the old side cart"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "me-cap",
+    "key": "After: the new cart drawer",
+    "html": "After: the new cart drawer"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "Quantity on every item, so there's no detour to a separate cart page",
+    "html": "Quantity on every item, so there's no detour to a separate cart page"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "Shipping and the full total up front, so nothing surprises her at checkout",
+    "html": "Shipping and the full total up front, so nothing surprises her at checkout"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "How much is left for free shipping: a nudge to add one more product",
+    "html": "How much is left for free shipping: a nudge to add one more product"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "One clear next step instead of two competing buttons",
+    "html": "One clear next step instead of two competing buttons"
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "Even those who reached the checkout got stuck in it",
+    "html": "Even those who reached the checkout got stuck in it"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "It was one long, crowded page, with lots of small details and no clear hierarchy. I split it into 4 steps, because my research showed that's common among beauty stores.",
+    "html": "It was one long, crowded page, with lots of small details and no clear hierarchy. I split it into 4 steps, because my research showed that's common among beauty stores."
+   },
+   {
+    "tag": "p",
+    "cls": "me-label",
+    "key": "Before",
+    "html": "Before"
+   },
+   {
+    "tag": "p",
+    "cls": "me-label",
+    "key": "After",
+    "html": "After"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "me-vh",
+    "key": "Step 1: Shipping method",
+    "html": "Step 1: Shipping method"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "me-vh",
+    "key": "Step 2: Details & address",
+    "html": "Step 2: Details &amp; address"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "me-vh",
+    "key": "Step 3: Order summary",
+    "html": "Step 3: Order summary"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "me-vh",
+    "key": "Step 4: Payment",
+    "html": "Step 4: Payment"
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "The written communication was outdated and confusing",
+    "html": "The written communication was outdated and confusing"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "Every order set off several systems, and each system sent a message of its own: from a different address, in a different design and sometimes in a different language.",
+    "html": "Every order set off several systems, and each system sent a message of its own: from a different address, in a different design and sometimes in a different language."
+   },
+   {
+    "tag": "p",
+    "cls": "me-lead2",
+    "key": "A typical scenario: a customer orders lashes, pays by credit card and chooses delivery to a pickup point. This is what she received:",
+    "html": "A typical scenario: a customer orders lashes, pays by credit card and chooses delivery to a pickup point. This is what she received:"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__ch",
+    "key": "SMS",
+    "html": "SMS"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__from",
+    "key": "Grow (the payment processor)",
+    "html": "Grow (the payment processor)"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__subj",
+    "key": "“Payment made…”",
+    "html": "“Payment made…”"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__when",
+    "key": "Within a minute",
+    "html": "Within a minute"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__ch",
+    "key": "Email",
+    "html": "Email"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__from",
+    "key": "Grow · support@grow.security",
+    "html": "Grow · support@grow.security"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__subj",
+    "key": "“Payment confirmation from Mor Edri”",
+    "html": "“Payment confirmation from Mor Edri”"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__when",
+    "key": "Within a minute",
+    "html": "Within a minute"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__ch",
+    "key": "Email",
+    "html": "Email"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__from",
+    "key": "The website (WooCommerce)",
+    "html": "The website (WooCommerce)"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__subj",
+    "key": "“Your order has been received!”",
+    "html": "“Your order has been received!”"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__note",
+    "key": "A default design and 4 attached PDF files, with the Hebrew in them shown as squares",
+    "html": "A default design and 4 attached PDF files, with the Hebrew in them shown as squares"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__when",
+    "key": "Within a minute",
+    "html": "Within a minute"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__ch",
+    "key": "Email",
+    "html": "Email"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__from",
+    "key": "Yesh Invoice",
+    "html": "Yesh Invoice"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__subj",
+    "key": "“Tax invoice/receipt”",
+    "html": "“Tax invoice/receipt”"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__note",
+    "key": "The invoicing system's branding",
+    "html": "The invoicing system's branding"
+   },
+   {
+    "tag": "span",
+    "cls": "me-msg__when",
+    "key": "Within a minute",
+    "html": "Within a minute"
+   },
+   {
+    "tag": "p",
+    "cls": "me-scen__sum",
+    "key": "4 messages · 3 senders · 2 channels",
+    "html": "4 messages · 3 senders · 2 channels"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "So I redesigned all of the written communication: one language, one design and Mor's tone. I built an AI copywriting tool that learned her voice from her Instagram, split the emails into 4 clear categories, and built automations for support emails and WhatsApp messages.",
+    "html": "So I redesigned all of the written communication: one language, one design and Mor's tone. I built an AI copywriting tool that learned her voice from her Instagram, split the emails into 4 clear categories, and built automations for support emails and WhatsApp messages."
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Before the purchase",
+    "html": "Before the purchase"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Welcome, abandoned cart, back in stock",
+    "html": "Welcome, abandoned cart, back in stock"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Order & payment",
+    "html": "Order &amp; payment"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Order confirmation, awaiting payment",
+    "html": "Order confirmation, awaiting payment"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Shipping & pickup",
+    "html": "Shipping &amp; pickup"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "On the way to the point, ready for pickup",
+    "html": "On the way to the point, ready for pickup"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "After the purchase",
+    "html": "After the purchase"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Tips, points, we've missed you",
+    "html": "Tips, points, we've missed you"
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "Customers left the homepage almost without scrolling",
+    "html": "Customers left the homepage almost without scrolling"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "26% left before scrolling through 15% of the page, and only 6.5% reached the end. I realised the page was too long and visually overloaded, so I cleared it and made it a third shorter. I started with mobile, because almost 92% of customers come from there, and almost half of them straight from Mor's Instagram:",
+    "html": "26% left before scrolling through 15% of the page, and only 6.5% reached the end. I realised the page was too long and visually overloaded, so I cleared it and made it a third shorter. I started with mobile, because almost 92% of customers come from there, and almost half of them straight from Mor's Instagram:"
+   },
+   {
+    "tag": "p",
+    "cls": "me-label",
+    "key": "Before",
+    "html": "Before"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "26% had already left here",
+    "html": "26% had already left here"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "Only 6.5% got this far",
+    "html": "Only 6.5% got this far"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "The header's menu icon opens the same categories as the one in the bottom bar",
+    "html": "The header's menu icon opens the same categories as the one in the bottom bar"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "A 22.7MB video shown as a blurry strip",
+    "html": "A 22.7MB video shown as a blurry strip"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "The cookie banner: the most common click on the page",
+    "html": "The cookie banner: the most common click on the page"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "A bottom bar that repeats the header: double the clutter",
+    "html": "A bottom bar that repeats the header: double the clutter"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "A loud button on every card, all competing with each other",
+    "html": "A loud button on every card, all competing with each other"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "“Choose options” next to “Add to cart”, and it sends her off to the product page",
+    "html": "“Choose options” next to “Add to cart”, and it sends her off to the product page"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "No way to tell from the products what's already in the cart, or how many",
+    "html": "No way to tell from the products what's already in the cart, or how many"
+   },
+   {
+    "tag": "p",
+    "cls": "me-label",
+    "key": "After",
+    "html": "After"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "Every category one tap away, with no menu to open",
+    "html": "Every category one tap away, with no menu to open"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "One light banner instead of a 22.7MB video strip",
+    "html": "One light banner instead of a 22.7MB video strip"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "One small + on every card. If the product has options, they open in a popup right here instead of on the product page",
+    "html": "One small + on every card. If the product has options, they open in a popup right here instead of on the product page"
+   },
+   {
+    "tag": "li",
+    "cls": "me-note",
+    "key": "Each product shows right away if it's in the cart, and how many",
+    "html": "Each product shows right away if it's in the cart, and how many"
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "How did I choose the colours?",
+    "html": "How did I choose the colours?"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Wine · #713131",
+    "html": "Wine · #713131"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Seriousness, maturity and strength",
+    "html": "Seriousness, maturity and strength"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Signature · #FEAC97",
+    "html": "Signature · #FEAC97"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "The brand's own colour",
+    "html": "The brand's own colour"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "Butter · #FFE49A",
+    "html": "Butter · #FFE49A"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "A nod to the flagship glue's resistance to oil",
+    "html": "A nod to the flagship glue's resistance to oil"
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "key": "White · #FFFFFF",
+    "html": "White · #FFFFFF"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Cleanliness and elegance",
+    "html": "Cleanliness and elegance"
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "Improving performance",
+    "html": "Improving performance"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "Alongside the design, I dealt with speed and bugs. On mobile, the homepage loaded an entire 22.7MB video just to show a narrow strip of it, the server ran without a cache, and buttons didn't respond because of a code error. After the fixes:",
+    "html": "Alongside the design, I dealt with speed and bugs. On mobile, the homepage loaded an entire 22.7MB video just to show a narrow strip of it, the server ran without a cache, and buttons didn't respond because of a code error. After the fixes:"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Overall conversion, after fixing the drop-offs on the homepage and at checkout",
+    "html": "Overall conversion, after fixing the drop-offs on the homepage and at checkout"
+   },
+   {
+    "tag": "span",
+    "cls": "me-stat__was",
+    "key": "23.5MB",
+    "html": "23.5MB"
+   },
+   {
+    "tag": "b",
+    "cls": "me-stat__now",
+    "key": "2.1MB",
+    "html": "2.1MB"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Mobile homepage weight",
+    "html": "Mobile homepage weight"
+   },
+   {
+    "tag": "span",
+    "cls": "me-stat__was",
+    "key": "1.7 seconds",
+    "html": "1.7 seconds"
+   },
+   {
+    "tag": "b",
+    "cls": "me-stat__now",
+    "key": "0.07 seconds",
+    "html": "0.07 seconds"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Server response time",
+    "html": "Server response time"
+   },
+   {
+    "tag": "span",
+    "cls": "me-stat__was",
+    "key": "2.6 seconds",
+    "html": "2.6 seconds"
+   },
+   {
+    "tag": "b",
+    "cls": "me-stat__now",
+    "key": "0.15 seconds",
+    "html": "0.15 seconds"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Opening the product-selection window",
+    "html": "Opening the product-selection window"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Recordings with a code error",
+    "html": "Recordings with a code error"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Clicks on buttons that don't respond",
+    "html": "Clicks on buttons that don't respond"
+   },
+   {
+    "tag": "span",
+    "cls": "me-stat__was",
+    "key": "Sold out",
+    "html": "Sold out"
+   },
+   {
+    "tag": "b",
+    "cls": "me-stat__now",
+    "key": "In stock",
+    "html": "In stock"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "A bug showed the 5D lashes, the line that brings in the most, as sold out",
+    "html": "A bug showed the 5D lashes, the line that brings in the most, as sold out"
+   },
+   {
+    "tag": "h2",
+    "cls": "me-h2",
+    "key": "Try the live store",
+    "html": "Try the live store"
+   },
+   {
+    "tag": "p",
+    "cls": "me-body",
+    "key": "This is moredri.com as it runs today. Scroll it, open products and move between pages.",
+    "html": "This is moredri.com as it runs today. Scroll it, open products and move between pages."
+   },
+   {
+    "tag": "span",
+    "cls": "me-live__wait",
+    "key": "Loading the live store…",
+    "html": "Loading the live store…"
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__name",
+    "key": "Next project→",
+    "html": "Next project<i class=\"nxt__arrow\" aria-hidden=\"true\">→</i>"
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__desc",
+    "key": "TALMIND a tablet learning app for Korean classrooms",
+    "html": "<b>TALMIND</b> a tablet learning app for Korean classrooms"
+   },
+   {
+    "tag": "h2",
+    "cls": "reveal",
+    "key": "Liked this project?Let's talk.",
+    "html": "Liked this project?<br>Let's talk."
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "Let's work together",
+    "html": "Let's work together"
+   },
+   {
+    "tag": "a",
+    "cls": "me-backall",
+    "key": "← Back to all work",
+    "html": "<span aria-hidden=\"true\">←</span> Back to all work"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "© 2026 Yehuda Amitzur",
+    "html": "© 2026 Yehuda Amitzur"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Back to top ↑",
+    "html": "Back to top ↑"
+   }
+  ],
+  "attrs": [
+   {
+    "a": "aria-label",
+    "v": "Yehuda Amitzur, home"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda Amitzur"
+   },
+   {
+    "a": "aria-label",
+    "v": "Primary"
+   },
+   {
+    "a": "aria-label",
+    "v": "Open menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Close menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Section progress"
+   },
+   {
+    "a": "aria-label",
+    "v": "A scroll through the new moredri.com homepage on a phone, recorded 14.12.2026"
+   },
+   {
+    "a": "alt",
+    "v": "The old side cart with two products: no quantity controls, a subtotal without shipping, a go-to-cart button and a payment button"
+   },
+   {
+    "a": "alt",
+    "v": "The new cart drawer on moredri.com: two products, quantity controls, the order total and one checkout button"
+   },
+   {
+    "a": "alt",
+    "v": "The old checkout: a single long page with login and coupon links, billing fields, order details and payment, one under the other"
+   },
+   {
+    "a": "alt",
+    "v": "Step one: how would you like to receive the order - pickup point near me, another pickup point, or self-pickup"
+   },
+   {
+    "a": "alt",
+    "v": "Step two: contact details"
+   },
+   {
+    "a": "alt",
+    "v": "Step three: order summary with the products, the pickup point and the total"
+   },
+   {
+    "a": "alt",
+    "v": "Step four: payment by card, Bit, Apple Pay or bank transfer"
+   },
+   {
+    "a": "alt",
+    "v": "Welcome email: a points card and an offer to match the right curl and length on WhatsApp"
+   },
+   {
+    "a": "alt",
+    "v": "Order email: paid, being packed in Tiberias, a timeline to pickup and what is in the parcel"
+   },
+   {
+    "a": "alt",
+    "v": "Shipping email: the parcel has left Tiberias, with the pickup point and the timeline"
+   },
+   {
+    "a": "alt",
+    "v": "After-purchase email: one tip from Mor for the new glue"
+   },
+   {
+    "a": "alt",
+    "v": "The old mobile homepage: a blurry video strip, a cookie banner and a bottom bar over the products, product cards with a button each, category tiles and three academy blocks"
+   },
+   {
+    "a": "alt",
+    "v": "The new mobile homepage: one hero banner, best sellers, the glue, ME Academy, graduates and the footer, with the Bonder glue dryer already in the cart"
+   },
+   {
+    "a": "aria-label",
+    "v": "Next project"
+   }
+  ],
+  "meta": [
+   {
+    "a": "meta",
+    "v": "Mor Edri is an online store for professional lash products. A UX/UI case study by Yehuda Amitzur: measurement, cart and checkout, written communication, visuals and performance."
+   },
+   {
+    "a": "meta",
+    "v": "Mor Edri case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "Mor Edri is an online store for professional lash products. A UX/UI case study by Yehuda Amitzur: measurement, cart and checkout, written communication, visuals and performance."
+   },
+   {
+    "a": "meta",
+    "v": "Mor Edri case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "Mor Edri is an online store for professional lash products. A UX/UI case study by Yehuda Amitzur."
+   }
+  ]
+ },
+ "talmind": {
+  "title": "Talmind case study · Yehuda Amitzur",
+  "units": [
+   {
+    "tag": "a",
+    "cls": "skip-link",
+    "key": "Skip to content",
+    "html": "Skip to content"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Work",
+    "html": "Work"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__cta",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Projects",
+    "html": "Projects"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__drawer-contact",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "h1",
+    "cls": "sr-only",
+    "key": "Talmind: bringing authentic Talmud study to Korean classrooms",
+    "html": "Talmind: bringing authentic Talmud study to Korean classrooms"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-hero__lead",
+    "key": "The Koreans believe that studying the Talmud is the main reason for the success and wisdom of the Jews, pointing to the fact that they account for 25% of Nobel Prize winners, despite making up only 0.2% of the world's population.",
+    "html": "<strong>The Koreans believe that studying the Talmud is the main reason for the success and wisdom of the Jews</strong>, pointing to the fact that they account for <span class=\"hl\">25% of Nobel Prize winners,</span> despite making up only <span class=\"hl\">0.2% of the world's population.</span>"
+   },
+   {
+    "tag": "a",
+    "cls": "tl-hero__src",
+    "key": "Source: The Times of Israel ↗",
+    "html": "Source: The Times of Israel <span aria-hidden=\"true\">↗</span>"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-wordmark",
+    "key": "Talmind",
+    "html": "Talmind"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Platform",
+    "html": "Platform"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Classroom tablet app",
+    "html": "Classroom tablet app"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Role",
+    "html": "Role"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "UX/UI · Branding",
+    "html": "UX/UI · Branding"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Timeline",
+    "html": "Timeline"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Three months, end to end",
+    "html": "Three months, end to end"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Tools",
+    "html": "Tools"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Figma",
+    "html": "Figma"
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Overview",
+    "html": "Overview"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-about__p",
+    "key": "Talmind is a tablet app designed to bring authentic Talmud study to elementary, middle, and high school classrooms in Korea to help them acquire and adopt a Jewish mindset.",
+    "html": "Talmind is a tablet app designed to bring <b>authentic Talmud study</b> to elementary, middle, and high&nbsp;school classrooms in Korea to help them acquire and adopt a Jewish mindset."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "This is what I discovered after a friend sparked my curiosity",
+    "html": "This is what I discovered after a friend sparked my curiosity"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "In Korea, a country of about 50 million people, almost every household owns a \"book called the Talmud.\" The Ministry of Education has even recommended including Talmudic stories in children's studies to develop thinking and intellectual skills.Source↗",
+    "html": "In Korea, a country of about 50 million people, almost every household owns a \"book called the Talmud.\" The Ministry of Education has even recommended including Talmudic stories in children's studies to develop thinking and intellectual skills.<a class=\"tl-factrow__src\" href=\"https://aish.com/south_koreans_learning_talmud/\">Source<span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "In most families, the book called the \"Korean Gemara\" is a 40-page collection of Talmudic stories, based on the work of Rabbi Marvin Tokayer from the 1970s, similar to moral tales of the sages or Stories of the Sages.Source↗",
+    "html": "In most families, the book called the \"Korean Gemara\" is a 40-page collection of Talmudic stories, based on the work of Rabbi Marvin Tokayer from the 1970s, similar to moral tales of the sages or Stories of the Sages.<a class=\"tl-factrow__src\" href=\"https://aish.com/south_koreans_learning_talmud/\">Source<span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "The paired-study method called \"Havruta\" is very common among them! There are private educational institutions known as \"Chavruta Academies.\" The academies were founded by Dr. Park Ki-Ryong from KHU University, in collaboration with associations for Jewish leadership and innovative education.Source↗",
+    "html": "<strong>The paired-study method called \"Havruta\" is very common among them!</strong> There are private educational institutions known as \"Chavruta Academies.\" The academies were founded by Dr. Park Ki-Ryong from KHU University, in collaboration with associations for Jewish leadership and innovative education.<a class=\"tl-factrow__src\" href=\"https://www.jpost.com/diaspora/talmud-inspired-learning-craze-sweeps-south-korea-577402\">Source<span aria-hidden=\"true\">↗</span></a>"
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Problem",
+    "html": "Problem"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-col__text",
+    "key": "Today, because of a cultural limitation, they mostly study the stories and legends of the Sages in pairs - so how do I make the authentic material accessible to them and make sure they learn it the right way? Gaps in knowledge and a limited cultural context lead to an approach that ignores core principles, making it hard to learn the material effectively. Additionally, social norms make students hesitant to ask questions in front of their peers, so they miss out on deeper learning.",
+    "html": "Today, because of a cultural limitation, they mostly study the stories and legends of the Sages in pairs - so how do I make the authentic material accessible to them and make sure they learn it the right way? Gaps in knowledge and a limited cultural context lead to an approach that ignores core principles, making it hard to learn the material effectively. Additionally, social norms make students hesitant to ask questions in front of their peers, so they miss out on deeper learning."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Solution",
+    "html": "Solution"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-col__text",
+    "key": "I mapped the learning process and the achievements the South Korean audience would want to acquire, and designed an experience that connects to authentic Talmudic topics using a simple three-step learning path: first, getting a clear grip on the dry facts through a video, then learning in pairs, and then learning with an interactive AI havruta partner. I defined three core skills associated with the Talmud that I want them to acquire: the ability to ask questions, finding answers, and creativity.",
+    "html": "I mapped the learning process and the achievements the South Korean audience would want to acquire, and designed an experience that connects to authentic Talmudic topics using a simple three-step learning path: first, getting a clear grip on the dry facts through a video, then learning in pairs, and then learning with an interactive AI havruta partner. I defined three core skills associated with the Talmud that I want them to acquire: the ability to ask questions, finding answers, and creativity."
+   },
+   {
+    "tag": "p",
+    "cls": "tl-statement",
+    "key": "To ensure fit and profitability, I have currently focused the product on the student side and it will serve as a classroom pilot allowing teachers to track real-world progress and validate the value of the product before scaling up.",
+    "html": "To ensure fit and profitability, I have currently focused the product on the student side and it will serve as a classroom pilot allowing teachers to track real-world progress and validate the value of the product before scaling up."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Age:",
+    "html": "Age:"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-about__p",
+    "key": "Middle school.",
+    "html": "Middle school."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "I defined the required equipment",
+    "html": "I defined the required equipment"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-about__p",
+    "key": "Every student has a tablet and headphones with a microphone",
+    "html": "Every student has a tablet and headphones with a microphone"
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "The structure of the curriculum - includes 3 stages:",
+    "html": "The structure of the curriculum - includes 3 stages:"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Introductory video (2 - 5 minutes).",
+    "html": "Introductory video (2&nbsp;-&nbsp;5 minutes)."
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Havruta study in pairs, each student reads a sentence and explains it to their havruta (10 - 20 minutes).",
+    "html": "Havruta study in pairs, each student reads a sentence and explains it to their havruta (10&nbsp;-&nbsp;20 minutes)."
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Personal havruta study with an AI assistant + headphones with a microphone for every student (10 - 15 minutes).",
+    "html": "Personal havruta study with an AI assistant + headphones with a microphone for every student (10&nbsp;-&nbsp;15 minutes)."
+   },
+   {
+    "tag": "p",
+    "cls": "tl-statement",
+    "key": "About 30 - 45 minutes in total.",
+    "html": "About 30&nbsp;-&nbsp;45 minutes in total."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Adapting the learning materials",
+    "html": "Adapting the learning materials"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "After a pure translation of the Talmudic text, I mapped and characterized the structure of a Talmudic sugya and defined it by dividing it into clear cases, with each part getting its own characteristic colour that stays the same in every sugya. In addition, I trained an AI model that knows how to replicate this work process on any future sugya we want to add to the system.",
+    "html": "After a pure translation of the Talmudic text, I mapped and characterized the structure of a Talmudic sugya and defined it by dividing it into clear cases, with each part getting its own characteristic colour that stays the same in every sugya. In addition, I trained an AI model that knows how to replicate this work process on any future sugya we want to add to the system."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "The Koreans believe in results - how does the system measure skill development?",
+    "html": "The Koreans believe in results - how does the system measure skill development?"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "In the AI havruta stage, the artificial intelligence assistant will serve as an almost-human havruta (similar to a voice conversation format with ChatGPT), which is trained very, very well on the sugya, while behind the scenes it gathers data such as how many good questions the student asked, how many good answers they gave, how much creativity they showed. The artificial intelligence assistant will also be trained to encourage the student to ask questions and to develop the rest of the skills.",
+    "html": "In the AI havruta stage, the artificial intelligence assistant will serve as an almost-human havruta (similar to a voice conversation format with ChatGPT), which is trained very, very well on the sugya, while behind the scenes it gathers data such as how many good questions the student asked, how many good answers they gave, how much creativity they showed. The artificial intelligence assistant will also be trained to encourage the student to ask questions and to develop the rest of the skills."
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "These data are reflected immediately on the student's board at this stage, and at the same time are also passed on to the teacher's screen, which receives an accurate picture of a student and the pace of their progress in developing these skills.",
+    "html": "These data are reflected immediately on the student's board at this stage, and at the same time are also passed on to the teacher's screen, which receives an accurate picture of a student and the pace of their progress in developing these skills."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "How the system looks:",
+    "html": "How the system looks:"
+   },
+   {
+    "tag": "span",
+    "cls": "tl-proto__cta",
+    "key": "Click to try",
+    "html": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11.5V5.75a1.75 1.75 0 0 1 3.5 0V11\"></path><path d=\"M12.5 10.25a1.75 1.75 0 0 1 3.5 0V11.5\"></path><path d=\"M16 11a1.75 1.75 0 0 1 3.5 0v3.5A6.5 6.5 0 0 1 13 21h-1.2a6 6 0 0 1-4.6-2.15L4.4 15.5a1.7 1.7 0 0 1 2.55-2.25L9 15\"></path></svg> Click to try"
+   },
+   {
+    "tag": "button",
+    "cls": "tl-proto__full",
+    "key": "Full screen",
+    "html": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M9 21H3v-6\"></path><path d=\"M21 3l-7 7\"></path><path d=\"M3 21l7-7\"></path></svg> Full screen"
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Impact",
+    "html": "Impact"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "I am excited to share that thanks to hard fieldwork and efforts to reach the relevant people, I succeeded, and the product reached influential figures in South Korea, sparking enormous curiosity among leading educators.The product will soon launch as an official pilot for middle school.This initial phase will feature the student interface alongside a data collection and analytics dashboard for teachers.",
+    "html": "I am excited to share that thanks to hard fieldwork and efforts to reach the relevant people, I succeeded, and the product reached influential figures in South Korea, sparking enormous curiosity among leading educators.<br>The product will soon launch as an official pilot for middle school.<br>This initial phase will feature the student interface alongside a data collection and analytics dashboard for teachers."
+   },
+   {
+    "tag": "p",
+    "cls": "tl-note",
+    "key": "Success means 80%+ of the class achieves the engagement metrics set in one lesson: 7 good questions, 3 accurate answers, and 1 creative solution.",
+    "html": "Success means 80%+ of the class achieves the engagement metrics set in one lesson: 7 good questions, 3 accurate answers, and 1 creative solution."
+   },
+   {
+    "tag": "p",
+    "cls": "tl-note",
+    "key": "To ensure this, Talmind's AI agent, trained in Talmudic subjects, handles rapid assessment behind the scenes, instantly determining which ones meet standards of quality, accuracy, and creativity.",
+    "html": "To ensure this, Talmind's AI agent, trained in Talmudic subjects, handles rapid assessment behind the scenes, instantly determining which ones meet standards of quality, accuracy, and creativity."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "The next challenge - how I adapt everything for elementary school as well",
+    "html": "The next challenge - how I adapt everything for elementary school as well"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-challenge__sub",
+    "key": "The proposed solution:",
+    "html": "The proposed solution:"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-challenge__body",
+    "key": "I decided to split it up and implement two different stages that include a level-adapted game and a fun quiz, and to postpone the havruta stages, in pairs / with an AI assistant, to the next lesson, after the three stages are completed.",
+    "html": "I decided to split it up and implement two different stages that include a level-adapted game and a fun quiz, and to postpone the havruta stages, in pairs / with an AI assistant, to the next lesson, after the three stages are completed."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Sketch",
+    "html": "Sketch"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "Before a single pixel: The flow of the three steps of lesson preparation, the daily quiz, and the drag-and-match game, which were initially developed manually.",
+    "html": "Before a single pixel: The flow of the three steps of lesson preparation, the daily quiz, and the drag-and-match game, which were initially developed manually."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Home screen",
+    "html": "Home screen"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "I used status icons to help students quickly understand which steps are completed and which step they're currently on.I also added a progress bar within each step and locked the next one to keep students focused and create motivation and curiosity.",
+    "html": "I used status icons to help students quickly understand which steps are completed and which step they're currently on.<br>I also added a progress bar within each step and locked the next one to keep students focused and create motivation and curiosity."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Quiz",
+    "html": "Quiz"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "Includes 8 questions about the material taught in the video.To increase engagement, I added a points system and immersive character animation to create a more rewarding and enjoyable experience.",
+    "html": "Includes 8 questions about the material taught in the video.<br>To increase engagement, I added a points system and immersive character animation to create a more rewarding and enjoyable experience."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Game",
+    "html": "Game"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "To reduce development costs for a game targeting elementary school students, as a first step I chose a simple drag-and-drop mechanic. This allowed me to easily scale the difficulty based on the complexity of the concepts.And to be honest, I was also inspired by the Duolingo app on how to teach in a fun way.",
+    "html": "To reduce development costs for a game targeting elementary school students, as a first step I chose a simple drag-and-drop mechanic. This allowed me to easily scale the difficulty based on the complexity of the concepts.<br>And to be honest, I was also inspired by the Duolingo app on how to teach in a fun way."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Lessons",
+    "html": "Lessons"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "The lessons are organized by topic, while an artificial intelligence assistant clearly highlights what remains to be completed, so the student can stay focused.",
+    "html": "The lessons are organized by topic, while an artificial intelligence assistant clearly highlights what remains to be completed, so the student can stay focused."
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "Based on two key components of Talmudic intellect, I combined these elements to incentivize three core skills that support students throughout their lessons and quizzes.",
+    "html": "Based on two key components of Talmudic intellect, I combined these elements to incentivize three core skills that support students throughout their lessons and quizzes."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Home screen - first version",
+    "html": "Home screen - first version"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "I initially considered allowing direct lesson access from the homepage, but decided to lock it until preparation is complete to ensure all students start the lesson equally prepared.",
+    "html": "I initially considered allowing direct lesson access from the homepage, but decided to lock it until preparation is complete to ensure all students start the lesson equally prepared."
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "None of these screens were designed one at a time",
+    "html": "None of these screens were designed one at a time"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "Every screen above is built on a full design system I made for the product: colour primitives and semantic tokens as Figma Variables, one type scale, and primitive components that compose into all of it. Change a primitive once and it updates everywhere it appears.",
+    "html": "Every screen above is built on a full design system I made for the product: colour primitives and semantic tokens as Figma Variables, one type scale, and primitive components that compose into all of it. Change a primitive once and it updates everywhere it appears."
+   },
+   {
+    "tag": "h3",
+    "cls": "tl-subhead",
+    "key": "Colors",
+    "html": "Colors"
+   },
+   {
+    "tag": "h3",
+    "cls": "tl-subhead",
+    "key": "Typography",
+    "html": "Typography"
+   },
+   {
+    "tag": "h2",
+    "cls": "tl-h2",
+    "key": "Takeaways",
+    "html": "Takeaways"
+   },
+   {
+    "tag": "p",
+    "cls": "tl-lead",
+    "key": "Through this experience, I learned that any challenge can be transformed into a successful reality by deeply understanding user pain points and breaking them down into actionable stages. The most rewarding part was succeeding in reaching the right people and finding wonderful ways to bridge cultural gaps, while leveraging advanced AI capabilities.",
+    "html": "Through this experience, I learned that any challenge can be transformed into a successful reality by deeply understanding user pain points and breaking them down into actionable stages. The most rewarding part was succeeding in reaching the right people and finding wonderful ways to bridge cultural gaps, while leveraging advanced AI capabilities."
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__name",
+    "key": "Next project→",
+    "html": "Next project<i class=\"nxt__arrow\" aria-hidden=\"true\">→</i>"
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__desc",
+    "key": "BIANCA restaurant management dashboard",
+    "html": "<b>BIANCA</b> restaurant management dashboard"
+   },
+   {
+    "tag": "h2",
+    "cls": "reveal",
+    "key": "Liked this project?",
+    "html": "Liked this project?"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "Let's work together",
+    "html": "Let's work together"
+   },
+   {
+    "tag": "a",
+    "cls": "tl-backall",
+    "key": "← Back to all work",
+    "html": "<span aria-hidden=\"true\">←</span> Back to all work"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "© 2026 Yehuda Amitzur",
+    "html": "© 2026 Yehuda Amitzur"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Back to top ↑",
+    "html": "Back to top ↑"
+   }
+  ],
+  "attrs": [
+   {
+    "a": "aria-label",
+    "v": "Yehuda Amitzur, home"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda Amitzur"
+   },
+   {
+    "a": "aria-label",
+    "v": "Primary"
+   },
+   {
+    "a": "aria-label",
+    "v": "Open menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Close menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Section progress"
+   },
+   {
+    "a": "aria-label",
+    "v": "Problem & solution"
+   },
+   {
+    "a": "aria-label",
+    "v": "The structure of the curriculum"
+   },
+   {
+    "a": "aria-label",
+    "v": "How the system looks"
+   },
+   {
+    "a": "aria-label",
+    "v": "The home screen"
+   },
+   {
+    "a": "aria-label",
+    "v": "The design system"
+   },
+   {
+    "a": "alt",
+    "v": "Tablet running the Talmind home screen"
+   },
+   {
+    "a": "aria-label",
+    "v": "Two Talmind screens"
+   },
+   {
+    "a": "alt",
+    "v": "Talmind lesson dashboard on a tablet"
+   },
+   {
+    "a": "alt",
+    "v": "Talmind drag-and-match game on a tablet"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind home screen: prepare for today's havruta with three steps - video, havruta and AI havruta"
+   },
+   {
+    "a": "alt",
+    "v": "Talmudic text, translated to English"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind prototype"
+   },
+   {
+    "a": "alt",
+    "v": "The drag-and-match game board on a tablet, a card being dragged onto the Torah Source category"
+   },
+   {
+    "a": "alt",
+    "v": "A hand sketch of the flow: first a video, then a quiz game, then a game the student will never forget"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind home dashboard: today's lesson, the three preparation steps with their status, the weekly quiz, skills breakdown and leaderboard"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind daily quiz"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind drag-and-match game board"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind lesson screen with the three skill meters"
+   },
+   {
+    "a": "alt",
+    "v": "The first pass at the home screen, with today's lesson openable straight from the dashboard"
+   },
+   {
+    "a": "alt",
+    "v": "How the name was built: Talmud plus mind becomes Talmind"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind app icon on an iPhone home screen"
+   },
+   {
+    "a": "alt",
+    "v": "Talmind semantic tokens: brand and accents, surfaces and text, status, and game category boxes, each mapped to a primitive and a hex value"
+   },
+   {
+    "a": "alt",
+    "v": "The Talmind type scale: Display Large, Display, H1, H2, Subtitle, Label, Body, Caption and Tiny, each with its weight, size, usage and a sample"
+   },
+   {
+    "a": "aria-label",
+    "v": "Next project"
+   },
+   {
+    "a": "aria-label",
+    "v": "Talmind prototype"
+   },
+   {
+    "a": "aria-label",
+    "v": "Close"
+   }
+  ],
+  "meta": [
+   {
+    "a": "meta",
+    "v": "Talmind is a tablet app that brings authentic Talmud study into Korean classrooms, teaching the questioning, reasoning mind behind it. A UX/UI case study by Yehuda Amitzur."
+   },
+   {
+    "a": "meta",
+    "v": "Talmind case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "Talmind is a tablet app that brings authentic Talmud study into Korean classrooms, teaching the questioning, reasoning mind behind it. A UX/UI case study by Yehuda Amitzur."
+   },
+   {
+    "a": "meta",
+    "v": "Talmind case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "Talmind is a tablet app that brings authentic Talmud study into Korean classrooms, teaching the questioning, reasoning mind behind it. A UX/UI case study by Yehuda Amitzur."
+   }
+  ]
+ },
+ "traildesk": {
+  "title": "TrailDesk case study · Yehuda Amitzur",
+  "units": [
+   {
+    "tag": "a",
+    "cls": "skip-link",
+    "key": "Skip to content",
+    "html": "Skip to content"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Work",
+    "html": "Work"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__cta",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Projects",
+    "html": "Projects"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__drawer-contact",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "h1",
+    "cls": "sr-only",
+    "key": "TrailDesk, an app for finding a public place you can actually work from",
+    "html": "TrailDesk, an app for finding a public place you can actually work from"
+   },
+   {
+    "tag": "p",
+    "cls": "td-hero__title",
+    "key": "70% of remote workers face difficulties while working from home",
+    "html": "<b>70% of remote workers</b> face difficulties while working from home"
+   },
+   {
+    "tag": "p",
+    "cls": "td-wordmark",
+    "key": "TrailDesk",
+    "html": "TrailDesk"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Platform",
+    "html": "Platform"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "workspace discovery app",
+    "html": "workspace discovery app"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Role",
+    "html": "Role"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "UX/UI · Branding",
+    "html": "UX/UI · Branding"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Timeline",
+    "html": "Timeline"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "2 months",
+    "html": "2 months"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Tools",
+    "html": "Tools"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Figma",
+    "html": "Figma"
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "Problem",
+    "html": "Problem"
+   },
+   {
+    "tag": "p",
+    "cls": "td-body",
+    "key": "Many want to work outside the home but are deterred by the uncertainty about conditions in public workplaces.",
+    "html": "Many want to work outside the home but are deterred by the uncertainty about conditions in public workplaces."
+   },
+   {
+    "tag": "p",
+    "cls": "td-body",
+    "key": "Currently, there is no solution that brings together a wide range of public spaces with reliable and up-to-date information about their working conditions.",
+    "html": "Currently, there is no solution that brings together a wide range of public spaces with reliable and up-to-date information about their working conditions."
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "Solution",
+    "html": "Solution"
+   },
+   {
+    "tag": "p",
+    "cls": "td-body",
+    "key": "Provide a platform that aggregates a wide range of public workspaces with reliable, up-to-date information on conditions - including comfortable seating, Wi-Fi quality, power availability, noise levels, parking, and more.",
+    "html": "Provide a platform that aggregates a wide range of public workspaces with reliable, up-to-date information on conditions - including comfortable seating, Wi-Fi quality, power availability, noise levels, parking, and more."
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "The insights came from surveys and interviews.",
+    "html": "The insights came from surveys and interviews."
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Participants report that they often seek a change in their work location to feel more productive and creative",
+    "html": "Participants report that they often seek a change in their work location to feel more productive and creative"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Participants report taking intentional breaks very often to cope with distractions",
+    "html": "Participants report taking intentional breaks very often to cope with distractions"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Participants report not using platforms to find public remote workspaces due to limited availability",
+    "html": "Participants report not using platforms to find public remote workspaces due to limited availability"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "key": "Participants report asking friends or searching for public workspaces on social media",
+    "html": "Participants report asking friends or searching for public workspaces on social media"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "td-chart__q",
+    "key": "What are the ages of the participants?",
+    "html": "What are the ages of the participants?"
+   },
+   {
+    "tag": "figcaption",
+    "cls": "td-chart__q",
+    "key": "How many days per week do you work from home?",
+    "html": "How many days per week do you work from home?"
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "Market overview",
+    "html": "Market overview"
+   },
+   {
+    "tag": "p",
+    "cls": "td-body",
+    "key": "All of these and more focus on very expensive coworking spaces or generic coffee shops.",
+    "html": "All of these and more focus on very expensive coworking spaces or generic coffee shops."
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "Information architecture",
+    "html": "Information architecture"
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "User flow",
+    "html": "User flow"
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "Wireframing",
+    "html": "Wireframing"
+   },
+   {
+    "tag": "h2",
+    "cls": "td-h2",
+    "key": "Branding",
+    "html": "Branding"
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__name",
+    "key": "Next project→",
+    "html": "Next project<i class=\"nxt__arrow\" aria-hidden=\"true\">→</i>"
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__desc",
+    "key": "MOR EDRI an online store for professional lash products",
+    "html": "<b>MOR EDRI</b> an online store for professional lash products"
+   },
+   {
+    "tag": "h2",
+    "cls": "reveal",
+    "key": "Liked this project?Let's talk.",
+    "html": "Liked this project?<br>Let's talk."
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "Let's work together",
+    "html": "Let's work together"
+   },
+   {
+    "tag": "a",
+    "cls": "td-backall",
+    "key": "← Back to all work",
+    "html": "<span aria-hidden=\"true\">←</span> Back to all work"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "© 2026 Yehuda Amitzur",
+    "html": "© 2026 Yehuda Amitzur"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Back to top ↑",
+    "html": "Back to top ↑"
+   }
+  ],
+  "attrs": [
+   {
+    "a": "aria-label",
+    "v": "Yehuda Amitzur, home"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda Amitzur"
+   },
+   {
+    "a": "aria-label",
+    "v": "Primary"
+   },
+   {
+    "a": "aria-label",
+    "v": "Open menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Close menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Section progress"
+   },
+   {
+    "a": "aria-label",
+    "v": "Research"
+   },
+   {
+    "a": "aria-label",
+    "v": "Market overview"
+   },
+   {
+    "a": "aria-label",
+    "v": "Information architecture"
+   },
+   {
+    "a": "aria-label",
+    "v": "UI design"
+   },
+   {
+    "a": "aria-label",
+    "v": "Branding"
+   },
+   {
+    "a": "aria-label",
+    "v": "A walk through TrailDesk: the map, the filters and a place card"
+   },
+   {
+    "a": "aria-label",
+    "v": "Ages of the survey participants: 18 to 24 the largest group, then 25 to 34, then 35 to 44"
+   },
+   {
+    "a": "aria-label",
+    "v": "Days worked from home per week: five days the most common answer, then two days, then three days"
+   },
+   {
+    "a": "alt",
+    "v": "The three apps in the space today - Pluria, Spacing and a cafe-finder - shown as app icons on a tilted card"
+   },
+   {
+    "a": "alt",
+    "v": "TrailDesk information architecture: Splash to Walk through to Onboarding, which splits into Sign in and Sign up and leads to Home (Map). Home branches into Categories, Favorites, Messages and Profile, each with up to three further levels."
+   },
+   {
+    "a": "alt",
+    "v": "TrailDesk user flow: onboarding runs from Start through Splash and Logo, App Walkthrough and Sign in or Sign up to the Home Screen. The main flow goes from the Home Screen through Category Selection or Search to the Places List and the Place Properties Filter, into a decision about finding an interesting place, then Place Details, a decision about suitability, and finally Initiate Navigation, with a branch through User Reviews, Ask Someone, Member Profile and Direct Messaging."
+   },
+   {
+    "a": "alt",
+    "v": "TrailDesk wireframes: twenty-seven greyscale iPhone screens scattered across the board - the map home screen with its category chips, category and search results, the filtered places list, a place detail sheet, the people-nearby panel, member profiles, the messages list and a chat thread with the TrailDesk AI assistant."
+   },
+   {
+    "a": "alt",
+    "v": "TrailDesk: the map filtered to parks, with a place preview card at the bottom"
+   },
+   {
+    "a": "alt",
+    "v": "TrailDesk home screen: a map of nearby public workspaces with colour-coded category pins"
+   },
+   {
+    "a": "alt",
+    "v": "TrailDesk place detail: Dawn Cloud Park with its conditions scored out of ten"
+   },
+   {
+    "a": "alt",
+    "v": "The TRAIL DESK wordmark"
+   },
+   {
+    "a": "alt",
+    "v": "The TrailDesk mark on its construction grid"
+   },
+   {
+    "a": "alt",
+    "v": "The TrailDesk app icon on an iPhone home screen"
+   },
+   {
+    "a": "aria-label",
+    "v": "Next project"
+   }
+  ],
+  "meta": [
+   {
+    "a": "meta",
+    "v": "TrailDesk is a map-first app that aggregates public workspaces and grades them on the conditions that decide whether you can actually work there. A UX/UI case study by Yehuda Amitzur."
+   },
+   {
+    "a": "meta",
+    "v": "TrailDesk case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "TrailDesk is a map-first app that aggregates public workspaces and grades them on the conditions that decide whether you can actually work there. A UX/UI case study by Yehuda Amitzur."
+   },
+   {
+    "a": "meta",
+    "v": "TrailDesk case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "TrailDesk is a map-first app that aggregates public workspaces and grades them on the conditions that decide whether you can actually work there. A UX/UI case study by Yehuda Amitzur."
+   }
+  ]
+ },
+ "bianca": {
+  "title": "Bianca case study · Yehuda Amitzur",
+  "units": [
+   {
+    "tag": "a",
+    "cls": "skip-link",
+    "key": "Skip to content",
+    "html": "Skip to content"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Work",
+    "html": "Work"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__cta",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Home",
+    "html": "Home"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Projects",
+    "html": "Projects"
+   },
+   {
+    "tag": "a",
+    "cls": "hdr__drawer-contact",
+    "key": "Contact",
+    "html": "Contact"
+   },
+   {
+    "tag": "h1",
+    "cls": "sr-only",
+    "key": "Bianca, a restaurant management dashboard",
+    "html": "Bianca, a restaurant management dashboard"
+   },
+   {
+    "tag": "p",
+    "cls": "bn-wordmark",
+    "key": "Bianca",
+    "html": "Bianca"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Platform",
+    "html": "Platform"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "restaurant management app",
+    "html": "restaurant management app"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Role",
+    "html": "Role"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "UX/UI · Branding",
+    "html": "UX/UI · Branding"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Timeline",
+    "html": "Timeline"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "2 months",
+    "html": "2 months"
+   },
+   {
+    "tag": "dt",
+    "cls": "",
+    "key": "Tools",
+    "html": "Tools"
+   },
+   {
+    "tag": "dd",
+    "cls": "",
+    "key": "Figma",
+    "html": "Figma"
+   },
+   {
+    "tag": "span",
+    "cls": "bn-mini",
+    "key": "The problem",
+    "html": "The problem"
+   },
+   {
+    "tag": "p",
+    "cls": "bn-lead",
+    "key": "Restaurant managers face operational and human resource chaos due to a lack of real-time visibility into profitability, low inventory, and high employee turnover. Tracking tasks across multiple separate boards further disrupts their workflow, making day-to-day management less efficient.",
+    "html": "Restaurant managers face operational and human resource chaos due to a lack of real-time visibility into profitability, low inventory, and high employee turnover. Tracking tasks across multiple separate boards further disrupts their workflow, making day-to-day management less efficient."
+   },
+   {
+    "tag": "span",
+    "cls": "bn-mini",
+    "key": "The solution",
+    "html": "The solution"
+   },
+   {
+    "tag": "p",
+    "cls": "bn-lead",
+    "key": "A central dashboard with real-time insights and a smart alert system for all required management activities.",
+    "html": "A central dashboard with <span class=\"hl\">real-time insights</span> and a smart alert system for all required management activities."
+   },
+   {
+    "tag": "h2",
+    "cls": "bn-h2",
+    "key": "Dashboard",
+    "html": "Dashboard"
+   },
+   {
+    "tag": "p",
+    "cls": "bn-body",
+    "key": "I established a clear division between action types based on urgency.Critical tasks trigger a red alert icon in the top bar, while the rest are divided into important actions and general information that the manager needs to track.",
+    "html": "I established a clear division between action types <span class=\"hl\">based on urgency.</span><br>Critical tasks trigger a red alert icon in the top bar, while the rest are divided into important actions and general information that the manager needs to track."
+   },
+   {
+    "tag": "p",
+    "cls": "bn-vcap",
+    "key": "Quick handling of two critical alerts",
+    "html": "Quick handling of two critical alerts"
+   },
+   {
+    "tag": "p",
+    "cls": "bn-vcap",
+    "key": "Handling an “important” alert",
+    "html": "Handling an “important” alert"
+   },
+   {
+    "tag": "h2",
+    "cls": "bn-subhead",
+    "key": "Order products",
+    "html": "Order products"
+   },
+   {
+    "tag": "h2",
+    "cls": "bn-subhead",
+    "key": "Staff management - Shift management",
+    "html": "Staff management - Shift management"
+   },
+   {
+    "tag": "p",
+    "cls": "bn-body",
+    "key": "Centralizes all HR operations into an intuitive interface, making it effortless for managers to view, track, and edit staff information at a glance.",
+    "html": "Centralizes all HR operations into an intuitive interface, making it effortless for managers to view, track, and edit staff information at a glance."
+   },
+   {
+    "tag": "p",
+    "cls": "bn-vcap",
+    "key": "Alerts for staff shortages and unexpected early employee departures.",
+    "html": "Alerts for staff shortages and unexpected early employee departures."
+   },
+   {
+    "tag": "h2",
+    "cls": "bn-subhead",
+    "key": "Impact",
+    "html": "Impact"
+   },
+   {
+    "tag": "p",
+    "cls": "reveal",
+    "key": "This project taught me how much architecture and a strong hierarchy matter, and how they shape every design decision.",
+    "html": "This project taught me how much <b>architecture and a strong hierarchy</b> matter, and how they shape every design decision."
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__name",
+    "key": "Next project→",
+    "html": "Next project<i class=\"nxt__arrow\" aria-hidden=\"true\">→</i>"
+   },
+   {
+    "tag": "span",
+    "cls": "nxt__desc",
+    "key": "TRAILDESK finding a public place you can actually work from",
+    "html": "<b>TRAILDESK</b> finding a public place you can actually work from"
+   },
+   {
+    "tag": "h2",
+    "cls": "reveal",
+    "key": "Liked this project?Let's talk.",
+    "html": "Liked this project?<br>Let's talk."
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "Let's work together",
+    "html": "Let's work together"
+   },
+   {
+    "tag": "a",
+    "cls": "bn-backall",
+    "key": "← Back to all work",
+    "html": "<span aria-hidden=\"true\">←</span> Back to all work"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "key": "© 2026 Yehuda Amitzur",
+    "html": "© 2026 Yehuda Amitzur"
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "key": "Back to top ↑",
+    "html": "Back to top ↑"
+   }
+  ],
+  "attrs": [
+   {
+    "a": "aria-label",
+    "v": "Yehuda Amitzur, home"
+   },
+   {
+    "a": "alt",
+    "v": "Yehuda Amitzur"
+   },
+   {
+    "a": "aria-label",
+    "v": "Primary"
+   },
+   {
+    "a": "aria-label",
+    "v": "Open menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Close menu"
+   },
+   {
+    "a": "aria-label",
+    "v": "Section progress"
+   },
+   {
+    "a": "aria-label",
+    "v": "The problem"
+   },
+   {
+    "a": "aria-label",
+    "v": "Dashboard"
+   },
+   {
+    "a": "aria-label",
+    "v": "Order products"
+   },
+   {
+    "a": "aria-label",
+    "v": "Staff management and shift management"
+   },
+   {
+    "a": "aria-label",
+    "v": "Impact"
+   },
+   {
+    "a": "aria-label",
+    "v": "The Bianca dashboard: a manager clearing two critical alerts"
+   },
+   {
+    "a": "alt",
+    "v": "The Bianca dashboard: revenue, diners and orders for the day, recent orders, and the Action Required column"
+   },
+   {
+    "a": "aria-label",
+    "v": "Two critical alerts, cleared from the dashboard"
+   },
+   {
+    "a": "aria-label",
+    "v": "Two critical alerts cleared from the Bianca dashboard"
+   },
+   {
+    "a": "aria-label",
+    "v": "An important alert, handled from the dashboard"
+   },
+   {
+    "a": "aria-label",
+    "v": "An important alert handled from the Bianca dashboard"
+   },
+   {
+    "a": "aria-label",
+    "v": "Ordering products in Bianca"
+   },
+   {
+    "a": "aria-label",
+    "v": "Ordering products from the Bianca operations screen"
+   },
+   {
+    "a": "alt",
+    "v": "Bianca shift management: the morning shift team for one day, with a worker-missing flag"
+   },
+   {
+    "a": "alt",
+    "v": "Bianca shift management: the weekly board, with missing shifts flagged in red"
+   },
+   {
+    "a": "alt",
+    "v": "Bianca staff management: the employee directory with active, on-leave and inactive states"
+   },
+   {
+    "a": "aria-label",
+    "v": "Next project"
+   }
+  ],
+  "meta": [
+   {
+    "a": "meta",
+    "v": "Bianca is a restaurant management dashboard built around the decisions a manager has to make first thing in the morning. A UX/UI case study by Yehuda Amitzur."
+   },
+   {
+    "a": "meta",
+    "v": "Bianca case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "Bianca is a restaurant management dashboard built around the decisions a manager has to make first thing in the morning. A UX/UI case study by Yehuda Amitzur."
+   },
+   {
+    "a": "meta",
+    "v": "Bianca case study · Yehuda Amitzur"
+   },
+   {
+    "a": "meta",
+    "v": "Bianca is a restaurant management dashboard built around the decisions a manager has to make first thing in the morning. A UX/UI case study by Yehuda Amitzur."
+   }
+  ]
+ }
+}

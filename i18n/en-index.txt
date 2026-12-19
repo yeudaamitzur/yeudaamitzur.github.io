@@ -1,0 +1,51 @@
+# index  TITLE: Yehuda Amitzur · UX/UI Designer
+U1 Skip to work
+U2 Work
+U3 About
+U4 Contact
+U5 Home
+U6 Projects
+U7 Hey! I'm Yehuda
+U8 Specializing in breaking down complex problems into organized and clear information.
+U9 Project
+U10 Mor Edri
+U11 Increased an online beauty store's conversion by 18%
+U12 Lash-extension e-commerce brand
+U13 View
+U14 Talmind
+U15 Built a pilot that answers a huge need in Korean classrooms
+U16 Learning app
+U17 Case study
+U18 Bianca
+U19 Saved restaurant managers hours of work and frustration every week
+U20 Management dashboard
+U21 TrailDesk
+U22 Helps hybrid employees get out of the house and improve productivity
+U23 Workspace discovery app
+U24 A glimpse of me and my world
+U25 When I'm not designing, I'm usually at a piano somewhere, chasing a melody until it finally settles down just right. The rest of the time I'm buried in a new instrument or idea, taking things apart to see how they work.
+U26 Music keeps me patient and curiosity keeps me moving forward.
+U27 <span>Let's work</span> <span class="contact__accent">together</span>
+U28 <a href="https://wa.me/972533867295" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+U29 <a href="tel:+972533867295">Phone <span aria-hidden="true">↗</span></a>
+U30 <a href="mailto:yeudaamizur@gmail.com">Email <span aria-hidden="true">↗</span></a>
+U31 <a href="https://www.linkedin.com/in/yehuda-amizur/">LinkedIn <span aria-hidden="true">↗</span></a>
+U32 © 2026 Yehuda Amitzur
+U33 Back to top ↑
+A1 Yehuda Amitzur, home
+A2 Yehuda Amitzur
+A3 Primary
+A4 Open menu
+A5 Close menu
+A6 UX/UI & Product Designer
+A7 This may have to do with the fact that until a few years ago I was an ultra-Orthodox yeshiva student, analyzing complicated texts.
+A8 Selected work
+A9 Mor Edri - open the project
+A10 Talmind - open the project
+A11 Bianca - open the case study
+A12 TrailDesk - open the case study
+A13 Yehuda working on a laptop
+A14 Yehuda playing a street piano at night
+A15 Yehuda Amitzur is a UX/UI designer specializing in B2B systems, complex workflows, and conversion-driven experiences.
+A16 Yehuda Amitzur · UX/UI Designer
+A17 A UX/UI designer specializing in B2B systems, complex workflows, and conversion-driven experiences.

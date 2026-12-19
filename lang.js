@@ -1,0 +1,165 @@
+/* ---- Site language: English by default, Hebrew on request ----
+   Loaded in the <head> of every page. The English text in the HTML stays the source; Hebrew lives in
+   he.js as a dictionary keyed by the English text of each block (a paragraph, a heading, a link...).
+   In Hebrew mode the page is held invisible, he.js is loaded, and siteLang.apply() (called once,
+   just before the page's own scripts at the end of <body>) swaps every block it has a translation
+   for, so the page's scripts measure and animate the Hebrew, never the English.
+   The layout stays as designed; only the translated text runs right to left.
+   ?lang=he or ?lang=en in a link sets the choice; it is then remembered on this browser. */
+(function () {
+  var KEY = 'site-lang';
+  var m = /[?&]lang=(he|en)(?:&|$)/.exec(location.search);
+  var lang = null;
+  try { if (m) localStorage.setItem(KEY, m[1]); lang = localStorage.getItem(KEY); } catch (e) { lang = m && m[1]; }
+  if (lang !== 'he') lang = 'en';
+  var root = document.documentElement;
+  var held = false;
+
+  function release() {
+    if (!held) return; held = false;
+    var s = document.getElementById('he-hold'); if (s) s.remove();
+  }
+
+  {
+    // Hebrew letters inside the site's own font families come from Open Sans (sans) and
+    // Frank Ruhl Libre (serif); Latin letters keep Hanken Grotesk, Inter and the serifs. The files
+    // only download once Hebrew is on the page (the עב on the switch, or the Hebrew site).
+    var HE = 'U+0590-05FF, U+FB1D-FB4F, U+20AA, U+25CC';
+    var face = function (fam, file, style) {
+      return "@font-face{font-family:'" + fam + "';src:url(fonts/" + file + ") format('woff2');font-weight:100 900;" +
+        'font-style:' + style + ';font-display:swap;unicode-range:' + HE + '}';
+    };
+    var css = '';
+    ['Hanken Grotesk', 'Inter'].forEach(function (f) { css += face(f, 'he-sans.woff2', 'normal') + face(f, 'he-sans.woff2', 'italic'); });
+    ['Instrument Serif', 'Playfair Display', 'Metal'].forEach(function (f) { css += face(f, 'he-serif.woff2', 'normal') + face(f, 'he-serif.woff2', 'italic'); });
+    var fs = document.createElement('style'); fs.textContent = css; document.head.appendChild(fs);
+  }
+
+  if (lang === 'he') {
+    root.lang = 'he';
+    root.classList.add('is-he');
+    var hold = document.createElement('style'); hold.id = 'he-hold'; hold.textContent = 'html.is-he body{opacity:0!important}';
+    document.head.appendChild(hold); held = true;
+    setTimeout(release, 3000);   // never leave the page blank, whatever happens
+    document.write('<script src="he.js?v=1"><\/script>');
+  }
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function tr(s) { return (lang === 'he' && window.HE_DICT && window.HE_DICT[norm(s)]) || s; }
+
+  // The same blocks the dictionary was built from: every run of text is lifted to the nearest
+  // element that is not just an inline piece of a larger sentence.
+  var TEXTY = /^(P|H[1-6]|LI|FIGCAPTION|BLOCKQUOTE|DT|DD|TD|TH|BUTTON|LABEL|SPAN|A|STRONG|B|EM|I|SMALL|Q|CITE|SUP|SUB|MARK|TIME|CODE|LEGEND|CAPTION|SUMMARY|U|S|DEL|INS|ABBR)$/;
+  function units() {
+    var set = [], seen = new Set();
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      if (!/[A-Za-z]/.test(n.nodeValue)) continue;
+      var el = n.parentElement;
+      if (!el || el.closest('script,style,noscript,svg,canvas,template,.lang-switch')) continue;
+      while (el.parentElement && el.parentElement !== document.body) {
+        var par = el.parentElement, own = false;
+        for (var c = par.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) { own = true; break; }
+        if (own || (getComputedStyle(el).display === 'inline' && TEXTY.test(par.tagName))) el = par; else break;
+      }
+      if (!seen.has(el)) { seen.add(el); set.push(el); }
+    }
+    return set.filter(function (u) { return !set.some(function (o) { return o !== u && o.contains(u); }); });
+  }
+
+  // A translation is HTML. <k0></k0> puts back the block's first child element untouched (an icon,
+  // a link...), <k1>text</k1> puts back its second child with its text replaced.
+  function render(unit, html) {
+    var t = document.createElement('template'); t.innerHTML = html;
+    var kids = unit.children;
+    Array.prototype.slice.call(t.content.querySelectorAll('*')).forEach(function (k) {
+      var mm = /^K(\d+)$/.exec(k.tagName); if (!mm) return;
+      var src = kids[+mm[1]];
+      if (!src) { k.replaceWith(document.createTextNode(k.textContent)); return; }
+      var c = src.cloneNode(true), txt = k.textContent;
+      if (txt.trim()) {
+        var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), tn;
+        while ((tn = w.nextNode())) if (tn.nodeValue.trim()) { tn.nodeValue = txt; break; }
+      }
+      k.replaceWith(c);
+    });
+    var align = getComputedStyle(unit).textAlign;
+    unit.replaceChildren(t.content);
+    unit.setAttribute('dir', 'rtl');
+    if (align === 'left' || align === 'start') { unit.style.textAlign = 'right'; return unit; }
+  }
+
+  // A heading held to a narrow measure sits at the LEFT of its column in English. Read right to left
+  // it has to hug the column's right edge instead, or its lines end short of the paragraph under it.
+  function hugRight(u) {
+    var p = u.parentElement; if (!p) return;
+    var cs = getComputedStyle(u), ps = getComputedStyle(p);
+    if (!/^(block|flow-root|list-item)$/.test(cs.display) || cs.float !== 'none' || /absolute|fixed/.test(cs.position)) return;
+    if (parseFloat(cs.marginLeft) !== 0) return;
+    var flowOk = ps.display === 'block' || ps.display === 'flow-root' ||
+      (/flex/.test(ps.display) && /column/.test(ps.flexDirection) && /^(normal|stretch|flex-start|start)$/.test(ps.alignItems)) ||
+      (/grid/.test(ps.display) && /^(normal|stretch|start|legacy)$/.test(ps.justifyItems));
+    if (!flowOk) return;
+    var room = p.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+    if (u.offsetWidth < room - 2) u.style.marginLeft = 'auto';
+  }
+
+  function translate() {
+    var D = window.HE_DICT; if (!D) return;
+    var lefts = [];
+    units().forEach(function (u) { var v = D[norm(u.textContent)]; if (v && render(u, v)) lefts.push(u); });
+    lefts.forEach(hugRight);
+    ['alt', 'aria-label', 'title', 'placeholder', 'data-type', 'data-dots'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) {
+        var v = D[norm(el.getAttribute(a))]; if (v) el.setAttribute(a, v);
+      });
+    });
+    document.querySelectorAll('[data-type]').forEach(function (el) { el.setAttribute('dir', 'rtl'); });
+    document.querySelectorAll('canvas[data-dots]').forEach(function (el) { el.setAttribute('dir', 'rtl'); });
+    var t = D[norm(document.title)]; if (t) document.title = t;
+    document.querySelectorAll('meta[name=description],meta[property^="og:"],meta[name^="twitter:"]').forEach(function (m) {
+      var v = m.content && D[norm(m.content)]; if (v) m.content = v;
+    });
+  }
+
+  function choose(next) {
+    if (next === lang) return;
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    var u = new URL(location.href);
+    u.searchParams.delete('lang');
+    if (next === 'he') { try { if (localStorage.getItem(KEY) !== 'he') u.searchParams.set('lang', 'he'); } catch (e) { u.searchParams.set('lang', 'he'); } }
+    if (u.href === location.href) location.reload(); else location.replace(u.href);
+  }
+
+  // EN | עב, a small two-way switch: in the header pill after Contact, and at the foot of the phone drawer
+  function switchEl(cls) {
+    var g = document.createElement('div');
+    g.className = 'lang-switch ' + cls;
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-label', lang === 'he' ? 'שפת האתר' : 'Site language');
+    [['en', 'EN', 'English'], ['he', 'עב', 'עברית']].forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = o[1]; b.lang = o[0];
+      b.setAttribute('aria-label', o[2]);
+      b.setAttribute('aria-pressed', String(o[0] === lang));
+      b.addEventListener('click', function () { choose(o[0]); });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function addSwitch() {
+    var exp = document.querySelector('.hdr__expand');
+    if (exp && !exp.querySelector('.lang-switch')) {
+      var menu = exp.querySelector('.hdr__menu');
+      exp.insertBefore(switchEl('lang-switch--pill'), menu || null);
+    }
+    var dr = document.querySelector('.hdr__drawer');
+    if (dr && !dr.querySelector('.lang-switch')) dr.appendChild(switchEl('lang-switch--drawer'));
+  }
+
+  function apply() {
+    try { addSwitch(); if (lang === 'he') translate(); } finally { release(); }
+  }
+
+  window.siteLang = { lang: lang, apply: apply, t: tr, choose: choose };
+})();

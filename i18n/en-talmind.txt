@@ -1,0 +1,113 @@
+# talmind  TITLE: Talmind case study · Yehuda Amitzur
+U1 Skip to content
+U2 Home
+U3 Work
+U4 Contact
+U5 Projects
+U6 Talmind: bringing authentic Talmud study to Korean classrooms
+U7 <strong>The Koreans believe that studying the Talmud is the main reason for the success and wisdom of the Jews</strong>, pointing to the fact that they account for <span class="hl">25% of Nobel Prize winners,</span> despite making up only <span class="hl">0.2% of the world's population.</span>
+U8 Source: The Times of Israel <span aria-hidden="true">↗</span>
+U9 Talmind
+U10 Platform
+U11 Classroom tablet app
+U12 Role
+U13 UX/UI · Branding
+U14 Timeline
+U15 Three months, end to end
+U16 Tools
+U17 Figma
+U18 Overview
+U19 Talmind is a tablet app designed to bring <b>authentic Talmud study</b> to elementary, middle, and high&nbsp;school classrooms in Korea to help them acquire and adopt a Jewish mindset.
+U20 This is what I discovered after a friend sparked my curiosity
+U21 In Korea, a country of about 50 million people, almost every household owns a "book called the Talmud." The Ministry of Education has even recommended including Talmudic stories in children's studies to develop thinking and intellectual skills.<a class="tl-factrow__src" href="https://aish.com/south_koreans_learning_talmud/">Source<span aria-hidden="true">↗</span></a>
+U22 In most families, the book called the "Korean Gemara" is a 40-page collection of Talmudic stories, based on the work of Rabbi Marvin Tokayer from the 1970s, similar to moral tales of the sages or Stories of the Sages.<a class="tl-factrow__src" href="https://aish.com/south_koreans_learning_talmud/">Source<span aria-hidden="true">↗</span></a>
+U23 <strong>The paired-study method called "Havruta" is very common among them!</strong> There are private educational institutions known as "Chavruta Academies." The academies were founded by Dr. Park Ki-Ryong from KHU University, in collaboration with associations for Jewish leadership and innovative education.<a class="tl-factrow__src" href="https://www.jpost.com/diaspora/talmud-inspired-learning-craze-sweeps-south-korea-577402">Source<span aria-hidden="true">↗</span></a>
+U24 Problem
+U25 Today, because of a cultural limitation, they mostly study the stories and legends of the Sages in pairs - so how do I make the authentic material accessible to them and make sure they learn it the right way? Gaps in knowledge and a limited cultural context lead to an approach that ignores core principles, making it hard to learn the material effectively. Additionally, social norms make students hesitant to ask questions in front of their peers, so they miss out on deeper learning.
+U26 Solution
+U27 I mapped the learning process and the achievements the South Korean audience would want to acquire, and designed an experience that connects to authentic Talmudic topics using a simple three-step learning path: first, getting a clear grip on the dry facts through a video, then learning in pairs, and then learning with an interactive AI havruta partner. I defined three core skills associated with the Talmud that I want them to acquire: the ability to ask questions, finding answers, and creativity.
+U28 To ensure fit and profitability, I have currently focused the product on the student side and it will serve as a classroom pilot allowing teachers to track real-world progress and validate the value of the product before scaling up.
+U29 Age:
+U30 Middle school.
+U31 I defined the required equipment
+U32 Every student has a tablet and headphones with a microphone
+U33 The structure of the curriculum - includes 3 stages:
+U34 Introductory video (2&nbsp;-&nbsp;5 minutes).
+U35 Havruta study in pairs, each student reads a sentence and explains it to their havruta (10&nbsp;-&nbsp;20 minutes).
+U36 Personal havruta study with an AI assistant + headphones with a microphone for every student (10&nbsp;-&nbsp;15 minutes).
+U37 About 30&nbsp;-&nbsp;45 minutes in total.
+U38 Adapting the learning materials
+U39 After a pure translation of the Talmudic text, I mapped and characterized the structure of a Talmudic sugya and defined it by dividing it into clear cases, with each part getting its own characteristic colour that stays the same in every sugya. In addition, I trained an AI model that knows how to replicate this work process on any future sugya we want to add to the system.
+U40 The Koreans believe in results - how does the system measure skill development?
+U41 In the AI havruta stage, the artificial intelligence assistant will serve as an almost-human havruta (similar to a voice conversation format with ChatGPT), which is trained very, very well on the sugya, while behind the scenes it gathers data such as how many good questions the student asked, how many good answers they gave, how much creativity they showed. The artificial intelligence assistant will also be trained to encourage the student to ask questions and to develop the rest of the skills.
+U42 These data are reflected immediately on the student's board at this stage, and at the same time are also passed on to the teacher's screen, which receives an accurate picture of a student and the pace of their progress in developing these skills.
+U43 How the system looks:
+U44 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5.75a1.75 1.75 0 0 1 3.5 0V11"></path><path d="M12.5 10.25a1.75 1.75 0 0 1 3.5 0V11.5"></path><path d="M16 11a1.75 1.75 0 0 1 3.5 0v3.5A6.5 6.5 0 0 1 13 21h-1.2a6 6 0 0 1-4.6-2.15L4.4 15.5a1.7 1.7 0 0 1 2.55-2.25L9 15"></path></svg> Click to try
+U45 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg> Full screen
+U46 Impact
+U47 I am excited to share that thanks to hard fieldwork and efforts to reach the relevant people, I succeeded, and the product reached influential figures in South Korea, sparking enormous curiosity among leading educators.<br>The product will soon launch as an official pilot for middle school.<br>This initial phase will feature the student interface alongside a data collection and analytics dashboard for teachers.
+U48 Success means 80%+ of the class achieves the engagement metrics set in one lesson: 7 good questions, 3 accurate answers, and 1 creative solution.
+U49 To ensure this, Talmind's AI agent, trained in Talmudic subjects, handles rapid assessment behind the scenes, instantly determining which ones meet standards of quality, accuracy, and creativity.
+U50 The next challenge - how I adapt everything for elementary school as well
+U51 The proposed solution:
+U52 I decided to split it up and implement two different stages that include a level-adapted game and a fun quiz, and to postpone the havruta stages, in pairs / with an AI assistant, to the next lesson, after the three stages are completed.
+U53 Sketch
+U54 Before a single pixel: The flow of the three steps of lesson preparation, the daily quiz, and the drag-and-match game, which were initially developed manually.
+U55 Home screen
+U56 I used status icons to help students quickly understand which steps are completed and which step they're currently on.<br>I also added a progress bar within each step and locked the next one to keep students focused and create motivation and curiosity.
+U57 Quiz
+U58 Includes 8 questions about the material taught in the video.<br>To increase engagement, I added a points system and immersive character animation to create a more rewarding and enjoyable experience.
+U59 Game
+U60 To reduce development costs for a game targeting elementary school students, as a first step I chose a simple drag-and-drop mechanic. This allowed me to easily scale the difficulty based on the complexity of the concepts.<br>And to be honest, I was also inspired by the Duolingo app on how to teach in a fun way.
+U61 Lessons
+U62 The lessons are organized by topic, while an artificial intelligence assistant clearly highlights what remains to be completed, so the student can stay focused.
+U63 Based on two key components of Talmudic intellect, I combined these elements to incentivize three core skills that support students throughout their lessons and quizzes.
+U64 Home screen - first version
+U65 I initially considered allowing direct lesson access from the homepage, but decided to lock it until preparation is complete to ensure all students start the lesson equally prepared.
+U66 None of these screens were designed one at a time
+U67 Every screen above is built on a full design system I made for the product: colour primitives and semantic tokens as Figma Variables, one type scale, and primitive components that compose into all of it. Change a primitive once and it updates everywhere it appears.
+U68 Colors
+U69 Typography
+U70 Takeaways
+U71 Through this experience, I learned that any challenge can be transformed into a successful reality by deeply understanding user pain points and breaking them down into actionable stages. The most rewarding part was succeeding in reaching the right people and finding wonderful ways to bridge cultural gaps, while leveraging advanced AI capabilities.
+U72 Next project<i class="nxt__arrow" aria-hidden="true">→</i>
+U73 <b>BIANCA</b> restaurant management dashboard
+U74 Liked this project?
+U75 Let's work together
+U76 <span aria-hidden="true">←</span> Back to all work
+U77 © 2026 Yehuda Amitzur
+U78 Back to top ↑
+A1 Yehuda Amitzur, home
+A2 Yehuda Amitzur
+A3 Primary
+A4 Open menu
+A5 Close menu
+A6 Section progress
+A7 Problem & solution
+A8 The structure of the curriculum
+A9 How the system looks
+A10 The home screen
+A11 The design system
+A12 Tablet running the Talmind home screen
+A13 Two Talmind screens
+A14 Talmind lesson dashboard on a tablet
+A15 Talmind drag-and-match game on a tablet
+A16 The Talmind home screen: prepare for today's havruta with three steps - video, havruta and AI havruta
+A17 Talmudic text, translated to English
+A18 The Talmind prototype
+A19 The drag-and-match game board on a tablet, a card being dragged onto the Torah Source category
+A20 A hand sketch of the flow: first a video, then a quiz game, then a game the student will never forget
+A21 The Talmind home dashboard: today's lesson, the three preparation steps with their status, the weekly quiz, skills breakdown and leaderboard
+A22 The Talmind daily quiz
+A23 The Talmind drag-and-match game board
+A24 The Talmind lesson screen with the three skill meters
+A25 The first pass at the home screen, with today's lesson openable straight from the dashboard
+A26 How the name was built: Talmud plus mind becomes Talmind
+A27 The Talmind app icon on an iPhone home screen
+A28 Talmind semantic tokens: brand and accents, surfaces and text, status, and game category boxes, each mapped to a primitive and a hex value
+A29 The Talmind type scale: Display Large, Display, H1, H2, Subtitle, Label, Body, Caption and Tiny, each with its weight, size, usage and a sample
+A30 Next project
+A31 Talmind prototype
+A32 Close
+A33 Talmind is a tablet app that brings authentic Talmud study into Korean classrooms, teaching the questioning, reasoning mind behind it. A UX/UI case study by Yehuda Amitzur.
+A34 Talmind case study · Yehuda Amitzur

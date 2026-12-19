@@ -1,0 +1,66 @@
+# traildesk  TITLE: TrailDesk case study · Yehuda Amitzur
+U1 Skip to content
+U2 Home
+U3 Work
+U4 Contact
+U5 Projects
+U6 TrailDesk, an app for finding a public place you can actually work from
+U7 <b>70% of remote workers</b> face difficulties while working from home
+U8 TrailDesk
+U9 Platform
+U10 workspace discovery app
+U11 Role
+U12 UX/UI · Branding
+U13 Timeline
+U14 2 months
+U15 Tools
+U16 Figma
+U17 Problem
+U18 Many want to work outside the home but are deterred by the uncertainty about conditions in public workplaces.
+U19 Currently, there is no solution that brings together a wide range of public spaces with reliable and up-to-date information about their working conditions.
+U20 Solution
+U21 Provide a platform that aggregates a wide range of public workspaces with reliable, up-to-date information on conditions - including comfortable seating, Wi-Fi quality, power availability, noise levels, parking, and more.
+U22 The insights came from surveys and interviews.
+U23 Participants report that they often seek a change in their work location to feel more productive and creative
+U24 Participants report taking intentional breaks very often to cope with distractions
+U25 Participants report not using platforms to find public remote workspaces due to limited availability
+U26 Participants report asking friends or searching for public workspaces on social media
+U27 What are the ages of the participants?
+U28 How many days per week do you work from home?
+U29 Market overview
+U30 All of these and more focus on very expensive coworking spaces or generic coffee shops.
+U31 Information architecture
+U32 User flow
+U33 Wireframing
+U34 Branding
+U35 Next project<i class="nxt__arrow" aria-hidden="true">→</i>
+U36 <b>MOR EDRI</b> an online store for professional lash products
+U37 Liked this project?<br>Let's talk.
+U38 Let's work together
+U39 <span aria-hidden="true">←</span> Back to all work
+U40 © 2026 Yehuda Amitzur
+U41 Back to top ↑
+A1 Yehuda Amitzur, home
+A2 Yehuda Amitzur
+A3 Primary
+A4 Open menu
+A5 Close menu
+A6 Section progress
+A7 Research
+A8 UI design
+A9 A walk through TrailDesk: the map, the filters and a place card
+A10 Ages of the survey participants: 18 to 24 the largest group, then 25 to 34, then 35 to 44
+A11 Days worked from home per week: five days the most common answer, then two days, then three days
+A12 The three apps in the space today - Pluria, Spacing and a cafe-finder - shown as app icons on a tilted card
+A13 TrailDesk information architecture: Splash to Walk through to Onboarding, which splits into Sign in and Sign up and leads to Home (Map). Home branches into Categories, Favorites, Messages and Profile, each with up to three further levels.
+A14 TrailDesk user flow: onboarding runs from Start through Splash and Logo, App Walkthrough and Sign in or Sign up to the Home Screen. The main flow goes from the Home Screen through Category Selection or Search to the Places List and the Place Properties Filter, into a decision about finding an interesting place, then Place Details, a decision about suitability, and finally Initiate Navigation, with a branch through User Reviews, Ask Someone, Member Profile and Direct Messaging.
+A15 TrailDesk wireframes: twenty-seven greyscale iPhone screens scattered across the board - the map home screen with its category chips, category and search results, the filtered places list, a place detail sheet, the people-nearby panel, member profiles, the messages list and a chat thread with the TrailDesk AI assistant.
+A16 TrailDesk: the map filtered to parks, with a place preview card at the bottom
+A17 TrailDesk home screen: a map of nearby public workspaces with colour-coded category pins
+A18 TrailDesk place detail: Dawn Cloud Park with its conditions scored out of ten
+A19 The TRAIL DESK wordmark
+A20 The TrailDesk mark on its construction grid
+A21 The TrailDesk app icon on an iPhone home screen
+A22 Next project
+A23 TrailDesk is a map-first app that aggregates public workspaces and grades them on the conditions that decide whether you can actually work there. A UX/UI case study by Yehuda Amitzur.
+A24 TrailDesk case study · Yehuda Amitzur

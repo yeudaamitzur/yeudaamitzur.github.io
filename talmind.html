@@ -35,7 +35,7 @@
        browser only discovers it after the CSS has parsed, by which time the hero video
        is already pulling. -->
   <link rel="preload" as="image" href="talmind-tablet.webp?v=195" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=227" />
+  <link rel="stylesheet" href="styles.css?v=228" />
 
   <style>
     /* =========================================================
@@ -514,6 +514,7 @@
     html.tl-playing, html.tl-playing body { overflow: hidden; }
     /* ---- 16.11.2026: the pilot material from /Proposal (own block - end) ---- */
   </style>
+  <script src="lang.js?v=1"></script>
 </head>
 <body class="tl">
   <!-- phones: the side rail is hidden, so progress runs along the top edge instead -->
@@ -956,7 +957,8 @@
     </button>
   </div>
 
-  <script src="script.js?v=226"></script>
+  <script>window.siteLang && siteLang.apply();</script>
+  <script src="script.js?v=228"></script>
   <script>
     /* ---- Talmind case-study interactions (page-scoped) ---- */
     (function () {
@@ -1171,7 +1173,7 @@
       var makeFrame = function (cls) {
         var f = document.createElement('iframe');
         f.className = cls;
-        f.title = 'Talmind prototype';
+        f.title = window.siteLang ? siteLang.t('Talmind prototype') : 'Talmind prototype';
         f.src = SRC;
         f.setAttribute('allow', 'microphone; autoplay; fullscreen; clipboard-write');
         f.setAttribute('referrerpolicy', 'no-referrer');

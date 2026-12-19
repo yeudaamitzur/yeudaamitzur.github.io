@@ -12,12 +12,12 @@ if (menuBtn && drawer) {
       drawer.classList.remove('is-closing');
       drawer.hidden = false;
       menuBtn.setAttribute('aria-expanded', 'true');
-      menuBtn.setAttribute('aria-label', 'Close menu');
+      menuBtn.setAttribute('aria-label', window.siteLang ? siteLang.t('Close menu') : 'Close menu');
       if (hdrForMenu) hdrForMenu.classList.add('menu-open');   // hide the pill so the card reads as the expanded bar
     } else {
       if (drawer.hidden || closeTimer) return;
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.setAttribute('aria-label', 'Open menu');
+      menuBtn.setAttribute('aria-label', window.siteLang ? siteLang.t('Open menu') : 'Open menu');
       const finish = () => {
         drawer.hidden = true;
         drawer.classList.remove('is-closing');
@@ -280,6 +280,9 @@ function buildDots() {
   offx.fillStyle = '#000';
   setFont(offx);
   offx.textBaseline = 'middle'; offx.textAlign = 'right';
+  // the Hebrew site (lang.js) sets the line right to left; letter boxes then run from the right edge
+  const rtl = document.documentElement.lang === 'he';
+  offx.direction = rtl ? 'rtl' : 'ltr';
 
   // Every line is right-aligned to the same edge, the way the single line always was, and each
   // letter carries its own row band as well as its column so the hover hit-test cannot pick a
@@ -290,8 +293,9 @@ function buildDots() {
     offx.fillText(lineText, textRight, midY);
     const leftEdge = textRight - offx.measureText(lineText).width;
     for (let i = 0; i < lineText.length; i++) {
-      letters.push({ x0: leftEdge + offx.measureText(lineText.slice(0, i)).width,
-                     x1: leftEdge + offx.measureText(lineText.slice(0, i + 1)).width,
+      const a = offx.measureText(lineText.slice(0, i)).width, z = offx.measureText(lineText.slice(0, i + 1)).width;
+      letters.push({ x0: rtl ? textRight - z : leftEdge + a,
+                     x1: rtl ? textRight - a : leftEdge + z,
                      y0: boxTop + lineH * n, y1: boxTop + lineH * (n + 1),
                      cx: 0, cy: midY });
     }

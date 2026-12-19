@@ -1261,3 +1261,52 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
   will-change: transform, opacity;
 }
 .cursor-dot.is-hover { background: rgba(119, 63, 156, 0.14); border-color: rgba(119, 63, 156, 0.6); }
+
+/* ---- Language switch: EN | עב (built by lang.js) ----
+   A quiet two-way switch in the header pill, after Contact: the same thin outline as the Contact
+   button, and the language in use sits in a soft brand-purple fill. On phones it rides beside the
+   menu button, and the drawer has a second one at its foot. */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: none;
+  border: 1.5px solid rgba(40, 37, 30, 0.22); border-radius: 999px; }
+.lang-switch button { font-family: var(--f-display); font-weight: 600; font-size: .8rem; line-height: 1;
+  letter-spacing: .02em; color: rgba(40, 37, 30, 0.62); background: none; border: 0; border-radius: 999px;
+  padding: .5em .78em; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.lang-switch button[lang="he"] { font-size: .86rem; padding-block: .43em .5em; }
+.lang-switch button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); cursor: default; }
+.lang-switch button:not([aria-pressed="true"]):hover { color: var(--brand); }
+.lang-switch button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-switch button { -webkit-tap-highlight-color: transparent; }
+.hdr__expand .lang-switch--pill { margin-left: -16px; }   /* 24px from Contact, not the bar's 40px */
+.hdr__drawer .lang-switch--drawer { display: none; }
+@media (max-width: 1024px) {
+  .hdr--float .hdr__expand { gap: 8px; }
+  .hdr__expand .lang-switch--pill { margin-left: 0; }
+  .hdr__expand .lang-switch button { font-size: .76rem; }
+  .hdr__expand .lang-switch button[lang="he"] { font-size: .82rem; }
+  .hdr--float .hdr__drawer .lang-switch--drawer { display: inline-flex; align-self: center; }
+}
+
+/* ---- The Hebrew site (lang.js translates; html.is-he) ----
+   The layout stays as designed and only the translated blocks run right to left. Hebrew has no
+   italics, so the serif accents stand upright; the "next" arrow points the way Hebrew reads. */
+html.is-he .contact__accent, html.is-he [dir="rtl"] em, html.is-he [dir="rtl"] i { font-style: normal; }
+@media (hover: hover) { html.is-he .nxt__link:hover .nxt__arrow { transform: translateX(-.35em); } }
+@media (prefers-reduced-motion: reduce) { html.is-he .nxt__link:hover .nxt__arrow { transform: none; } }
+/* Project cards: the copy column starts at the right edge and the View button swaps to the left
+   corner, so the chip, name, headline and line beneath all share one right-hand edge. */
+html.is-he .pcard__body { direction: rtl; }
+html.is-he .pcard__chip { margin-right: 0; margin-left: clamp(5.5rem, 11vw, 8.5rem); }
+html.is-he .pcard__view { right: auto; left: clamp(1.2rem, 2.6vw, 2.1rem); }
+html.is-he .pcard__value { text-wrap: balance; }
+/* Rows and grids of like items (the details row, tools, colours, results, the e-mails, numbered
+   facts, the survey charts, the contact links, the footer) and each case study's closing call start from the right, the way Hebrew
+   reads; the before-and-after screens keep their places. A result's arrow turns
+   round with it, so it still points from the old figure to the new one. */
+html.is-he :is(.me-meta, .tl-meta, .td-meta, .bn-meta,
+  .me-tools, .me-colors, .me-stats, .me-mails, .me-msgs, .tl-facts, .td-donuts, .td-charts, .td-bars,
+  .me-cta, .tl-cta, .td-cta, .bn-cta, .socials, .foot__inner) { direction: rtl; }
+html.is-he .me-stat__arr { display: inline-block; transform: scaleX(-1); }
+html.is-he .me-stat--wide .me-stat__now { direction: ltr; unicode-bidi: isolate; }   /* "+18%", not "18%+" */
+/* figures that must keep their own order inside those rows: "82%", not "%82"; "18 - 24", not "24 - 18" */
+html.is-he .td-donut__n { direction: ltr; }
+html.is-he .td-bars__k { direction: ltr; unicode-bidi: isolate; }

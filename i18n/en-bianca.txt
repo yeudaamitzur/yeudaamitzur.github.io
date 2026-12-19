@@ -1,0 +1,58 @@
+# bianca  TITLE: Bianca case study · Yehuda Amitzur
+U1 Skip to content
+U2 Home
+U3 Work
+U4 Contact
+U5 Projects
+U6 Bianca, a restaurant management dashboard
+U7 Bianca
+U8 Platform
+U9 restaurant management app
+U10 Role
+U11 UX/UI · Branding
+U12 Timeline
+U13 2 months
+U14 Tools
+U15 Figma
+U16 The problem
+U17 Restaurant managers face operational and human resource chaos due to a lack of real-time visibility into profitability, low inventory, and high employee turnover. Tracking tasks across multiple separate boards further disrupts their workflow, making day-to-day management less efficient.
+U18 The solution
+U19 A central dashboard with <span class="hl">real-time insights</span> and a smart alert system for all required management activities.
+U20 Dashboard
+U21 I established a clear division between action types <span class="hl">based on urgency.</span><br>Critical tasks trigger a red alert icon in the top bar, while the rest are divided into important actions and general information that the manager needs to track.
+U22 Quick handling of two critical alerts
+U23 Handling an “important” alert
+U24 Order products
+U25 Staff management - Shift management
+U26 Centralizes all HR operations into an intuitive interface, making it effortless for managers to view, track, and edit staff information at a glance.
+U27 Alerts for staff shortages and unexpected early employee departures.
+U28 Impact
+U29 This project taught me how much <b>architecture and a strong hierarchy</b> matter, and how they shape every design decision.
+U30 Next project<i class="nxt__arrow" aria-hidden="true">→</i>
+U31 <b>TRAILDESK</b> finding a public place you can actually work from
+U32 Liked this project?<br>Let's talk.
+U33 Let's work together
+U34 <span aria-hidden="true">←</span> Back to all work
+U35 © 2026 Yehuda Amitzur
+U36 Back to top ↑
+A1 Yehuda Amitzur, home
+A2 Yehuda Amitzur
+A3 Primary
+A4 Open menu
+A5 Close menu
+A6 Section progress
+A7 Staff management and shift management
+A8 The Bianca dashboard: a manager clearing two critical alerts
+A9 The Bianca dashboard: revenue, diners and orders for the day, recent orders, and the Action Required column
+A10 Two critical alerts, cleared from the dashboard
+A11 Two critical alerts cleared from the Bianca dashboard
+A12 An important alert, handled from the dashboard
+A13 An important alert handled from the Bianca dashboard
+A14 Ordering products in Bianca
+A15 Ordering products from the Bianca operations screen
+A16 Bianca shift management: the morning shift team for one day, with a worker-missing flag
+A17 Bianca shift management: the weekly board, with missing shifts flagged in red
+A18 Bianca staff management: the employee directory with active, on-leave and inactive states
+A19 Next project
+A20 Bianca is a restaurant management dashboard built around the decisions a manager has to make first thing in the morning. A UX/UI case study by Yehuda Amitzur.
+A21 Bianca case study · Yehuda Amitzur

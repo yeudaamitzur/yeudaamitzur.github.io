@@ -12,12 +12,12 @@ if (menuBtn && drawer) {
       drawer.classList.remove('is-closing');
       drawer.hidden = false;
       menuBtn.setAttribute('aria-expanded', 'true');
-      menuBtn.setAttribute('aria-label', 'Close menu');
+      menuBtn.setAttribute('aria-label', window.siteLang ? siteLang.t('Close menu') : 'Close menu');
       if (hdrForMenu) hdrForMenu.classList.add('menu-open');   // hide the pill so the card reads as the expanded bar
     } else {
       if (drawer.hidden || closeTimer) return;
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.setAttribute('aria-label', 'Open menu');
+      menuBtn.setAttribute('aria-label', window.siteLang ? siteLang.t('Open menu') : 'Open menu');
       const finish = () => {
         drawer.hidden = true;
         drawer.classList.remove('is-closing');
