@@ -131,21 +131,22 @@
     if (u.href === location.href) location.reload(); else location.replace(u.href);
   }
 
-  // EN | עב, a small two-way switch: in the header pill just before Contact, and at the foot of the phone drawer
+  // One quiet button with a small globe that names only the language you can switch TO: "עב" on the
+  // English site, "EN" on the Hebrew one. It sits in the header pill just before Contact, beside the
+  // phone menu button, and at the foot of the phone drawer.
+  var GLOBE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/>' +
+    '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
   function switchEl(cls) {
-    var g = document.createElement('div');
-    g.className = 'lang-switch ' + cls;
-    g.setAttribute('role', 'group');
-    g.setAttribute('aria-label', lang === 'he' ? 'שפת האתר' : 'Site language');
-    [['en', 'EN', 'English'], ['he', 'עב', 'עברית']].forEach(function (o) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = o[1]; b.lang = o[0];
-      b.setAttribute('aria-label', o[2]);
-      b.setAttribute('aria-pressed', String(o[0] === lang));
-      b.addEventListener('click', function () { choose(o[0]); });
-      g.appendChild(b);
-    });
-    return g;
+    var to = lang === 'he' ? 'en' : 'he';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lang-switch ' + cls;
+    b.innerHTML = GLOBE + '<span class="lang-switch__to" lang="' + to + '">' + (to === 'he' ? 'עב' : 'EN') + '</span>';
+    b.setAttribute('aria-label', to === 'he' ? 'עברית - Switch to Hebrew' : 'English - עבור לאנגלית');
+    b.title = to === 'he' ? 'עברית' : 'English';
+    b.addEventListener('click', function () { choose(to); });
+    return b;
   }
   function addSwitch() {
     var exp = document.querySelector('.hdr__expand');

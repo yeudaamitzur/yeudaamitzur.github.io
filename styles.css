@@ -1262,26 +1262,24 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
 }
 .cursor-dot.is-hover { background: rgba(119, 63, 156, 0.14); border-color: rgba(119, 63, 156, 0.6); }
 
-/* ---- Language switch: EN | עב (built by lang.js) ----
-   A quiet two-way switch in the header pill, just before Contact (Contact stays the rightmost), with
-   no outline of its own: the language in use sits in a soft brand-purple fill. On phones it rides
-   beside the menu button, and the drawer has a second one at its foot. */
-.lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: none; border-radius: 999px; }
-.lang-switch button { font-family: var(--f-display); font-weight: 600; font-size: .8rem; line-height: 1;
-  letter-spacing: .02em; color: rgba(40, 37, 30, 0.62); background: none; border: 0; border-radius: 999px;
-  padding: .5em .78em; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
-.lang-switch button[lang="he"] { font-size: .86rem; padding-block: .43em .5em; }
-.lang-switch button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); cursor: default; }
-.lang-switch button:not([aria-pressed="true"]):hover { color: var(--brand); }
-.lang-switch button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-.lang-switch button { -webkit-tap-highlight-color: transparent; }
-.hdr__expand .lang-switch--pill { margin-right: -16px; }   /* 24px to Contact, not the bar's 40px */
+/* ---- Language switch (built by lang.js) ----
+   One quiet grey word with a small globe, naming only the language you can switch to ("עב" on the
+   English site, "EN" on the Hebrew one): just before Contact in the header pill, beside the phone
+   menu button, and at the foot of the phone drawer. */
+.lang-switch { display: inline-flex; align-items: center; gap: .38em; flex: none;
+  font-family: var(--f-display); font-weight: 600; font-size: .82rem; line-height: 1; letter-spacing: .02em;
+  color: rgba(40, 37, 30, 0.6); background: none; border: 0; border-radius: 999px; padding: .55em .62em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .25s ease, background-color .25s ease; }
+.lang-switch svg { display: block; flex: none; }
+.lang-switch__to[lang="he"] { font-size: 1.06em; }
+.lang-switch:hover { color: var(--brand); }
+.lang-switch:active { background: rgba(119, 63, 156, 0.10); }
+.lang-switch:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.hdr__expand .lang-switch--pill { margin-right: -22px; }   /* sits close to Contact, not the bar's full gap */
 .hdr__drawer .lang-switch--drawer { display: none; }
 @media (max-width: 1024px) {
   .hdr--float .hdr__expand { gap: 8px; }
-  .hdr__expand .lang-switch--pill { margin-right: 0; }
-  .hdr__expand .lang-switch button { font-size: .76rem; }
-  .hdr__expand .lang-switch button[lang="he"] { font-size: .82rem; }
+  .hdr__expand .lang-switch--pill { margin-right: 0; font-size: .8rem; }
   .hdr--float .hdr__drawer .lang-switch--drawer { display: inline-flex; align-self: center; }
 }
 
