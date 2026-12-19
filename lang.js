@@ -111,7 +111,10 @@
     lefts.forEach(hugRight);
     ['alt', 'aria-label', 'title', 'placeholder', 'data-type', 'data-dots'].forEach(function (a) {
       document.querySelectorAll('[' + a + ']').forEach(function (el) {
-        var v = D[norm(el.getAttribute(a))]; if (v) el.setAttribute(a, v);
+        var v = D[norm(el.getAttribute(a))]; if (!v) return;
+        // the hero's dotted line keeps its English text too: hero-dots sizes its dot grid from it
+        if (a === 'data-dots') el.setAttribute('data-dots-en', el.getAttribute(a));
+        el.setAttribute(a, v);
       });
     });
     document.querySelectorAll('[data-type]').forEach(function (el) { el.setAttribute('dir', 'rtl'); });

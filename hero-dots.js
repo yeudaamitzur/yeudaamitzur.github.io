@@ -226,8 +226,23 @@ function buildDots() {
 
   const maxW = (line2.clientWidth || cw) - 6;
   const fontAt = (px) => `700 ${px}px 'Hanken Grotesk', system-ui, sans-serif`;
+  // The Hebrew site (lang.js) sets the line right to left, and its Latin words ("UX/UI") are cut
+  // into runs of their own, scaled so their capitals stand exactly as tall as the Hebrew letters
+  // beside them. Hanken's capitals are taller than Hebrew letters at the same size, so drawn in
+  // one go "UX/UI" poked up above the rest of the line.
+  const rtl = document.documentElement.lang === 'he';
+  const runsOf = (s) => (rtl ? s.split(/([A-Za-z][A-Za-z0-9/&.\-]*(?: [A-Za-z][A-Za-z0-9/&.\-]*)*)/) : [s])
+    .filter(Boolean).map((t) => ({ t, lat: rtl && /[A-Za-z]/.test(t) }));
+  let latScale = 1;
+  if (rtl) {
+    offx.font = fontAt(100); offx.textBaseline = 'alphabetic';
+    const he = offx.measureText('מעצב').actualBoundingBoxAscent, la = offx.measureText('UXI').actualBoundingBoxAscent;
+    if (he > 0 && la > 0) latScale = he / la;
+  }
+  const runFont = (r, px) => fontAt(r.lat ? +(px * latScale).toFixed(2) : px);
+  const runW = (c, r, px) => { c.font = runFont(r, px); c.direction = r.lat ? 'ltr' : (rtl ? 'rtl' : 'ltr'); return c.measureText(r.t).width; };
   // width of a string at 100px, so a fitted size is one division rather than a search
-  const w100 = (s) => { offx.font = fontAt(100); return offx.measureText(s).width; };
+  const w100 = (s) => runsOf(s).reduce((w, r) => w + runW(offx, r, 100), 0);
   // the size at which the WIDEST of these lines exactly fills the column
   const fitFor = (parts) => (maxW / Math.max(...parts.map(w100))) * 100;
 
@@ -281,7 +296,6 @@ function buildDots() {
   setFont(offx);
   offx.textBaseline = 'middle'; offx.textAlign = 'right';
   // the Hebrew site (lang.js) sets the line right to left; letter boxes then run from the right edge
-  const rtl = document.documentElement.lang === 'he';
   offx.direction = rtl ? 'rtl' : 'ltr';
 
   // Every line is right-aligned to the same edge, the way the single line always was, and each
@@ -290,6 +304,27 @@ function buildDots() {
   letters = [];
   lineTexts.forEach((lineText, n) => {
     const midY = boxTop + lineH * n + lineH / 2;
+    if (rtl) {
+      // Right to left, run by run, every run on one shared baseline: the one the Hebrew letters
+      // had when the line was drawn whole, centred on midY.
+      setFont(offx); offx.direction = 'rtl'; offx.textBaseline = 'middle';
+      const top = midY - offx.measureText(lineText).actualBoundingBoxAscent;
+      offx.textBaseline = 'alphabetic';
+      const baseY = top + offx.measureText(lineText).actualBoundingBoxAscent;
+      let x = textRight, i0 = 0;
+      runsOf(lineText).forEach((r) => {
+        const w = runW(offx, r, fs);
+        offx.fillText(r.t, x, baseY);
+        for (let i = 0; i < r.t.length; i++) {
+          const a = offx.measureText(r.t.slice(0, i)).width, z = offx.measureText(r.t.slice(0, i + 1)).width;
+          letters[i0 + i] = { x0: r.lat ? x - w + a : x - z, x1: r.lat ? x - w + z : x - a,
+                              y0: boxTop + lineH * n, y1: boxTop + lineH * (n + 1), cx: 0, cy: midY };
+        }
+        x -= w; i0 += r.t.length;
+      });
+      setFont(offx); offx.direction = 'rtl'; offx.textBaseline = 'middle';
+      return;
+    }
     offx.fillText(lineText, textRight, midY);
     const leftEdge = textRight - offx.measureText(lineText).width;
     for (let i = 0; i < lineText.length; i++) {
@@ -318,8 +353,15 @@ function buildDots() {
   // there and the sentence dissolves. So the stride is tied to the type size instead - 90px
   // still gets 3 and anything past 130px still gets 4, exactly as tuned, while small type gets 2
   // and keeps the same dots-per-stroke the big line has.
-  const small = fs < 70;
-  const stepPx = small ? 2 : Math.max(3, Math.round(fs / 30));
+  // The Hebrew line is shorter than the English one, so it fits the column at a bigger size, and a
+  // stride tied to the size spread its dots further apart: the same sentence came out visibly
+  // sparser. Hebrew therefore takes its grid, ink and dot from the size the ENGLISH line gets in
+  // this column, so both languages are drawn with exactly the same dots.
+  const EN = rtl && canvas.dataset.dotsEn;
+  const enW100 = () => { offx.font = fontAt(100); offx.direction = 'ltr'; return offx.measureText(EN).width; };
+  const gridFs = EN ? Math.min((maxW / enW100()) * 100, 200) : fs;
+  const small = gridFs < 70;
+  const stepPx = small ? 2 : Math.max(3, Math.round(gridFs / 30));
   // Same reasoning for the ink: fewer, smaller dots per letter means less of them to carry the
   // 0.52, so the line comes out fainter than the one on a desktop rather than matching it. Phone
   // type is inked most of the way up to compensate - at ~28px there are only two dots across a

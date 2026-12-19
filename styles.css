@@ -1267,7 +1267,7 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
    English site, "EN" on the Hebrew one): just before Contact in the header pill, beside the phone
    menu button, and at the foot of the phone drawer. */
 .lang-switch { display: inline-flex; align-items: center; gap: .38em; flex: none;
-  font-family: var(--f-display); font-weight: 600; font-size: .82rem; line-height: 1; letter-spacing: .02em;
+  font-family: var(--f-display); font-weight: 400; font-size: .82rem; line-height: 1; letter-spacing: .02em;
   color: rgba(40, 37, 30, 0.6); background: none; border: 0; border-radius: 999px; padding: .55em .62em;
   cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .25s ease, background-color .25s ease; }
 .lang-switch svg { display: block; flex: none; }
