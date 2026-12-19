@@ -1283,7 +1283,8 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
 @media (max-width: 1024px) {
   .hdr--float .hdr__expand { gap: 8px; }
   .hdr__expand .lang-switch--pill { margin-inline: 0; font-size: .8rem; }
-  .hdr--float .hdr__drawer .lang-switch--drawer { display: inline-flex; align-self: center; }
+  /* open menu: beside the avatar, the same .55rem from it as in the closed bar, so it does not move */
+  .hdr--float .hdr__drawer .lang-switch--drawer { display: inline-flex; margin: 0 auto 0 .55rem; font-size: .8rem; }
 }
 
 /* ---- The Hebrew site (lang.js translates; html.is-he) ----

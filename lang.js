@@ -157,8 +157,12 @@
       var before = exp.querySelector('.hdr__cta') || exp.querySelector('.hdr__menu');   // Contact stays the rightmost
       exp.insertBefore(switchEl('lang-switch--pill'), before || null);
     }
+    // in the open phone menu it stays right beside the avatar, where it sat in the closed bar
     var dr = document.querySelector('.hdr__drawer');
-    if (dr && !dr.querySelector('.lang-switch')) dr.appendChild(switchEl('lang-switch--drawer'));
+    if (dr && !dr.querySelector('.lang-switch')) {
+      var ava = dr.querySelector('.hdr__drawer-top .hdr__drawer-ava'), sw = switchEl('lang-switch--drawer');
+      if (ava) ava.parentNode.insertBefore(sw, ava.nextSibling); else dr.appendChild(sw);
+    }
   }
 
   function apply() {
