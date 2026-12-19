@@ -171,6 +171,18 @@ const hdrAvatarImg = document.querySelector('.hdr__avatar-img');
 //     and stays purple, and the dots of that letter lift and are pushed aside by the pointer.
 const TEXT = canvas ? (canvas.dataset.dots || 'UX/UI Designer') : '';
 const ctx = canvas ? canvas.getContext('2d') : null;
+// On the Hebrew site the Hebrew letters of the line are drawn in the site's own Hebrew sans
+// (fonts/he-sans.woff2), loaded here under a name of its own so the canvas gets exactly that face
+// instead of a system bold. The Hebrew line is shorter, so it fits the column ~1.55x bigger than
+// the English one; drawn bold at that size its strokes came out far thicker than the English
+// line's. HE_W (Hebrew) and HE_LAT_W ("UX/UI" inside the Hebrew line, Hanken) are the weights at
+// which a stroke there is as thick, in dots, as a stroke of the English line in the same column
+// (measured: ~420 matches exactly on desktop; 470 keeps the phone's 2px grid from thinning it).
+// RE-MEASURE both if he-sans.woff2 is ever swapped for another face.
+const HE_W = 470, HE_LAT_W = 470;
+const heFace = canvas && document.documentElement.lang === 'he' && window.FontFace
+  ? new FontFace('HeroDotsHe', 'url(fonts/he-sans.woff2)', { weight: '100 900' }) : null;
+if (heFace) { try { document.fonts.add(heFace); } catch (e) {} }
 const offc = document.createElement('canvas');
 const offx = offc.getContext('2d', { willReadFrequently: true });
 let dots = [], letters = [], letterHot = [], letterOn = [], letterLift = [], cw = 0, ch = 0, dotR = 3;
@@ -225,7 +237,10 @@ function buildDots() {
   offc.width = cw; offc.height = ch;
 
   const maxW = (line2.clientWidth || cw) - 6;
-  const fontAt = (px) => `700 ${px}px 'Hanken Grotesk', system-ui, sans-serif`;
+  const fontAt = (px, w = 700) => `${w} ${px}px 'Hanken Grotesk', system-ui, sans-serif`;
+  // the font of the line's own script: Hanken for English, the Hebrew face at HE_W for Hebrew
+  const heFontAt = (px) => `${HE_W} ${px}px 'HeroDotsHe', 'Hanken Grotesk', system-ui, sans-serif`;
+  const lineFont = (px) => (document.documentElement.lang === 'he' && heFace ? heFontAt(px) : fontAt(px));
   // The Hebrew site (lang.js) sets the line right to left, and its Latin words ("UX/UI") are cut
   // into runs of their own, scaled so their capitals stand exactly as tall as the Hebrew letters
   // beside them. Hanken's capitals are taller than Hebrew letters at the same size, so drawn in
@@ -235,11 +250,13 @@ function buildDots() {
     .filter(Boolean).map((t) => ({ t, lat: rtl && /[A-Za-z]/.test(t) }));
   let latScale = 1;
   if (rtl) {
-    offx.font = fontAt(100); offx.textBaseline = 'alphabetic';
-    const he = offx.measureText('מעצב').actualBoundingBoxAscent, la = offx.measureText('UXI').actualBoundingBoxAscent;
+    offx.font = lineFont(100); offx.textBaseline = 'alphabetic';
+    const he = offx.measureText('מעצב').actualBoundingBoxAscent;
+    offx.font = fontAt(100);
+    const la = offx.measureText('UXI').actualBoundingBoxAscent;
     if (he > 0 && la > 0) latScale = he / la;
   }
-  const runFont = (r, px) => fontAt(r.lat ? +(px * latScale).toFixed(2) : px);
+  const runFont = (r, px) => (r.lat ? fontAt(+(px * latScale).toFixed(2), HE_LAT_W) : lineFont(px));
   const runW = (c, r, px) => { c.font = runFont(r, px); c.direction = r.lat ? 'ltr' : (rtl ? 'rtl' : 'ltr'); return c.measureText(r.t).width; };
   // width of a string at 100px, so a fitted size is one division rather than a search
   const w100 = (s) => runsOf(s).reduce((w, r) => w + runW(offx, r, 100), 0);
@@ -275,7 +292,7 @@ function buildDots() {
   const READABLE_FS = 0;
   let lineTexts = [TEXT], fs = Math.min(fitFor(lineTexts), 200);
   if (fs < READABLE_FS) { lineTexts = splitInto(2); fs = Math.min(fitFor(lineTexts), 200); }
-  const setFont = (c) => { c.font = fontAt(fs); };
+  const setFont = (c) => { c.font = lineFont(fs); };
   setFont(offx);
 
   // The box the type is drawn into. 1.28 gave it a quarter of a line of air above and below, which
@@ -464,7 +481,9 @@ if (canvas && ctx) {
   // every face in use has loaded, which is the only moment the geometry is final.
   const startDots = () => { buildDots(); drawDots(); };
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(startDots).catch(startDots);
+    // the Hebrew face is asked for explicitly: nothing on the page uses it, so fonts.ready alone
+    // would not wait for it
+    Promise.all([document.fonts.ready, heFace ? heFace.load().catch(() => {}) : null]).then(startDots).catch(startDots);
   } else { startDots(); }
   // A phone fires `resize` on nearly every scroll, because the address bar collapsing changes
   // innerHeight. The hero is `100svh` so its box does not move for that, and rebuilding when
