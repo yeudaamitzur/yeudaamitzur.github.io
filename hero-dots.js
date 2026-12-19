@@ -173,13 +173,12 @@ const TEXT = canvas ? (canvas.dataset.dots || 'UX/UI Designer') : '';
 const ctx = canvas ? canvas.getContext('2d') : null;
 // On the Hebrew site the Hebrew letters of the line are drawn in the site's own Hebrew sans
 // (fonts/he-sans.woff2), loaded here under a name of its own so the canvas gets exactly that face
-// instead of a system bold. The Hebrew line is shorter, so it fits the column ~1.55x bigger than
-// the English one; drawn bold at that size its strokes came out far thicker than the English
-// line's. HE_W (Hebrew) and HE_LAT_W ("UX/UI" inside the Hebrew line, Hanken) are the weights at
-// which a stroke there is as thick, in dots, as a stroke of the English line in the same column
-// (measured: ~420 matches exactly on desktop; 470 keeps the phone's 2px grid from thinning it).
-// RE-MEASURE both if he-sans.woff2 is ever swapped for another face.
-const HE_W = 470, HE_LAT_W = 470;
+// instead of a system bold, which came out far heavier than the English line. The line is drawn
+// at the English size (see enFs in buildDots), so HE_W is simply the weight whose strokes are as
+// thick as Hanken 700's at the same letter height (Open Sans Hebrew: "ו" 11.4px at 600, 13.1px at
+// 650 per 100px, vs 12px for Hanken's "I" at that height), and "UX/UI" stays Hanken 700.
+// RE-MEASURE HE_W if he-sans.woff2 is ever swapped for another face.
+const HE_W = 620, HE_LAT_W = 700;
 const heFace = canvas && document.documentElement.lang === 'he' && window.FontFace
   ? new FontFace('HeroDotsHe', 'url(fonts/he-sans.woff2)', { weight: '100 900' }) : null;
 if (heFace) { try { document.fonts.add(heFace); } catch (e) {} }
@@ -292,13 +291,22 @@ function buildDots() {
   const READABLE_FS = 0;
   let lineTexts = [TEXT], fs = Math.min(fitFor(lineTexts), 200);
   if (fs < READABLE_FS) { lineTexts = splitInto(2); fs = Math.min(fitFor(lineTexts), 200); }
+  // HEBREW STANDS AS TALL AS THE ENGLISH. The Hebrew sentence is shorter, so fitted to the column
+  // it came out ~1.5x bigger than the English line. It is drawn at the English line's size
+  // instead (enFs: what the English sentence gets in this column): the Hebrew letters as tall as
+  // its capitals, "UX/UI" at exactly the English size, on the English baseline, in the English
+  // line box - and centred, since it no longer spans the column.
+  const EN = rtl && canvas.dataset.dotsEn;
+  const enW100 = () => { offx.font = fontAt(100); offx.direction = 'ltr'; return offx.measureText(EN).width; };
+  const enFs = EN ? Math.min((maxW / enW100()) * 100, 200) : fs;
+  if (EN) fs = Math.min(enFs / latScale, fs);
   const setFont = (c) => { c.font = lineFont(fs); };
   setFont(offx);
 
   // The box the type is drawn into. 1.28 gave it a quarter of a line of air above and below, which
   // read as spacing nobody had asked for - the ink is only ~0.72em tall, so the rest was padding.
   // 1.04 keeps just enough for the descenders in "g" and "y" and nothing more.
-  const lineH = Math.round(fs * 1.04);
+  const lineH = Math.round(enFs * 1.04);
   textH = lineH * lineTexts.length;
   line2.style.height = textH + 'px';
 
@@ -322,13 +330,15 @@ function buildDots() {
   lineTexts.forEach((lineText, n) => {
     const midY = boxTop + lineH * n + lineH / 2;
     if (rtl) {
-      // Right to left, run by run, every run on one shared baseline: the one the Hebrew letters
-      // had when the line was drawn whole, centred on midY.
+      // Right to left, run by run, every run on one shared baseline: the English line's.
       setFont(offx); offx.direction = 'rtl'; offx.textBaseline = 'middle';
-      const top = midY - offx.measureText(lineText).actualBoundingBoxAscent;
+      // the English line's baseline: where its capitals stand when it is drawn centred on midY
+      offx.font = fontAt(enFs); offx.direction = 'ltr';
+      const top = midY - offx.measureText('UXI').actualBoundingBoxAscent;
       offx.textBaseline = 'alphabetic';
-      const baseY = top + offx.measureText(lineText).actualBoundingBoxAscent;
-      let x = textRight, i0 = 0;
+      const baseY = top + offx.measureText('UXI').actualBoundingBoxAscent;
+      const lineW = runsOf(lineText).reduce((w, r) => w + runW(offx, r, fs), 0);
+      let x = EN ? Math.round(textRight - (maxW - lineW) / 2) : textRight, i0 = 0;
       runsOf(lineText).forEach((r) => {
         const w = runW(offx, r, fs);
         offx.fillText(r.t, x, baseY);
@@ -374,9 +384,7 @@ function buildDots() {
   // stride tied to the size spread its dots further apart: the same sentence came out visibly
   // sparser. Hebrew therefore takes its grid, ink and dot from the size the ENGLISH line gets in
   // this column, so both languages are drawn with exactly the same dots.
-  const EN = rtl && canvas.dataset.dotsEn;
-  const enW100 = () => { offx.font = fontAt(100); offx.direction = 'ltr'; return offx.measureText(EN).width; };
-  const gridFs = EN ? Math.min((maxW / enW100()) * 100, 200) : fs;
+  const gridFs = enFs;
   const small = gridFs < 70;
   const stepPx = small ? 2 : Math.max(3, Math.round(gridFs / 30));
   // Same reasoning for the ink: fewer, smaller dots per letter means less of them to carry the
