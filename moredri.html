@@ -61,7 +61,7 @@
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
       animation: meRing 9s linear infinite; }
-    /* the same soft back-light the checkout steps get at the circle, always on */
+    /* a soft back-light like the checkout steps', always on (the steps' own is a touch stronger, Dec 19) */
     .me-glow::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); pointer-events: none;
       box-shadow: 0 0 0 3px rgba(119,63,156,.06), 0 0 26px rgba(119,63,156,.18); }
     .me-label { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: .95rem; text-align: center; margin-bottom: 1.1rem; }
@@ -154,7 +154,7 @@
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
               mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
     /* the glow: lights up as the step reaches the circle and STAYS at full strength while the step is there */
-    .me-co__step::after { inset: 0; border-radius: var(--r); box-shadow: 0 0 0 3px rgba(119,63,156,.06), 0 0 26px rgba(119,63,156,.18); }
+    .me-co__step::after { inset: 0; border-radius: var(--r); box-shadow: 0 0 0 3px rgba(119,63,156,.08), 0 0 30px rgba(119,63,156,.25); }
     /* the ring turns on every step all the time and only its opacity changes, so a step that hands over
        fades out where it is instead of snapping back to the start of the turn */
     .me-co__step::before { animation: meRing 7s linear infinite; }
