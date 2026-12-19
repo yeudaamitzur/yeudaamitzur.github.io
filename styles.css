@@ -1287,26 +1287,36 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
 }
 
 /* ---- The Hebrew site (lang.js translates; html.is-he) ----
-   The layout stays as designed and only the translated blocks run right to left. Hebrew has no
-   italics, so the serif accents stand upright; the "next" arrow points the way Hebrew reads. */
+   Each page reads right to left as a whole: everything inside <main> and the footer is mirrored, so
+   the wordmark, headings and copy hug the right edge, the first screen of every before-and-after
+   sits on the right with its notes on its left, and image-and-text rows swap sides. The header pill
+   keeps its order. Screenshots themselves are never flipped. Hebrew has no italics, so the serif
+   accents stand upright; the "next" arrow points the way Hebrew reads. */
+html.is-he main, html.is-he .foot__inner { direction: rtl; }
 html.is-he .contact__accent, html.is-he [dir="rtl"] em, html.is-he [dir="rtl"] i { font-style: normal; }
 @media (hover: hover) { html.is-he .nxt__link:hover .nxt__arrow { transform: translateX(-.35em); } }
 @media (prefers-reduced-motion: reduce) { html.is-he .nxt__link:hover .nxt__arrow { transform: none; } }
-/* Project cards: the copy column starts at the right edge and the View button swaps to the left
-   corner, so the chip, name, headline and line beneath all share one right-hand edge. */
-html.is-he .pcard__body { direction: rtl; }
+/* Project cards: the View button swaps to the left corner, the chip keeps clear of it. */
 html.is-he .pcard__chip { margin-right: 0; margin-left: clamp(5.5rem, 11vw, 8.5rem); }
 html.is-he .pcard__view { right: auto; left: clamp(1.2rem, 2.6vw, 2.1rem); }
 html.is-he .pcard__value { text-wrap: balance; }
-/* Rows and grids of like items (the details row, tools, colours, results, the e-mails, numbered
-   facts, the survey charts, the contact links, the footer) and each case study's closing call start from the right, the way Hebrew
-   reads; the before-and-after screens keep their places. A result's arrow turns
-   round with it, so it still points from the old figure to the new one. */
-html.is-he :is(.me-meta, .tl-meta, .td-meta, .bn-meta,
-  .me-tools, .me-colors, .me-stats, .me-mails, .me-msgs, .tl-facts, .td-donuts, .td-charts, .td-bars,
-  .me-cta, .tl-cta, .td-cta, .bn-cta, .socials, .foot__inner) { direction: rtl; }
+/* A result's arrow turns round with its row, so it still points from the old figure to the new one. */
 html.is-he .me-stat__arr { display: inline-block; transform: scaleX(-1); }
-html.is-he .me-stat--wide .me-stat__now { direction: ltr; unicode-bidi: isolate; }   /* "+18%", not "18%+" */
-/* figures that must keep their own order inside those rows: "82%", not "%82"; "18 - 24", not "24 - 18" */
+/* figures that keep their own order: "+18%", not "18%+"; "82%", not "%82"; "18 - 24", not "24 - 18" */
+html.is-he .me-stat--wide .me-stat__now, html.is-he .td-bars__k { direction: ltr; unicode-bidi: isolate; }
 html.is-he .td-donut__n { direction: ltr; }
-html.is-he .td-bars__k { direction: ltr; unicode-bidi: isolate; }
+html.is-he .td-band { direction: ltr; }   /* the phone strip scrolls by measured positions */
+/* Mor Edri's notes: beside the LEFT edge of their screen, with the arrows and elbows coming in from
+   that side (each arrow's length is turned round in moredri.html), and the checkout's step circle
+   to the left of the steps. */
+html.is-he .me-note { left: auto; right: calc(100% + 20px); }
+html.is-he .me-arrow, html.is-he .me-elbow { right: auto; left: -14px; }
+html.is-he .me-co__rail { left: auto; right: calc(100% + clamp(28px, 4vw, 56px)); }
+html.is-he .me-tip { text-align: right; direction: rtl; }
+/* bullets and small gaps that were set on the left */
+html.is-he .tl-factrow__src { margin-left: 0; margin-right: .5em; }
+html.is-he .tl-subskills { margin-left: 0; margin-right: .5rem; }
+html.is-he .bn-bullets li { padding-left: 0; padding-right: 1.85rem; }
+html.is-he .bn-bullets li::before { left: auto; right: .35rem; }
+html.is-he .bn-plist li { padding-left: 0; padding-right: 1.6rem; }
+html.is-he .bn-plist li::before { left: auto; right: .3rem; }
