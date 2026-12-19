@@ -28,7 +28,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23cbbad2' stroke='%23773f9c' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="canonical" href="https://yehudaamitzur.com/moredri" />
   <link rel="preload" as="image" href="td-hero-mock.png?v=195" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=231" />
+  <link rel="stylesheet" href="styles.css?v=232" />
 
   <style>
     /* =========================================================
@@ -858,7 +858,8 @@
        instead of from the right edge (14px past the edge + the dot's distance from that side) */
     if (document.documentElement.classList.contains('is-he')) {
       document.querySelectorAll('.me-arrow').forEach(a => {
-        const m = /calc\(14px \+ ([\d.]+)%\)/.exec(a.style.width);
+        /* the browser hands the width back as "calc(45% + 14px)", so read the % wherever it sits */
+        const m = /([\d.]+)%/.exec(a.style.width);
         if (m) a.style.width = `calc(14px + ${+(100 - parseFloat(m[1])).toFixed(3)}%)`;
       });
     }
