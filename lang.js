@@ -118,6 +118,8 @@
       });
     });
     document.querySelectorAll('[data-type]').forEach(function (el) { el.setAttribute('dir', 'rtl'); });
+    // pictures redrawn in Hebrew (Talmind's colour and type sheets): same size and layout, mirrored
+    document.querySelectorAll('img[data-src-he]').forEach(function (im) { im.src = im.getAttribute('data-src-he'); });
     document.querySelectorAll('canvas[data-dots]').forEach(function (el) { el.setAttribute('dir', 'rtl'); });
     var t = D[norm(document.title)]; if (t) document.title = t;
     document.querySelectorAll('meta[name=description],meta[property^="og:"],meta[name^="twitter:"]').forEach(function (m) {
