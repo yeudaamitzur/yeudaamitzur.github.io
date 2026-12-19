@@ -49,7 +49,7 @@ window.HE_DICT = {
 "Music keeps me patient and curiosity keeps me moving forward.": "המוזיקה מלמדת אותי סבלנות, והסקרנות ממשיכה לדחוף אותי קדימה.",
 "Phone ↗": "<k0>טלפון </k0>",
 "Email ↗": "<k0>מייל </k0>",
-"UX/UI & Product Designer": "מעצב UX/UI ומוצר",
+"UX/UI & Product Designer": "מעצב UX/UI & מוצר",
 "This may have to do with the fact that until a few years ago I was an ultra-Orthodox yeshiva student, analyzing complicated texts.": "אולי זה קשור לכך שעד לפני כמה שנים הייתי בחור ישיבה חרדי, שמנתח טקסטים מסובכים.",
 "Selected work": "עבודות נבחרות",
 "Mor Edri - open the project": "מור אדרי - פתיחת הפרויקט",

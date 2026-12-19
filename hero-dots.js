@@ -172,15 +172,16 @@ const hdrAvatarImg = document.querySelector('.hdr__avatar-img');
 const TEXT = canvas ? (canvas.dataset.dots || 'UX/UI Designer') : '';
 const ctx = canvas ? canvas.getContext('2d') : null;
 // On the Hebrew site the Hebrew letters of the line are drawn in the site's own Hebrew sans
-// (fonts/he-sans.woff2), loaded here under a name of its own so the canvas gets exactly that face
-// instead of a system bold, which came out far heavier than the English line. The line is drawn
-// at the English size (see enFs in buildDots), so HE_W is simply the weight whose strokes are as
-// thick as Hanken 700's at the same letter height (Open Sans Hebrew: "ו" 11.4px at 600, 13.1px at
-// 650 per 100px, vs 12px for Hanken's "I" at that height), and "UX/UI" stays Hanken 700.
+// (fonts/he-sans.woff2, Google Sans with its weight axis renumbered 600-900), loaded here under a
+// name of its own so the canvas gets exactly that face. The line is drawn at the English size
+// (enFs in buildDots). HE_W: the weight whose strokes are as thick as Hanken 700's at the same
+// letter height ("ו" 10.6/11.9 per 61px at 650/700 vs Hanken "I" 12.9 per 70px). HE_H / HE_SX
+// (Yehuda, Dec 19: "a bit lower and a bit more stretched to the sides"): the Hebrew letters stand
+// at 90% of the English capitals (UX/UI and & follow) and only the Hebrew runs are drawn 8% wider.
 // RE-MEASURE HE_W if he-sans.woff2 is ever swapped for another face.
-const HE_W = 620, HE_LAT_W = 700;
+const HE_W = 675, HE_LAT_W = 700, HE_H = 0.9, HE_SX = 1.08;
 const heFace = canvas && document.documentElement.lang === 'he' && window.FontFace
-  ? new FontFace('HeroDotsHe', 'url(fonts/he-sans.woff2)', { weight: '100 900' }) : null;
+  ? new FontFace('HeroDotsHe', 'url(fonts/he-sans.woff2?v=2)', { weight: '100 900' }) : null;
 if (heFace) { try { document.fonts.add(heFace); } catch (e) {} }
 const offc = document.createElement('canvas');
 const offx = offc.getContext('2d', { willReadFrequently: true });
@@ -245,8 +246,10 @@ function buildDots() {
   // beside them. Hanken's capitals are taller than Hebrew letters at the same size, so drawn in
   // one go "UX/UI" poked up above the rest of the line.
   const rtl = document.documentElement.lang === 'he';
-  const runsOf = (s) => (rtl ? s.split(/([A-Za-z][A-Za-z0-9/&.\-]*(?: [A-Za-z][A-Za-z0-9/&.\-]*)*)/) : [s])
-    .filter(Boolean).map((t) => ({ t, lat: rtl && /[A-Za-z]/.test(t) }));
+  // "&" is a run of its own, in Hanken like the English one, placed where Hebrew reading puts it
+  // (between "UX/UI" and "מוצר", to the left of UX/UI)
+  const runsOf = (s) => (rtl ? s.split(/(&|[A-Za-z][A-Za-z0-9/.\-]*(?: [A-Za-z][A-Za-z0-9/.\-]*)*)/) : [s])
+    .filter(Boolean).map((t) => ({ t, lat: rtl && /[A-Za-z&]/.test(t) }));
   let latScale = 1;
   if (rtl) {
     offx.font = lineFont(100); offx.textBaseline = 'alphabetic';
@@ -291,15 +294,15 @@ function buildDots() {
   const READABLE_FS = 0;
   let lineTexts = [TEXT], fs = Math.min(fitFor(lineTexts), 200);
   if (fs < READABLE_FS) { lineTexts = splitInto(2); fs = Math.min(fitFor(lineTexts), 200); }
-  // HEBREW STANDS AS TALL AS THE ENGLISH. The Hebrew sentence is shorter, so fitted to the column
+  // HEBREW STANDS AT THE ENGLISH HEIGHT. The Hebrew sentence is shorter, so fitted to the column
   // it came out ~1.5x bigger than the English line. It is drawn at the English line's size
-  // instead (enFs: what the English sentence gets in this column): the Hebrew letters as tall as
-  // its capitals, "UX/UI" at exactly the English size, on the English baseline, in the English
-  // line box - and centred, since it no longer spans the column.
+  // instead (enFs: what the English sentence gets in this column): the Hebrew letters HE_H of its
+  // capitals, on the English baseline, in the English line box - and centred, since it no longer
+  // spans the column.
   const EN = rtl && canvas.dataset.dotsEn;
   const enW100 = () => { offx.font = fontAt(100); offx.direction = 'ltr'; return offx.measureText(EN).width; };
   const enFs = EN ? Math.min((maxW / enW100()) * 100, 200) : fs;
-  if (EN) fs = Math.min(enFs / latScale, fs);
+  if (EN) fs = Math.min((enFs * HE_H) / latScale, fs);
   const setFont = (c) => { c.font = lineFont(fs); };
   setFont(offx);
 
@@ -337,13 +340,14 @@ function buildDots() {
       const top = midY - offx.measureText('UXI').actualBoundingBoxAscent;
       offx.textBaseline = 'alphabetic';
       const baseY = top + offx.measureText('UXI').actualBoundingBoxAscent;
-      const lineW = runsOf(lineText).reduce((w, r) => w + runW(offx, r, fs), 0);
+      const sxOf = (r) => (r.lat ? 1 : HE_SX);
+      const lineW = runsOf(lineText).reduce((w, r) => w + runW(offx, r, fs) * sxOf(r), 0);
       let x = EN ? Math.round(textRight - (maxW - lineW) / 2) : textRight, i0 = 0;
       runsOf(lineText).forEach((r) => {
-        const w = runW(offx, r, fs);
-        offx.fillText(r.t, x, baseY);
+        const sx = sxOf(r), w = runW(offx, r, fs) * sx;
+        offx.save(); offx.translate(x, 0); offx.scale(sx, 1); offx.fillText(r.t, 0, baseY); offx.restore();
         for (let i = 0; i < r.t.length; i++) {
-          const a = offx.measureText(r.t.slice(0, i)).width, z = offx.measureText(r.t.slice(0, i + 1)).width;
+          const a = offx.measureText(r.t.slice(0, i)).width * sx, z = offx.measureText(r.t.slice(0, i + 1)).width * sx;
           letters[i0 + i] = { x0: r.lat ? x - w + a : x - z, x1: r.lat ? x - w + z : x - a,
                               y0: boxTop + lineH * n, y1: boxTop + lineH * (n + 1), cx: 0, cy: midY };
         }

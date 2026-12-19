@@ -21,17 +21,54 @@
   }
 
   {
-    // Hebrew letters inside the site's own font families come from Open Sans (sans) and
-    // Frank Ruhl Libre (serif); Latin letters keep Hanken Grotesk, Inter and the serifs. The files
-    // only download once Hebrew is on the page (the עב on the switch, or the Hebrew site).
+    // Hebrew letters inside the site's own font families come from one sans and one serif (Dec 19,
+    // Yehuda's pick): Google Sans for the sans families, Libertinus Serif (and its true italic, for
+    // accents like "יחד") for the serifs. Latin letters keep Hanken Grotesk, Inter and the serifs.
+    // The files only download once Hebrew is on the page (the עב on the switch, or the Hebrew site).
+    // he-sans.woff2 has its weight axis renumbered 600-900 for the design's 400-700, so Hebrew
+    // reads 200 lighter than the Latin weight it is asked for (Hanken 700 -> 500, 600 -> 400),
+    // never below 400: the delicate weights he chose, with no per-heading CSS.
+    // Chrome only reaches for a face whose weight and style descriptors are IDENTICAL to the face it
+    // picked for the Latin letters of that family: it groups a family's faces by those descriptors
+    // before it ever looks at unicode-range. A Hebrew face declared 100-900 beside Google's 200-800
+    // (or beside its single 300, 400... faces) was therefore never used at all, and every Hebrew
+    // letter fell back to the system font. So each family's Hebrew faces copy the descriptors of
+    // that page's own Google Fonts request, one for one.
     var HE = 'U+0590-05FF, U+FB1D-FB4F, U+20AA, U+25CC';
-    var face = function (fam, file, style) {
-      return "@font-face{font-family:'" + fam + "';src:url(fonts/" + file + ") format('woff2');font-weight:100 900;" +
-        'font-style:' + style + ';font-display:swap;unicode-range:' + HE + '}';
+    // size-adjust: Hebrew letters stand at ~85% of Hanken's capitals, and "יחד" as tall as the
+    // body of Instrument Serif's italic (measured on the proposal board he picked from)
+    var SANS_SIZE = '94%', SERIF_SIZE = '105%';
+    var SERIFS = { 'Instrument Serif': 1, 'Playfair Display': 1, 'Metal': 1 }, SANS = { 'Hanken Grotesk': 1, 'Inter': 1 };
+    var face = function (fam, w, st) {
+      var serif = !!SERIFS[fam];
+      var file = serif ? (st === 'italic' ? 'he-serif-italic.woff2' : 'he-serif.woff2') : 'he-sans.woff2';
+      return "@font-face{font-family:'" + fam + "';src:url(fonts/" + file + "?v=2) format('woff2');font-weight:" + w + ';' +
+        'font-style:' + st + ';font-display:swap;size-adjust:' + (serif ? SERIF_SIZE : SANS_SIZE) + ';unicode-range:' + HE + '}';
     };
-    var css = '';
-    ['Hanken Grotesk', 'Inter'].forEach(function (f) { css += face(f, 'he-sans.woff2', 'normal') + face(f, 'he-sans.woff2', 'italic'); });
-    ['Instrument Serif', 'Playfair Display', 'Metal'].forEach(function (f) { css += face(f, 'he-serif.woff2', 'normal') + face(f, 'he-serif.woff2', 'italic'); });
+    var css = '', seen = {};
+    var link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+    var q = link ? (link.getAttribute('href').split('?')[1] || '') : '';
+    q.split('&').forEach(function (kv) {
+      if (kv.indexOf('family=') !== 0) return;
+      var v = decodeURIComponent(kv.slice(7)).replace(/\+/g, ' '), at = v.indexOf(':');
+      var fam = at < 0 ? v : v.slice(0, at), spec = at < 0 ? '' : v.slice(at + 1);
+      if (!SERIFS[fam] && !SANS[fam]) return;
+      seen[fam] = 1;
+      if (!spec) { css += face(fam, '400', 'normal'); return; }
+      var axes = spec.split('@')[0].split(','), tuples = (spec.split('@')[1] || '').split(';');
+      tuples.forEach(function (t) {
+        var vals = t.split(','), w = '400', st = 'normal';
+        axes.forEach(function (a, k) {
+          if (a === 'wght') w = vals[k].replace('..', ' ');
+          if (a === 'ital') st = vals[k] === '1' ? 'italic' : 'normal';
+        });
+        css += face(fam, w, st);
+      });
+    });
+    // a family this page does not request from Google gets the full range
+    Object.keys(SERIFS).concat(Object.keys(SANS)).forEach(function (fam) {
+      if (!seen[fam]) css += face(fam, '100 900', 'normal') + face(fam, '100 900', 'italic');
+    });
     var fs = document.createElement('style'); fs.textContent = css; document.head.appendChild(fs);
   }
 
@@ -41,7 +78,7 @@
     var hold = document.createElement('style'); hold.id = 'he-hold'; hold.textContent = 'html.is-he body{opacity:0!important}';
     document.head.appendChild(hold); held = true;
     setTimeout(release, 3000);   // never leave the page blank, whatever happens
-    document.write('<script src="he.js?v=1"><\/script>');
+    document.write('<script src="he.js?v=2"><\/script>');
   }
 
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }

@@ -1300,10 +1300,11 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
    Each page reads right to left as a whole: everything inside <main> and the footer is mirrored, so
    the wordmark, headings and copy hug the right edge, the first screen of every before-and-after
    sits on the right with its notes on its left, and image-and-text rows swap sides. The header pill
-   keeps its order. Screenshots themselves are never flipped. Hebrew has no italics, so the serif
-   accents stand upright; the "next" arrow points the way Hebrew reads. */
+   keeps its order. Screenshots themselves are never flipped. Most serif accents stand upright in
+   Hebrew; "יחד" in the contact headline keeps its italic (Libertinus Serif has a true Hebrew italic,
+   Yehuda's pick, Dec 19). The "next" arrow points the way Hebrew reads. */
 html.is-he main, html.is-he .foot__inner { direction: rtl; }
-html.is-he .contact__accent, html.is-he [dir="rtl"] em, html.is-he [dir="rtl"] i { font-style: normal; }
+html.is-he [dir="rtl"] em, html.is-he [dir="rtl"] i { font-style: normal; }
 @media (hover: hover) { html.is-he .nxt__link:hover .nxt__arrow { transform: translateX(-.35em); } }
 @media (prefers-reduced-motion: reduce) { html.is-he .nxt__link:hover .nxt__arrow { transform: none; } }
 /* Project cards: the View button swaps to the left corner, the chip keeps clear of it. */
