@@ -1263,11 +1263,10 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
 .cursor-dot.is-hover { background: rgba(119, 63, 156, 0.14); border-color: rgba(119, 63, 156, 0.6); }
 
 /* ---- Language switch: EN | עב (built by lang.js) ----
-   A quiet two-way switch in the header pill, after Contact: the same thin outline as the Contact
-   button, and the language in use sits in a soft brand-purple fill. On phones it rides beside the
-   menu button, and the drawer has a second one at its foot. */
-.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: none;
-  border: 1.5px solid rgba(40, 37, 30, 0.22); border-radius: 999px; }
+   A quiet two-way switch in the header pill, just before Contact (Contact stays the rightmost), with
+   no outline of its own: the language in use sits in a soft brand-purple fill. On phones it rides
+   beside the menu button, and the drawer has a second one at its foot. */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: none; border-radius: 999px; }
 .lang-switch button { font-family: var(--f-display); font-weight: 600; font-size: .8rem; line-height: 1;
   letter-spacing: .02em; color: rgba(40, 37, 30, 0.62); background: none; border: 0; border-radius: 999px;
   padding: .5em .78em; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
@@ -1276,11 +1275,11 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
 .lang-switch button:not([aria-pressed="true"]):hover { color: var(--brand); }
 .lang-switch button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .lang-switch button { -webkit-tap-highlight-color: transparent; }
-.hdr__expand .lang-switch--pill { margin-left: -16px; }   /* 24px from Contact, not the bar's 40px */
+.hdr__expand .lang-switch--pill { margin-right: -16px; }   /* 24px to Contact, not the bar's 40px */
 .hdr__drawer .lang-switch--drawer { display: none; }
 @media (max-width: 1024px) {
   .hdr--float .hdr__expand { gap: 8px; }
-  .hdr__expand .lang-switch--pill { margin-left: 0; }
+  .hdr__expand .lang-switch--pill { margin-right: 0; }
   .hdr__expand .lang-switch button { font-size: .76rem; }
   .hdr__expand .lang-switch button[lang="he"] { font-size: .82rem; }
   .hdr--float .hdr__drawer .lang-switch--drawer { display: inline-flex; align-self: center; }

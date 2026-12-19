@@ -131,7 +131,7 @@
     if (u.href === location.href) location.reload(); else location.replace(u.href);
   }
 
-  // EN | עב, a small two-way switch: in the header pill after Contact, and at the foot of the phone drawer
+  // EN | עב, a small two-way switch: in the header pill just before Contact, and at the foot of the phone drawer
   function switchEl(cls) {
     var g = document.createElement('div');
     g.className = 'lang-switch ' + cls;
@@ -150,8 +150,8 @@
   function addSwitch() {
     var exp = document.querySelector('.hdr__expand');
     if (exp && !exp.querySelector('.lang-switch')) {
-      var menu = exp.querySelector('.hdr__menu');
-      exp.insertBefore(switchEl('lang-switch--pill'), menu || null);
+      var before = exp.querySelector('.hdr__cta') || exp.querySelector('.hdr__menu');   // Contact stays the rightmost
+      exp.insertBefore(switchEl('lang-switch--pill'), before || null);
     }
     var dr = document.querySelector('.hdr__drawer');
     if (dr && !dr.querySelector('.lang-switch')) dr.appendChild(switchEl('lang-switch--drawer'));
