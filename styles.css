@@ -1287,6 +1287,8 @@ a.case__inner:hover .case__open span { transform: translateX(3px); }
    other (their gap, minus the button's own side padding). */
 .hdr__expand .lang-switch--pill { margin-left: calc(clamp(1.4rem, 2.2vw, 1.75rem) - 40px - .62em); margin-right: -22px; }
 .hdr__drawer .lang-switch--drawer { display: none; }
+/* desktop: a lighter grey than the phone's, so it sits behind the nav links instead of competing */
+@media (min-width: 1025px) { .hdr__expand .lang-switch--pill:not(:hover) { color: rgba(40, 37, 30, 0.4); } }
 @media (max-width: 1024px) {
   .hdr--float .hdr__expand { gap: 8px; }
   .hdr__expand .lang-switch--pill { margin-inline: 0; font-size: .8rem; }
