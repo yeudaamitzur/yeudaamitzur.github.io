@@ -164,7 +164,10 @@ ul, ol { list-style: none; padding: 0; }
 }
 .icon-btn:hover { background: var(--brand-soft); border-color: rgba(119,63,156,0.35); color: var(--brand); transform: translateY(-2px); }
 
-.hdr__menu { display: none; flex-direction: column; gap: 5px; width: 44px; height: 44px; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; }
+.hdr__menu { display: none; flex-direction: column; gap: 5px; width: 44px; height: 44px; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer;
+  /* the press reads as the drawer close button's soft purple circle, never the phone's grey square */
+  border-radius: 50%; -webkit-tap-highlight-color: rgba(119, 63, 156, 0.10); transition: background .2s ease; }
+@media (hover: hover) { .hdr__menu:hover { background: rgba(119, 63, 156, 0.10); } }
 .hdr__menu span { width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s ease; }
 .hdr__menu[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
 .hdr__menu[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
@@ -334,7 +337,7 @@ ul, ol { list-style: none; padding: 0; }
   .hdr__drawer-ava { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
   .hdr__drawer-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
   /* subtle close - two thin bars (no loud purple circle) that arrive from the hamburger and cross into an X */
-  .hdr__drawer-close { position: relative; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; border-radius: 50%;
+  .hdr__drawer-close { position: relative; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: rgba(119, 63, 156, 0.10);
     display: inline-flex; align-items: center; justify-content: center; transition: background .2s ease; }
   .hdr__drawer-close:hover { background: rgba(119, 63, 156, 0.10); }
   .hdr__drawer-close span { position: absolute; width: 19px; height: 2px; border-radius: 2px; background: var(--ink-mute); }
